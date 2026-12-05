@@ -1,0 +1,39 @@
+import type { Value } from "../values/Value";
+
+export type BinaryOperator =
+  | "add"
+  | "subtract"
+  | "multiply"
+  | "divide"
+  | "power"
+  | "modulo"
+  | "equal"
+  | "not_equal"
+  | "less"
+  | "less_or_equal"
+  | "greater"
+  | "greater_or_equal"
+  | "and"
+  | "or";
+
+export type RoundMode = "round" | "round_up" | "round_down";
+
+/** Something that produces a value. Every node remembers its block. */
+export type Expression = { blockId: string } & (
+  | { kind: "literal"; value: Value }
+  | { kind: "variable"; name: string }
+  | { kind: "input"; name: string }
+  | {
+      kind: "binary";
+      operator: BinaryOperator;
+      left: Expression;
+      right: Expression;
+    }
+  | { kind: "not"; operand: Expression }
+  | { kind: "join"; parts: Expression[] }
+  | { kind: "length"; operand: Expression }
+  | { kind: "round"; mode: RoundMode; operand: Expression }
+  | { kind: "random"; from: Expression; to: Expression }
+  | { kind: "empty_list" }
+  | { kind: "list_item"; list: Expression; index: Expression }
+);
