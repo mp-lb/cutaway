@@ -6,6 +6,7 @@ read them from their stores rather than copying them into this project.
 
 - [Visual programming](internals/visual-programming.md): how block programs are compiled, run and kept safe.
 - [Program DSL](internals/dsl.md): the JSON format programs compile to, and the examples that test the interpreter.
+- [Visual database design](internals/database.md): the table and link model, the data engine, and how deletes are explained.
 - [Delivery policy](delivery-policy.md) — Eager commit and push policy for this repository.
 - [FSS Stack audit process](../audit.md) — Process for comparing this workspace against the Stackforge reference.
 

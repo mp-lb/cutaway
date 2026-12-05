@@ -5,6 +5,7 @@ import {
 } from "@mp-lb/cutaway-core";
 import { RotateCcwIcon } from "lucide-react";
 import { useCallback, useMemo, useRef, useState } from "react";
+import { AppShell } from "@/components/app-shell/AppShell";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { BlockEditor } from "@/features/editor/BlockEditor";
@@ -15,8 +16,8 @@ import { RunPanel } from "@/features/runner/RunPanel";
 import { useIsDarkMode } from "@/hooks/useIsDarkMode";
 import { buildMarkers } from "./buildMarkers";
 
-/** The block editor beside a panel for calling the endpoints it defines. */
-export function Playground() {
+/** The logic page: the block editor beside a panel for calling its endpoints. */
+export function LogicPage() {
   const editorRef = useRef<BlockEditorHandle>(null);
   const [initialState, setInitialState] = useState(readStoredWorkspace);
   const [editorKey, setEditorKey] = useState(0);
@@ -45,14 +46,14 @@ export function Playground() {
   const showBlock = (blockId: string) => editorRef.current?.showBlock(blockId);
 
   return (
-    <div className="flex h-dvh flex-col bg-background text-foreground">
-      <header className="flex items-center justify-between border-b px-4 py-2">
-        <h1 className="font-heading text-lg font-medium">Cutaway 🍰</h1>
+    <AppShell
+      actions={
         <Button onClick={resetExample} size="sm" type="button" variant="ghost">
           <RotateCcwIcon />
           Reset example
         </Button>
-      </header>
+      }
+    >
       <div className="flex min-h-0 flex-1 flex-col md:flex-row">
         <main className="min-h-[60dvh] flex-1 md:min-h-0">
           <BlockEditor
@@ -75,6 +76,6 @@ export function Playground() {
           </ScrollArea>
         </aside>
       </div>
-    </div>
+    </AppShell>
   );
 }

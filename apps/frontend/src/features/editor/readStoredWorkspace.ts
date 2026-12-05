@@ -1,13 +1,9 @@
+import { readStoredJson } from "@/lib/readStoredJson";
 import { workspaceStorageKey } from "./workspaceStorageKey";
 
-/** The workspace saved in this browser, if there is one. */
+/** The block workspace saved in this browser, if there is one. */
 export const readStoredWorkspace = (): object | undefined => {
-  try {
-    const stored = localStorage.getItem(workspaceStorageKey);
-    const parsed: unknown = stored ? JSON.parse(stored) : undefined;
+  const stored = readStoredJson(workspaceStorageKey);
 
-    return typeof parsed === "object" && parsed !== null ? parsed : undefined;
-  } catch {
-    return undefined;
-  }
+  return typeof stored === "object" && stored !== null ? stored : undefined;
 };
