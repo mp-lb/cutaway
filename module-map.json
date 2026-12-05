@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "nodes": [
+    {
+      "name": "@mp-lb/cutaway-backend",
+      "dependencies": [
+        "@mp-lb/cutaway-server",
+        "@mp-lb/cutaway-trpc"
+      ]
+    },
+    {
+      "name": "@mp-lb/cutaway-core",
+      "dependencies": []
+    },
+    {
+      "name": "@mp-lb/cutaway-frontend",
+      "dependencies": [
+        "@mp-lb/cutaway-trpc"
+      ]
+    },
+    {
+      "name": "@mp-lb/cutaway-scripts",
+      "dependencies": []
+    },
+    {
+      "name": "@mp-lb/cutaway-server",
+      "dependencies": [
+        "@mp-lb/cutaway-core"
+      ]
+    },
+    {
+      "name": "@mp-lb/cutaway-trpc",
+      "dependencies": [
+        "@mp-lb/cutaway-core",
+        "@mp-lb/cutaway-server"
+      ]
+    }
+  ],
+  "cycles": []
+}

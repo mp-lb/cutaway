@@ -1,0 +1,73 @@
+project: cutaway
+env-files:
+  - .env.local
+  - .env
+homepage: http://localhost:${FRONTEND_PORT}
+links:
+  - name: backend-health
+    url: http://localhost:${BACKEND_PORT}/health
+ports:
+  - BACKEND_PORT
+  - FRONTEND_PORT
+native:
+  backend:
+    cmd: pnpm --filter @mp-lb/cutaway-backend dev
+    env: "*"
+  frontend:
+    cmd: pnpm --filter @mp-lb/cutaway-frontend dev --host 0.0.0.0 --port ${FRONTEND_PORT}
+    env: "*"
+    depends-on: [backend]
+tasks:
+  scripts:
+    desc: Introduce this project
+    cmds:
+      - pnpm --dir packages/scripts exec tsx index.ts
+  augment-docs-site:
+    cmds:
+      - pnpm exec tsx packages/scripts/augmentDocsSite.ts {{REST}}
+  scripts-test:
+    cmds:
+      - pnpm --dir packages/scripts test
+  scripts-check:
+    desc: Lint and typecheck project scripts
+    cmds:
+      - pnpm exec eslint packages/scripts
+      - pnpm --dir packages/scripts run typecheck
+  context-build:
+    cmds:
+      - |
+        set -eu
+        context_temp=$(mktemp -d)
+        trap 'rm -rf "$context_temp"' EXIT
+        mdcompile context/index.md --silent -o "$context_temp/local.md"
+        fm compile --stdin -o "$context_temp/shared.md" < "$context_temp/local.md"
+        cp "$context_temp/shared.md" AGENTS.md
+        cp "$context_temp/shared.md" CLAUDE.md
+  setup:
+    cmds:
+      - pnpm install
+  build:
+    cmds:
+      - pnpm build
+  lint:
+    cmds:
+      - |
+        if [ -n "{{REST}}" ]; then
+          pnpm exec eslint {{REST}}
+        else
+          pnpm lint
+        fi
+  check:
+    cmds:
+      - zap task lint -- {{REST}}
+      - pnpm typecheck
+  typecheck:
+    cmds:
+      - pnpm typecheck
+  test:
+    cmds:
+      - pnpm test
+  worktree-setup:
+    cmds:
+      - pnpm install
+      - cp "$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")/.env" . 2>/dev/null || true

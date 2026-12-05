@@ -1,0 +1,11 @@
+import { createBaseEslintConfig } from "@mp-lb/fssstack-config/eslint";
+
+export default createBaseEslintConfig({
+  project: [
+    "./apps/**/tsconfig.json",
+    "./apps/**/tsconfig.app.json",
+    "./apps/**/tsconfig.node.json",
+    "./packages/**/tsconfig.json",
+  ],
+  tsconfigRootDir: import.meta.dirname,
+});
