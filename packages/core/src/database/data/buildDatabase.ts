@@ -1,11 +1,11 @@
-import type { Database } from "../data/Data";
-import { emptyData } from "../data/emptyData";
-import { insertRow } from "../data/insertRow";
+import type { Database } from "./Data";
+import { emptyData } from "./emptyData";
+import { insertRow } from "./insertRow";
 import type { Schema } from "../schema/Schema";
 
 type Inserts = [table: string, values: Record<string, unknown>][];
 
-/** A database built by inserting rows in order, failing loudly on any problem. */
+/** A database built by inserting rows in order. Throws on any problem, so use it only for data known to be valid, like examples and tests. */
 export const buildDatabase = (schema: Schema, inserts: Inserts): Database =>
   inserts.reduce<Database>(
     (database, [table, values]) => {

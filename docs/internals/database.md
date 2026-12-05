@@ -7,11 +7,13 @@ The database section has two views, kept separate from the logic page:
 
 Deleting a row in the query view shows what else happened, such as rows deleted by a cascade.
 
+The example database is a cake shop. See [Cake shop example](cake-shop.md).
+
 ## Model
 
 The model is deliberately small and literal, like DDL without the syntax:
 
-- **Tables** have a name and columns. Names are lowercase identifiers (`order_items`).
+- **Tables** have a name and columns. Names are lowercase identifiers (`cake_items`).
 - **Every table gets an automatic `id`**: a number starting at 1. Ids are never reused, even after a delete.
 - **Columns** are `number`, `text`, `boolean` (shown as true/false) or a **link** to another table. A link is a foreign key: it holds the id of a row in that table.
 - Each column can be **required** (no empty values) and **unique**.
@@ -51,14 +53,14 @@ A query is JSON, like a block program. It starts from one table, joins others, a
 
 ```json
 {
-  "from": "products",
-  "joins": [{ "table": "order_items", "via": { "table": "order_items", "column": "product" } }],
-  "filters": [{ "table": "order_items", "column": "id", "operator": "empty", "value": null }]
+  "from": "cakes",
+  "joins": [{ "table": "cake_items", "via": { "table": "cake_items", "column": "cake" } }],
+  "filters": [{ "table": "cake_items", "column": "id", "operator": "empty", "value": null }]
 }
 ```
 
 - **Joins follow a link column**, in either direction: forward to the row a link points at (an order's customer), or back to the rows that link here (a customer's orders).
-- **Every join is a left join.** Joining never hides a row; the joined columns are just empty where nothing matched. That's how `never_ordered` above finds products with no order items.
+- **Every join is a left join.** Joining never hides a row; the joined columns are just empty where nothing matched. That's how the query above finds cakes nobody has ordered.
 - **Filters** compare a column with a value: is, is not, more or less than, contains (ignoring case), is empty, is not empty. All filters must pass. As in SQL, a comparison never matches an empty cell.
 - Each table appears once in a query, so a table can't be joined to itself yet.
 - Results stop at 1,000 rows.

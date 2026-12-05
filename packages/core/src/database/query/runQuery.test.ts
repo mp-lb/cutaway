@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { CellValue } from "../data/Data";
 import type { Schema } from "../schema/Schema";
-import { buildDatabase } from "../testing/buildDatabase";
+import { buildDatabase } from "../data/buildDatabase";
 import { shopDatabase } from "../testing/shopDatabase";
 import type { Query, QueryFilter, QueryJoin } from "./Query";
 import type { QueryResult } from "./QueryResult";

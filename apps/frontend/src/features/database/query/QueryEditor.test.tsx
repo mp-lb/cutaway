@@ -23,31 +23,31 @@ function Harness({ name }: { name: string }) {
 
 describe("QueryEditor", () => {
   it("runs a saved query and shows it as SQL", () => {
-    render(<Harness name="never_ordered" />);
+    render(<Harness name="available_cakes" />);
 
-    expect(screen.getByText(/^\d+ rows?$/)).toBeInTheDocument();
-    expect(screen.getByText(/LEFT JOIN order_items/)).toHaveTextContent(
-      "WHERE order_items.id IS NULL;",
+    expect(screen.getByText("9 rows")).toBeInTheDocument();
+    expect(screen.getByText(/LEFT JOIN flavours/)).toHaveTextContent(
+      "WHERE cakes.slices_left > 0;",
     );
   });
 
   it("drops filters on a table when its join is removed", async () => {
     const user = userEvent.setup();
 
-    render(<Harness name="never_ordered" />);
-    await user.click(screen.getByLabelText("Remove join order_items"));
+    render(<Harness name="chocolate_cakes" />);
+    await user.click(screen.getByLabelText("Remove join flavours"));
 
     expect(screen.queryByLabelText("Remove filter")).not.toBeInTheDocument();
-    expect(screen.getByText("6 rows")).toBeInTheDocument();
+    expect(screen.getByText("10 rows")).toBeInTheDocument();
     expect(screen.getByText(/SELECT \*/)).toHaveTextContent(
-      "SELECT * FROM products;",
+      "SELECT * FROM cakes;",
     );
   });
 
   it("refuses an invalid query name", async () => {
     const user = userEvent.setup();
 
-    render(<Harness name="never_ordered" />);
+    render(<Harness name="available_cakes" />);
 
     const name = screen.getByLabelText("Query name");
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Schema } from "../schema/Schema";
-import { buildDatabase } from "../testing/buildDatabase";
+import { buildDatabase } from "../data/buildDatabase";
 import { shopDatabase } from "../testing/shopDatabase";
 import type { Database } from "./Data";
 import { deleteRow } from "./deleteRow";

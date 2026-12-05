@@ -1,6 +1,6 @@
 import type { SavedQuery } from "../query/SavedQuery";
 
-/** Example queries for the shop schema. */
+/** Queries on the test shop schema. */
 export const shopQueries: SavedQuery[] = [
   {
     name: "orders_with_customers",

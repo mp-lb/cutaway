@@ -1,7 +1,7 @@
 import {
   checkQuery,
   savedQuerySchema,
-  shopQueries,
+  cakeShopQueries,
   type SavedQuery,
   type Schema,
 } from "@mp-lb/cutaway-core";
@@ -9,7 +9,7 @@ import {
 /**
  * Saved queries from storage. Queries are kept even if they no longer fit
  * the schema, so the query view can show what's wrong. With nothing saved,
- * the shop examples that fit the schema are used.
+ * the cake shop examples that fit the schema are used.
  */
 export const readStoredQueries = (
   stored: unknown,
@@ -23,7 +23,7 @@ export const readStoredQueries = (
     });
   }
 
-  return shopQueries.filter(
+  return cakeShopQueries.filter(
     ({ query }) => checkQuery(schema, query).length === 0,
   );
 };

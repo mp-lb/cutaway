@@ -1,5 +1,5 @@
-import { shopSchema } from "../examples/shopSchema";
-import { buildDatabase } from "./buildDatabase";
+import { shopSchema } from "./shopSchema";
+import { buildDatabase } from "../data/buildDatabase";
 
 /**
  * A shop with known rows:

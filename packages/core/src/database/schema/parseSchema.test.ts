@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { shopSchema } from "../examples/shopSchema";
+import { shopSchema } from "../testing/shopSchema";
 import type { Column, Schema } from "./Schema";
 import { parseSchema } from "./parseSchema";
 

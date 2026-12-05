@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { shopSchema } from "../examples/shopSchema";
+import { shopSchema } from "../testing/shopSchema";
 import { queryToSql } from "./queryToSql";
 
 describe("queryToSql", () => {

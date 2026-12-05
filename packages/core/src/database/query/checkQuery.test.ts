@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { shopQueries } from "../examples/shopQueries";
-import { shopSchema } from "../examples/shopSchema";
+import { shopQueries } from "../testing/shopQueries";
+import { shopSchema } from "../testing/shopSchema";
 import type { Query } from "./Query";
 import { availableJoins } from "./availableJoins";
 import { checkQuery } from "./checkQuery";

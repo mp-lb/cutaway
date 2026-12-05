@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { shopSchema } from "../examples/shopSchema";
+import { shopSchema } from "../testing/shopSchema";
 import type { Query } from "./Query";
 import { removeQueryJoin } from "./removeQueryJoin";
 import { renameColumnInQuery } from "./renameColumnInQuery";

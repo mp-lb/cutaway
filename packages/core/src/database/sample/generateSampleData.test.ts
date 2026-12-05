@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { findDataProblems } from "../data/findDataProblems";
 import { tableRows } from "../data/tableRows";
-import { shopSchema } from "../examples/shopSchema";
+import { shopSchema } from "../testing/shopSchema";
 import type { Schema } from "../schema/Schema";
 import { generateSampleData } from "./generateSampleData";
 
