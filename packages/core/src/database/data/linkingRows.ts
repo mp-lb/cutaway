@@ -12,5 +12,10 @@ export const linkingRows = (
   linksTo(schema, target.table).flatMap(({ table, column }) =>
     tableRows(data, table)
       .filter((row) => row[column.name] === target.id)
-      .map((row) => ({ table, id: row.id, column, target })),
+      .map((row) => ({
+        table,
+        id: row.id,
+        column,
+        target: { table: target.table, id: target.id },
+      })),
   );

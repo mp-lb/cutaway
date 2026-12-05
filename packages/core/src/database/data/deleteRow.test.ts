@@ -34,12 +34,20 @@ describe("deleteRow", () => {
     expect(ids(database, "customers")).toEqual([2]);
     expect(ids(database, "orders")).toEqual([3]);
     expect(ids(database, "order_items")).toEqual([3]);
+
+    const customer = {
+      column: "customer",
+      target: { table: "customers", id: 1 },
+    };
+
+    const order = { column: "order", target: { table: "orders", id: 1 } };
+
     expect(effects).toEqual([
       { kind: "deleted", table: "customers", id: 1 },
-      { kind: "deleted", table: "orders", id: 1 },
-      { kind: "deleted", table: "orders", id: 2 },
-      { kind: "deleted", table: "order_items", id: 1 },
-      { kind: "deleted", table: "order_items", id: 2 },
+      { kind: "deleted", table: "orders", id: 1, via: customer },
+      { kind: "deleted", table: "orders", id: 2, via: customer },
+      { kind: "deleted", table: "order_items", id: 1, via: order },
+      { kind: "deleted", table: "order_items", id: 2, via: order },
     ]);
   });
 
@@ -175,7 +183,13 @@ describe("deleteRow", () => {
 
     expect(effects).toEqual([
       { kind: "deleted", table: "categories", id: 2 },
-      { kind: "cleared", table: "products", id: 2, column: "category" },
+      {
+        kind: "cleared",
+        table: "products",
+        id: 2,
+        column: "category",
+        via: { column: "category", target: { table: "categories", id: 2 } },
+      },
     ]);
   });
 

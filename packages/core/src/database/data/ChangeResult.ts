@@ -1,10 +1,20 @@
 import type { Database } from "./Data";
 import type { RowRef } from "./RowRef";
 
-/** Something a change did, for showing its knock-on effects. */
+/** The link that caused a knock-on effect: this row's column pointed at `target`. */
+export type EffectCause = {
+  column: string;
+  target: RowRef;
+};
+
+/**
+ * Something a change did, for showing its knock-on effects. Rows deleted or
+ * cleared because of a link say which link (`via`).
+ */
 export type ChangeEffect =
-  | ({ kind: "inserted" | "updated" | "deleted" } & RowRef)
-  | ({ kind: "cleared"; column: string } & RowRef);
+  | ({ kind: "inserted" | "updated" } & RowRef)
+  | ({ kind: "deleted"; via?: EffectCause } & RowRef)
+  | ({ kind: "cleared"; column: string; via: EffectCause } & RowRef);
 
 export type ChangeFailure = {
   message: string;

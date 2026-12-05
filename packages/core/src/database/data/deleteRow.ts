@@ -29,7 +29,7 @@ export const deleteRow = (
   }
 
   const doomed = collectDeletions(database, start);
-  const doomedKeys = new Set(doomed.map(rowKey));
+  const doomedKeys = new Set(doomed.map((ref) => rowKey(ref)));
 
   const survivors = doomed
     .flatMap((ref) => linkingRows(database, ref))
@@ -73,12 +73,17 @@ export const deleteRow = (
   }
 
   const effects: ChangeEffect[] = [
-    ...doomed.map((ref) => ({ kind: "deleted" as const, ...ref })),
+    ...doomed.map(({ via, ...ref }) => ({
+      kind: "deleted" as const,
+      ...ref,
+      ...(via ? { via } : {}),
+    })),
     ...cleared.map((link) => ({
       kind: "cleared" as const,
       table: link.table,
       id: link.id,
       column: link.column.name,
+      via: { column: link.column.name, target: link.target },
     })),
   ];
 
