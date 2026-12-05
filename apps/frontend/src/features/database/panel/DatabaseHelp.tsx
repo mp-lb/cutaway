@@ -32,7 +32,7 @@ export function DatabaseHelp({ onAddTable }: DatabaseHelpProps) {
           </div>
         ))}
         <p className="text-muted-foreground">
-          Try deleting a customer in the data below and watch what else goes.
+          Try deleting a customer in the Query view and watch what else goes.
         </p>
       </div>
       <p className="text-muted-foreground">

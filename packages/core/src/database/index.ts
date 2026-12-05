@@ -64,3 +64,4 @@ export { removeQueryJoin } from "./query/removeQueryJoin";
 export { renameColumnInQuery } from "./query/renameColumnInQuery";
 export { renameTableInQuery } from "./query/renameTableInQuery";
 export type { SavedQuery } from "./query/SavedQuery";
+export { savedQuerySchema } from "./query/savedQuerySchema";

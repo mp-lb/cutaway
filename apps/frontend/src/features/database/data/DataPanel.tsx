@@ -1,5 +1,5 @@
 import { tableRows, type Table as TableDefinition } from "@mp-lb/cutaway-core";
-import { PencilIcon, PlusIcon, Trash2Icon } from "lucide-react";
+import { FilterIcon, PencilIcon, PlusIcon, Trash2Icon } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -46,6 +46,15 @@ export function DataPanel({ table, editor }: DataPanelProps) {
           <span className="text-sm text-muted-foreground">{rows.length}</span>
           <Button
             className="ml-auto"
+            onClick={() => editor.addQuery(table.name)}
+            size="sm"
+            type="button"
+            variant="ghost"
+          >
+            <FilterIcon />
+            Filter or join
+          </Button>
+          <Button
             onClick={() => setForm({ mode: "add" })}
             size="sm"
             type="button"
@@ -58,7 +67,7 @@ export function DataPanel({ table, editor }: DataPanelProps) {
         {editor.outcome ? (
           <ChangeSummary
             onDismiss={editor.clearOutcome}
-            onShowTable={editor.select}
+            onShowTable={(name) => editor.browse({ kind: "table", name })}
             outcome={editor.outcome}
           />
         ) : null}

@@ -7,7 +7,6 @@ type NodeOptions = {
   database: Database;
   layout: Layout;
   selected: string | undefined;
-  highlighted: ReadonlySet<string>;
 };
 
 /** One canvas node per table. */
@@ -15,7 +14,6 @@ export const buildNodes = ({
   database,
   layout,
   selected,
-  highlighted,
 }: NodeOptions): TableNodeType[] =>
   database.schema.tables.map((table, index) => ({
     id: table.name,
@@ -26,6 +24,5 @@ export const buildNodes = ({
       table,
       colour: tableColour(index),
       rowCount: tableRows(database.data, table.name).length,
-      highlighted: highlighted.has(table.name),
     },
   }));

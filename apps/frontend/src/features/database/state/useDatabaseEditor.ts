@@ -1,13 +1,20 @@
 import * as core from "@mp-lb/cutaway-core";
-import type { ChangeFailure, ChangeResult, Column } from "@mp-lb/cutaway-core";
+import type {
+  ChangeFailure,
+  ChangeResult,
+  Column,
+  Query,
+} from "@mp-lb/cutaway-core";
 import { useEffect, useState } from "react";
 import { writeStoredJson } from "@/lib/writeStoredJson";
 import type {
+  Browsing,
   DatabaseEditorState,
   Layout,
   Outcome,
   Position,
 } from "./DatabaseEditorState";
+import { checkQueryName } from "./checkQueryName";
 import { createExampleState } from "./createExampleState";
 import { databaseStorageKey } from "./databaseStorageKey";
 import { layoutSchema } from "./layoutSchema";
@@ -29,6 +36,12 @@ export const useDatabaseEditor = () => {
     () => state.database.schema.tables[0]?.name,
   );
 
+  const [browsing, setBrowsing] = useState<Browsing | undefined>(() => {
+    const first = state.database.schema.tables[0]?.name;
+
+    return first ? { kind: "table", name: first } : undefined;
+  });
+
   const [outcome, setOutcome] = useState<Outcome>();
   const { database } = state;
 
@@ -40,6 +53,7 @@ export const useDatabaseEditor = () => {
   ): ChangeFailure | undefined => {
     if (!result.ok) return result.error;
     setState((current) => ({
+      ...current,
       database: result.database,
       layout: changeLayout(current.layout),
     }));
@@ -59,18 +73,37 @@ export const useDatabaseEditor = () => {
 
   const replace = (next: DatabaseEditorState) => {
     setState(next);
-    setSelected(next.database.schema.tables[0]?.name);
+    const first = next.database.schema.tables[0]?.name;
+
+    setSelected(first);
+    setBrowsing(first ? { kind: "table", name: first } : undefined);
     setOutcome(undefined);
   };
 
   const tableNames = database.schema.tables.map(({ name }) => name);
+  const queryNames = state.queries.map(({ name }) => name);
+
+  const mapQueries = (change: (query: Query) => Query) =>
+    setState((current) => ({
+      ...current,
+      queries: current.queries.map((saved) => ({
+        ...saved,
+        query: change(saved.query),
+      })),
+    }));
 
   return {
     database,
     layout: state.layout,
+    queries: state.queries,
     selected,
+    browsing,
     outcome,
     select: setSelected,
+    browse: (next: Browsing) => {
+      setBrowsing(next);
+      setOutcome(undefined);
+    },
     clearOutcome: () => setOutcome(undefined),
     moveTable: (name: string, position: Position) =>
       setState((current) => ({
@@ -92,9 +125,15 @@ export const useDatabaseEditor = () => {
         renameKey(layout, from, to),
       );
 
-      if (!error && selected === from) setSelected(to);
+      if (error) return error;
+      mapQueries((query) => core.renameTableInQuery(query, from, to));
+      if (selected === from) setSelected(to);
 
-      return error;
+      if (browsing?.kind === "table" && browsing.name === from) {
+        setBrowsing({ kind: "table", name: to });
+      }
+
+      return undefined;
     },
     removeTable: (name: string) => {
       const error = commit(core.removeTable(database, name), (layout) =>
@@ -122,8 +161,17 @@ export const useDatabaseEditor = () => {
         }),
       );
     },
-    updateColumn: (table: string, name: string, column: Column) =>
-      commit(core.updateColumn(database, table, name, column)),
+    updateColumn: (table: string, name: string, column: Column) => {
+      const error = commit(core.updateColumn(database, table, name, column));
+
+      if (!error && column.name !== name) {
+        mapQueries((query) =>
+          core.renameColumnInQuery(query, table, name, column.name),
+        );
+      }
+
+      return error;
+    },
     removeColumn: (table: string, name: string) =>
       commit(core.removeColumn(database, table, name)),
     insertRow: (table: string, values: Record<string, unknown>) =>
@@ -149,6 +197,55 @@ export const useDatabaseEditor = () => {
       }));
 
       setOutcome(undefined);
+    },
+    addQuery: (from: string) => {
+      const name = nextName(`${from}_query`, queryNames);
+
+      setState((current) => ({
+        ...current,
+        queries: [
+          ...current.queries,
+          { name, query: { from, joins: [], filters: [] } },
+        ],
+      }));
+
+      setBrowsing({ kind: "query", name });
+    },
+    renameQuery: (from: string, to: string): string | undefined => {
+      const problem = checkQueryName(
+        to,
+        queryNames.filter((name) => name !== from),
+      );
+
+      if (problem) return problem;
+
+      setState((current) => ({
+        ...current,
+        queries: current.queries.map((saved) =>
+          saved.name === from ? { ...saved, name: to } : saved,
+        ),
+      }));
+
+      if (browsing?.kind === "query" && browsing.name === from) {
+        setBrowsing({ kind: "query", name: to });
+      }
+
+      return undefined;
+    },
+    updateQuery: (name: string, query: Query) =>
+      setState((current) => ({
+        ...current,
+        queries: current.queries.map((saved) =>
+          saved.name === name ? { ...saved, query } : saved,
+        ),
+      })),
+    removeQuery: (name: string) => {
+      setState((current) => ({
+        ...current,
+        queries: current.queries.filter((saved) => saved.name !== name),
+      }));
+
+      setBrowsing(undefined);
     },
     tidyLayout: () =>
       setState((current) => ({

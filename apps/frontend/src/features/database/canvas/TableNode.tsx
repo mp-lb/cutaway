@@ -8,14 +8,13 @@ const rowClass = "relative flex h-8 items-center gap-2 px-3 text-sm";
 
 /** A table on the canvas: its name, row count and columns, Scratch-style. */
 export function TableNode({ data, selected }: NodeProps<TableNodeType>) {
-  const { table, colour, rowCount, highlighted } = data;
+  const { table, colour, rowCount } = data;
 
   return (
     <div
       className={cn(
         "w-64 overflow-hidden rounded-xl border-2 bg-card shadow-md transition-shadow",
         selected && "ring-4 ring-ring/40",
-        highlighted && "ring-4 ring-destructive/50",
       )}
       style={{ borderColor: colour }}
     >

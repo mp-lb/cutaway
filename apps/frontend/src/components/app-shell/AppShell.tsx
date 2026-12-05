@@ -3,6 +3,8 @@ import { NavLink } from "react-router";
 import { cn } from "@/lib/utils";
 
 type AppShellProps = {
+  /** Switches between views within the current section. */
+  tabs?: ReactNode;
   actions?: ReactNode;
   children: ReactNode;
 };
@@ -13,7 +15,7 @@ const sections = [
 ];
 
 /** The page frame: title, section links, page actions and the page itself. */
-export function AppShell({ actions, children }: AppShellProps) {
+export function AppShell({ tabs, actions, children }: AppShellProps) {
   return (
     <div className="flex h-dvh flex-col bg-background text-foreground">
       <header className="flex items-center gap-4 border-b px-4 py-2">
@@ -29,7 +31,7 @@ export function AppShell({ actions, children }: AppShellProps) {
                     : "text-muted-foreground hover:text-foreground",
                 )
               }
-              end
+              end={to === "/"}
               key={to}
               to={to}
             >
@@ -37,6 +39,7 @@ export function AppShell({ actions, children }: AppShellProps) {
             </NavLink>
           ))}
         </nav>
+        {tabs}
         <div className="ml-auto flex items-center gap-1">{actions}</div>
       </header>
       <div className="flex min-h-0 flex-1 flex-col">{children}</div>

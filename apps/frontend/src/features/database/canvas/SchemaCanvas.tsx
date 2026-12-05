@@ -15,7 +15,6 @@ type SchemaCanvasProps = {
   database: Database;
   layout: Layout;
   selected: string | undefined;
-  highlighted: ReadonlySet<string>;
   onSelect: (table: string | undefined) => void;
   onMove: (table: string, position: Position) => void;
 };
@@ -25,13 +24,12 @@ export function SchemaCanvas({
   database,
   layout,
   selected,
-  highlighted,
   onSelect,
   onMove,
 }: SchemaCanvasProps) {
   const built = useMemo(
-    () => buildNodes({ database, layout, selected, highlighted }),
-    [database, layout, selected, highlighted],
+    () => buildNodes({ database, layout, selected }),
+    [database, layout, selected],
   );
 
   const edges = useMemo(() => buildEdges(database.schema), [database.schema]);

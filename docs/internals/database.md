@@ -1,6 +1,11 @@
 # Visual database design
 
-The database page (`/database`) lets you design tables on a canvas, fill them with rows and see what happens at the edges, such as what else goes when you delete a row. It's kept separate from the logic page. The only shared parts are the app shell and small helpers.
+The database section has two views, kept separate from the logic page:
+
+- **Design** (`/database/design`): tables on a canvas, linked by their link columns, with an editor for the selected table.
+- **Query** (`/database/query`): pick a table to see and edit all its rows, or build saved queries that filter and join tables.
+
+Deleting a row in the query view shows what else happened, such as rows deleted by a cascade.
 
 ## Model
 
@@ -23,7 +28,8 @@ The model is deliberately small and literal, like DDL without the syntax:
 | Data engine | `packages/core/src/database/data/` | `insertRow`, `updateRow` and `deleteRow`. Each returns either a new database or a reason it can't. |
 | Schema edits | `packages/core/src/database/edit/` | Add, rename and remove tables and columns. Changing a column's type converts existing values where it can. |
 | Sample data | `packages/core/src/database/sample/` | `generateSampleData` makes plausible rows from column names, using a seeded random generator, so results repeat. |
-| Page | `apps/frontend/src/features/database/` | React Flow canvas, table editor, rows panel and change summary. State lives in `useDatabaseEditor` and is saved to local storage. |
+| Queries | `packages/core/src/database/query/` | `runQuery`, `checkQuery`, `queryToSql`, and edits that keep queries in step with renames. |
+| Views | `apps/frontend/src/features/database/` | Design view (canvas, table editor) and query view (rows panel, query editor). State lives in `useDatabaseEditor`, is shared by both views, and is saved to local storage. |
 
 ### The key rule: data always obeys the schema
 
@@ -39,8 +45,29 @@ A database is an immutable `{ schema, data }`. Every change builds the next data
 
 Each effect records why it happened (`via`: the column and the row it linked to). The page turns these into sentences like "Also deleted orders row 2, because its "customer" linked to customers row 1", and highlights the tables involved. This is the teaching point from [STORY.md](../../STORY.md): what really happens when you delete a user.
 
+## Queries
+
+A query is JSON, like a block program. It starts from one table, joins others, and keeps the rows that pass every filter:
+
+```json
+{
+  "from": "products",
+  "joins": [{ "table": "order_items", "via": { "table": "order_items", "column": "product" } }],
+  "filters": [{ "table": "order_items", "column": "id", "operator": "empty", "value": null }]
+}
+```
+
+- **Joins follow a link column**, in either direction: forward to the row a link points at (an order's customer), or back to the rows that link here (a customer's orders).
+- **Every join is a left join.** Joining never hides a row; the joined columns are just empty where nothing matched. That's how `never_ordered` above finds products with no order items.
+- **Filters** compare a column with a value: is, is not, more or less than, contains (ignoring case), is empty, is not empty. All filters must pass. As in SQL, a comparison never matches an empty cell.
+- Each table appears once in a query, so a table can't be joined to itself yet.
+- Results stop at 1,000 rows.
+
+Queries are saved by name, like prepared statements, so the logic side can call them later. Renaming a table or column updates saved queries. Removing one leaves the query showing what's wrong. The query view also shows each query as SQL, to teach what a database would run.
+
 ## Not built yet
 
 - AI-generated example data. The sample generator is rule-based for now.
-- Queries, and logic blocks that read or write tables.
+- Logic blocks that run saved queries or write to tables.
+- Query inputs ("orders for this customer"), sorting, and joining a table to itself.
 - Indexes, and many-to-many helpers. A join table works today.

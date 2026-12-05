@@ -3,15 +3,17 @@ import { readStoredJson } from "@/lib/readStoredJson";
 import type { DatabaseEditorState, Layout } from "./DatabaseEditorState";
 import { databaseStorageKey } from "./databaseStorageKey";
 import { layoutSchema } from "./layoutSchema";
+import { readStoredQueries } from "./readStoredQueries";
 
 type Stored = {
   database?: { schema?: unknown; data?: unknown };
   layout?: unknown;
+  queries?: unknown;
 };
 
 /**
  * The database saved in this browser, if it's still valid: a correct schema
- * and rows that obey it. Anything else is ignored.
+ * and rows that obey it, plus its queries. Anything else is ignored.
  */
 export const readStoredState = (): DatabaseEditorState | undefined => {
   try {
@@ -33,7 +35,11 @@ export const readStoredState = (): DatabaseEditorState | undefined => {
         ? (stored.layout as Layout)
         : {};
 
-    return { database, layout: { ...layoutSchema(schema.schema), ...layout } };
+    return {
+      database,
+      layout: { ...layoutSchema(schema.schema), ...layout },
+      queries: readStoredQueries(stored.queries, schema.schema),
+    };
   } catch {
     return undefined;
   }
