@@ -12,11 +12,13 @@ const comparisons: FilterOperator[] = [
 
 const emptiness: FilterOperator[] = ["empty", "not_empty"];
 
-/** The filter operators that make sense for a column type. */
+/**
+ * The filter operators that make sense for a column type. Ids can be empty
+ * too: a left-joined table has no id where nothing matched.
+ */
 export const filterOperatorsFor = (type: QueryColumnType): FilterOperator[] => {
   switch (type) {
     case "id":
-      return comparisons;
     case "number":
     case "link":
       return [...comparisons, ...emptiness];

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { shopQueries } from "../examples/shopQueries";
 import { shopSchema } from "../examples/shopSchema";
 import type { Query } from "./Query";
 import { availableJoins } from "./availableJoins";
@@ -76,7 +77,6 @@ describe("checkQuery", () => {
         { table: "orders", column: "status", operator: "greater", value: "x" },
         { table: "orders", column: "id", operator: "equals", value: "1" },
         { table: "orders", column: "status", operator: "empty", value: "x" },
-        { table: "orders", column: "id", operator: "empty", value: null },
         { table: "customers", column: "name", operator: "equals", value: null },
       ],
     });
@@ -90,9 +90,16 @@ describe("checkQuery", () => {
       },
       { filter: 3, message: "The value for orders.id must be a number." },
       { filter: 4, message: `"empty" doesn't take a value.` },
-      { filter: 5, message: `orders.id can't be filtered with "empty".` },
-      { filter: 6, message: "The value for customers.name must be text." },
+      { filter: 5, message: "The value for customers.name must be text." },
     ]);
+  });
+});
+
+describe("shopQueries", () => {
+  it("are all valid", () => {
+    for (const { query } of shopQueries) {
+      expect(checkQuery(shopSchema, query)).toEqual([]);
+    }
   });
 });
 
