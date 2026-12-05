@@ -50,6 +50,16 @@ Cutaway (`cutaway`, 🍰) is an educational visual full-stack playground for dat
 
 Use `FullScreenLoading` from `@/components/ui-states/full-screen-loading` for full-viewport startup/Suspense loading states, and the inline primitives in `@/components/ui-states/ui-states` for in-view loading, error, empty, and success states.
 
+### ArcNet capabilities and secrets
+
+- **Selected capabilities:** shared secrets and variables (minimal setup) plus the preinstalled managed desktop release workflow (which skips cleanly when no Electron app is present). Package releases and hosted application deployments are not selected.
+- **Forum sources (`mp-lb/mp-lb`):**
+  - Secrets: `/admin/standard-secrets.json.enc` (`ARCNET_STANDARD_SECRETS_KEY`) and `/projects/cutaway/secrets.json.enc` (`ARCNET_PROJECT_SECRETS_KEY`).
+  - Variables: `/admin/standard-variables.json` and `/projects/cutaway/variables.json`.
+- **Consumers and snapshots:** `.arcnet/arcnet.yaml` defines the sources and currently has `consumers: {}`. Encrypted secret snapshots live in `.arcnet/secrets/*.json.enc` and variable snapshots live in `.arcnet/variables/*.json`.
+- **Keys and syncing:** GitHub Actions secrets on `mp-lb/cutaway` hold the decryption keys for CI. Refresh committed snapshots with `pnpm exec arcnet secrets sync` and `pnpm exec arcnet variables sync`.
+- **Local use:** Verify local decryption with `pnpm exec arcnet env check --password` and run commands with mapped secrets using `pnpm exec arcnet env run --consumer <name> -- <command>`. Keep local-only secrets in untracked `.env` and non-secret local defaults in tracked `.env.local`; never commit plaintext secrets.
+
 ### Policies and audits
 
 - Follow [docs/delivery-policy.md](docs/delivery-policy.md) (Eager delivery policy).
@@ -137,3 +147,31 @@ CLI reference: https://ui.shadcn.com/docs/cli.
 When the Shad augmentation is installed, use its `FullScreenLoading` and dot-matrix loader for full-screen application/session readiness and root Suspense gates. Keep inline loaders inline and preserve the project theme. Electron offline recovery must use packaged assets, independently of the hosted frontend.
 
 Read `fm read shad.md --store mp-lb/augmentations` for registry installation and verification.
+
+
+<!-- arcnet -->
+
+## ArcNet
+
+This project uses ArcNet. `.arcnet/arcnet.yaml` records its configured sources, consumers and selected deployment services. Read that configuration and the project’s delivery instructions before changing infrastructure. Minimal installations may only manage secrets/variables; do not assume an application is deployed.
+
+Keep deployment build paths, runtime entrypoints, health settings and domains aligned with the actual applications. Local databases are not automatically deployment services. Verify the relevant workflow and runtime result after delivery.
+
+Setup and updates: `fm read extensions/arcnet/README.md --store mp-lb/fssstack` and `fm read SETUP.md --store mp-lb/arcnet`.
+
+## ArcNet secrets and variables
+
+Read `.arcnet/arcnet.yaml` for the actual Forum sources and configured consumers. Source values live in those stores; encrypted snapshots under `.arcnet/secrets/` are committed. GitHub repository secrets contain CI decryption keys, not the plaintext source values.
+
+After changing sources, run `arcnet secrets sync` or `arcnet variables sync` as appropriate and commit refreshed snapshots. Use `arcnet env check --password` for local validation and `arcnet env run --consumer <name> -- <command>` for a configured consumer. Keep plaintext, passwords and decryption keys out of context and Git.
+
+These delivery sources are distinct from local `.env` secrets and `.env.local` non-secret defaults where the project uses those files.
+
+## Desktop releases
+
+Desktop release support is available even when this project has no Electron app. The managed desktop workflow is installed during setup and skips when no app exists; do not add signing consumers to ordinary validation merely for readiness. When adding Electron, follow `fm read desktop-releases.md --store mp-lb/arcnet` for app metadata and release credentials; the existing workflow discovers the app at runtime and, on each push to `main`, releases it when its installer inputs changed, versioned from the run number. Every desktop app uses this managed workflow; when adopting ArcNet with an existing desktop app, replace its custom release workflow. Desktop releases do not require hosted services. Electron Kit and the FSS Stack extension own runtime integration.
+
+
+## Delivery
+
+Push `main` to run the configured delivery workflows for applications and packages. Check GitHub Actions and follow any project-specific release exceptions.

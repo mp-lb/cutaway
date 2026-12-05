@@ -1,0 +1,18 @@
+version: 1
+project: cutaway
+repository: mp-lb/cutaway
+environment: mp-lb
+variables:
+  store: mp-lb/mp-lb
+  paths:
+    - /admin/standard-variables.json
+    - /projects/cutaway/variables.json
+secrets:
+  sources:
+    - key: ARCNET_STANDARD_SECRETS_KEY
+      store: mp-lb/mp-lb
+      path: /admin/standard-secrets.json.enc
+    - key: ARCNET_PROJECT_SECRETS_KEY
+      store: mp-lb/mp-lb
+      path: /projects/cutaway/secrets.json.enc
+  consumers: {}
