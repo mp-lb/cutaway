@@ -1,4 +1,4 @@
-import type { BinaryOperator } from "../program/Expression";
+import type { BinaryOperator } from "../dsl/Expression";
 import type { Value } from "../values/Value";
 import { describeType } from "../values/describeType";
 import { valuesEqual } from "../values/valuesEqual";
@@ -25,7 +25,7 @@ export const applyComparison = (
   operator: ComparisonOperator,
   left: Value,
   right: Value,
-  blockId: string,
+  nodeId: string | undefined,
 ): boolean => {
   if (operator === "equal") return valuesEqual(left, right);
   if (operator === "not_equal") return !valuesEqual(left, right);
@@ -37,7 +37,7 @@ export const applyComparison = (
   if (!comparable) {
     throw new RuntimeError(
       `Can't compare ${describeType(left)} with ${describeType(right)}.`,
-      blockId,
+      nodeId,
     );
   }
 

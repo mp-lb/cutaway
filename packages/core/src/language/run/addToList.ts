@@ -13,11 +13,11 @@ export const addToList = (
   name: string,
   item: Value,
   context: ExecutionContext,
-  blockId: string,
+  nodeId: string | undefined,
 ) => {
   const list = requireList(
-    readVariable(name, context, blockId),
-    blockId,
+    readVariable(name, context, nodeId),
+    nodeId,
     `Adding to "${name}"`,
   );
 
@@ -26,9 +26,9 @@ export const addToList = (
   if (list.length >= maxListLength) {
     throw new RuntimeError(
       `The list "${name}" can't hold more than ${maxListLength.toLocaleString("en")} items.`,
-      blockId,
+      nodeId,
     );
   }
 
-  list.push(copyValue(item, context, blockId));
+  list.push(copyValue(item, context, nodeId));
 };

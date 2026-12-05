@@ -4,7 +4,7 @@ import type { LogEntry } from "./LogEntry";
 export type RunFailure = {
   message: string;
   /** The block that caused the problem, when there is one. */
-  blockId?: string;
+  nodeId?: string;
 };
 
 /** What happened when an endpoint was called. */

@@ -1,4 +1,4 @@
-import type { RoundMode } from "../program/Expression";
+import type { RoundMode } from "../dsl/Expression";
 
 /** Rounds a number to a whole number. */
 export const roundNumber = (value: number, mode: RoundMode): number => {

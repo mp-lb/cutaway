@@ -1,4 +1,4 @@
-import type { Statement } from "../program/Statement";
+import type { Statement } from "../dsl/Statement";
 import type { CompileContext } from "./CompileContext";
 import type { SerializedBlock } from "./SerializedWorkspace";
 import { compileExpression } from "./compileExpression";
@@ -17,7 +17,7 @@ export const compileStatementChain = (
 
     if (!compiler) {
       context.problems.push({
-        blockId: block.id,
+        nodeId: block.id,
         message: "This block can't be used as a step.",
       });
 

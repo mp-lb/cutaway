@@ -1,16 +1,20 @@
-import { Input } from "@/components/ui/input";
+import type { EndpointInput } from "@mp-lb/cutaway-core";
+import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
+import { InputField } from "./InputField";
 
 type EndpointInputsProps = {
-  inputs: string[];
+  inputs: EndpointInput[];
   values: Record<string, string>;
+  errors: Record<string, string>;
   onChange: (input: string, value: string) => void;
 };
 
-/** One field per endpoint input. Numbers and true/false are recognised. */
+/** One field per endpoint input, each suited to the input's type. */
 export function EndpointInputs({
   inputs,
   values,
+  errors,
   onChange,
 }: EndpointInputsProps) {
   if (inputs.length === 0) {
@@ -24,13 +28,20 @@ export function EndpointInputs({
   return (
     <div className="grid gap-3">
       {inputs.map((input) => (
-        <div className="grid gap-2" key={input}>
-          <Label htmlFor={`input-${input}`}>{input}</Label>
-          <Input
-            id={`input-${input}`}
-            onChange={(event) => onChange(input, event.target.value)}
-            value={values[input] ?? ""}
+        <div className="grid gap-2" key={input.name}>
+          <Label htmlFor={`input-${input.name}`}>
+            {input.name}
+            <Badge variant="secondary">{input.type}</Badge>
+          </Label>
+          <InputField
+            error={errors[input.name]}
+            input={input}
+            onChange={(value) => onChange(input.name, value)}
+            value={values[input.name] ?? ""}
           />
+          {errors[input.name] ? (
+            <p className="text-sm text-destructive">{errors[input.name]}</p>
+          ) : null}
         </div>
       ))}
     </div>

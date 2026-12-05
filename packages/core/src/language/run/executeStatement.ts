@@ -1,4 +1,4 @@
-import type { Statement } from "../program/Statement";
+import type { Statement } from "../dsl/Statement";
 import { formatValue } from "../values/formatValue";
 import type { ExecutionContext } from "./ExecutionContext";
 import type { ExecutionSignal } from "./ExecutionSignal";
@@ -23,8 +23,8 @@ export const executeStatement = (
   context: ExecutionContext,
   runBody: RunBody,
 ): ExecutionSignal | undefined => {
-  const { blockId } = statement;
-  countStep(context, blockId);
+  const { id: nodeId } = statement;
+  countStep(context, nodeId);
 
   const evaluate = (expression: Parameters<typeof evaluateExpression>[0]) =>
     evaluateExpression(expression, context);
@@ -35,22 +35,22 @@ export const executeStatement = (
       return undefined;
 
     case "change": {
-      const current = readVariable(statement.name, context, blockId);
-      const by = requireNumber(evaluate(statement.by), blockId, '"change by"');
+      const current = readVariable(statement.name, context, nodeId);
+      const by = requireNumber(evaluate(statement.by), nodeId, '"change by"');
 
       const start = requireNumber(
         current,
-        blockId,
+        nodeId,
         `Changing "${statement.name}"`,
       );
 
-      context.variables.set(statement.name, requireFinite(start + by, blockId));
+      context.variables.set(statement.name, requireFinite(start + by, nodeId));
       return undefined;
     }
 
     case "if": {
       for (const branch of statement.branches) {
-        if (requireBoolean(evaluate(branch.condition), blockId, '"if"')) {
+        if (requireBoolean(evaluate(branch.condition), nodeId, '"if"')) {
           return runBody(branch.body, context);
         }
       }
@@ -63,10 +63,10 @@ export const executeStatement = (
     case "for_each":
       return executeLoop(statement, context, runBody);
     case "add_to_list":
-      addToList(statement.name, evaluate(statement.item), context, blockId);
+      addToList(statement.name, evaluate(statement.item), context, nodeId);
       return undefined;
     case "log":
-      writeLog(formatValue(evaluate(statement.value)), context, blockId);
+      writeLog(formatValue(evaluate(statement.value)), context, nodeId);
       return undefined;
     case "return":
       return { kind: "return", value: evaluate(statement.value) };

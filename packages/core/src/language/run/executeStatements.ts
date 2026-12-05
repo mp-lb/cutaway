@@ -1,4 +1,4 @@
-import type { Statement } from "../program/Statement";
+import type { Statement } from "../dsl/Statement";
 import type { ExecutionContext } from "./ExecutionContext";
 import type { ExecutionSignal } from "./ExecutionSignal";
 import { executeStatement } from "./executeStatement";

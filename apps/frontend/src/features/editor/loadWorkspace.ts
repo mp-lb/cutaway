@@ -1,5 +1,5 @@
 import * as Blockly from "blockly";
-import { starterWorkspace } from "./starterWorkspace";
+import { starterWorkspace } from "@mp-lb/cutaway-core";
 
 /** Loads saved blocks, falling back to the example if they can't be read. */
 export const loadWorkspace = (

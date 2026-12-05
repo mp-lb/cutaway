@@ -1,12 +1,17 @@
+import type { SerializedWorkspace } from "../compile/SerializedWorkspace";
+
 /** The example program new visitors start with. */
-export const starterWorkspace = {
+export const starterWorkspace: SerializedWorkspace = {
   blocks: {
     languageVersion: 0,
     blocks: [
       {
         type: "cutaway_endpoint",
         id: "starter-order-total",
-        fields: { NAME: "orderTotal", INPUTS: "price, quantity" },
+        fields: {
+          NAME: "orderTotal",
+          INPUTS: "price: number, quantity: number",
+        },
         inputs: {
           BODY: {
             block: {
@@ -140,7 +145,7 @@ export const starterWorkspace = {
       {
         type: "cutaway_endpoint",
         id: "starter-count-to",
-        fields: { NAME: "countTo", INPUTS: "n" },
+        fields: { NAME: "countTo", INPUTS: "n: number" },
         inputs: {
           BODY: {
             block: {

@@ -5,7 +5,7 @@ import { RuntimeError } from "./RuntimeError";
 export const readListItem = (
   list: Value[],
   position: number,
-  blockId: string,
+  nodeId: string | undefined,
 ): Value => {
   if (Number.isInteger(position) && position >= 1 && position <= list.length) {
     return list[position - 1] ?? null;
@@ -14,6 +14,6 @@ export const readListItem = (
   const size = list.length === 1 ? "1 item" : `${list.length} items`;
   throw new RuntimeError(
     `There's no item ${position} in a list of ${size}. The first item is item 1.`,
-    blockId,
+    nodeId,
   );
 };

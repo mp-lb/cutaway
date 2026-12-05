@@ -4,15 +4,15 @@ import type { ExecutionContext } from "./ExecutionContext";
 export const writeLog = (
   text: string,
   context: ExecutionContext,
-  blockId: string,
+  nodeId: string | undefined,
 ) => {
   const { maxLogEntries } = context.limits;
 
   if (context.logs.length < maxLogEntries) {
-    context.logs.push({ blockId, text });
+    context.logs.push({ nodeId, text });
   } else if (context.logs.length === maxLogEntries) {
     context.logs.push({
-      blockId,
+      nodeId,
       text: `(Log limit of ${maxLogEntries} lines reached; later lines are hidden.)`,
     });
   }

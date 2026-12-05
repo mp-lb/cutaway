@@ -1,20 +1,22 @@
-import type { Program, RunResult } from "@mp-lb/cutaway-core";
+import type { CompileResult, RunResult } from "@mp-lb/cutaway-core";
 
 /** Warning text per block, from compile problems and the last run's error. */
 export const buildMarkers = (
-  program: Program,
+  compiled: CompileResult,
   result: RunResult | undefined,
 ): Map<string, string> => {
   const markers = new Map<string, string>();
 
-  for (const { blockId, message } of program.problems) {
-    const existing = markers.get(blockId);
+  for (const { nodeId, message } of compiled.problems) {
+    if (!nodeId) continue;
 
-    markers.set(blockId, existing ? `${existing}\n${message}` : message);
+    const existing = markers.get(nodeId);
+
+    markers.set(nodeId, existing ? `${existing}\n${message}` : message);
   }
 
-  if (result && !result.ok && result.error.blockId) {
-    markers.set(result.error.blockId, result.error.message);
+  if (result && !result.ok && result.error.nodeId) {
+    markers.set(result.error.nodeId, result.error.message);
   }
 
   return markers;

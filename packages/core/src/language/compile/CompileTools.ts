@@ -1,5 +1,5 @@
-import type { Expression } from "../program/Expression";
-import type { Statement } from "../program/Statement";
+import type { Expression } from "../dsl/Expression";
+import type { Statement } from "../dsl/Statement";
 
 /**
  * Helpers handed to each block compiler for compiling the blocks plugged into

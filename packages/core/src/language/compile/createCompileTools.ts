@@ -1,5 +1,5 @@
-import type { Expression } from "../program/Expression";
-import type { Statement } from "../program/Statement";
+import type { Expression } from "../dsl/Expression";
+import type { Statement } from "../dsl/Statement";
 import type { CompileContext } from "./CompileContext";
 import type { CompileTools } from "./CompileTools";
 import type { SerializedBlock } from "./SerializedWorkspace";
@@ -28,7 +28,7 @@ export const createCompileTools = (
 
     if (!child) {
       context.problems.push({
-        blockId: block.id,
+        nodeId: block.id,
         message: `The "${label}" slot is empty.`,
       });
 
@@ -47,7 +47,7 @@ export const createCompileTools = (
     const name = variableName(block, fieldName, context);
     if (name) return name;
     context.problems.push({
-      blockId: block.id,
+      nodeId: block.id,
       message: "Choose a variable for this block.",
     });
 

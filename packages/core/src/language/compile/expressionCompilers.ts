@@ -1,9 +1,4 @@
-import type {
-  BinaryOperator,
-  Expression,
-  RoundMode,
-} from "../program/Expression";
-import type { CompileContext } from "./CompileContext";
+import type { BinaryOperator, Expression, RoundMode } from "../dsl/Expression";
 import type { CompileTools } from "./CompileTools";
 import type { SerializedBlock } from "./SerializedWorkspace";
 import { allDefined } from "./allDefined";
@@ -11,7 +6,6 @@ import { fieldText } from "./fieldText";
 
 type ExpressionCompiler = (
   block: SerializedBlock,
-  context: CompileContext,
   tools: CompileTools,
 ) => Expression | undefined;
 
@@ -37,7 +31,7 @@ const roundModes: Record<string, RoundMode> = {
   ROUNDDOWN: "round_down",
 };
 
-const binary: ExpressionCompiler = (block, _context, tools) => {
+const binary: ExpressionCompiler = (block, tools) => {
   const operator = operators[fieldText(block, "OP")];
 
   const operands = [
@@ -47,12 +41,12 @@ const binary: ExpressionCompiler = (block, _context, tools) => {
 
   if (!operator || !allDefined(operands)) return undefined;
   const [left, right] = operands;
-  return { blockId: block.id, kind: "binary", operator, left, right };
+  return { id: block.id, kind: "binary", operator, left, right };
 };
 
-const length: ExpressionCompiler = (block, _context, tools) => {
+const length: ExpressionCompiler = (block, tools) => {
   const operand = tools.value("VALUE", "value");
-  return operand && { blockId: block.id, kind: "length", operand };
+  return operand && { id: block.id, kind: "length", operand };
 };
 
 const joinPartCount = (block: SerializedBlock): number => {
@@ -63,44 +57,35 @@ const joinPartCount = (block: SerializedBlock): number => {
 /** Compilers for every block that produces a value, by block type. */
 export const expressionCompilers: Record<string, ExpressionCompiler> = {
   math_number: (block) => ({
-    blockId: block.id,
+    id: block.id,
     kind: "literal",
     value: Number(fieldText(block, "NUM")),
   }),
   text: (block) => ({
-    blockId: block.id,
+    id: block.id,
     kind: "literal",
     value: fieldText(block, "TEXT"),
   }),
   logic_boolean: (block) => ({
-    blockId: block.id,
+    id: block.id,
     kind: "literal",
     value: fieldText(block, "BOOL") === "TRUE",
   }),
-  variables_get: (block, _context, tools) => {
+  variables_get: (block, tools) => {
     const name = tools.variable("VAR");
     return name === undefined
       ? undefined
-      : { blockId: block.id, kind: "variable", name };
+      : { id: block.id, kind: "variable", name };
   },
-  cutaway_input: (block, context) => {
-    const name = fieldText(block, "NAME").trim();
-
-    if (!context.inputs.includes(name)) {
-      context.problems.push({
-        blockId: block.id,
-        message: `This endpoint has no input called "${name}".`,
-      });
-
-      return undefined;
-    }
-
-    return { blockId: block.id, kind: "input", name };
-  },
+  cutaway_input: (block) => ({
+    id: block.id,
+    kind: "input",
+    name: fieldText(block, "NAME").trim(),
+  }),
   math_arithmetic: binary,
   logic_compare: binary,
   logic_operation: binary,
-  math_modulo: (block, _context, tools) => {
+  math_modulo: (block, tools) => {
     const operands = [
       tools.value("DIVIDEND", "number"),
       tools.value("DIVISOR", "divisor"),
@@ -109,25 +94,23 @@ export const expressionCompilers: Record<string, ExpressionCompiler> = {
     if (!allDefined(operands)) return undefined;
     const [left, right] = operands;
     return {
-      blockId: block.id,
+      id: block.id,
       kind: "binary",
       operator: "modulo",
       left,
       right,
     };
   },
-  logic_negate: (block, _context, tools) => {
+  logic_negate: (block, tools) => {
     const operand = tools.value("BOOL", "condition");
-    return operand && { blockId: block.id, kind: "not", operand };
+    return operand && { id: block.id, kind: "not", operand };
   },
-  math_round: (block, _context, tools) => {
+  math_round: (block, tools) => {
     const mode = roundModes[fieldText(block, "OP")];
     const operand = tools.value("NUM", "number");
-    return (
-      mode && operand && { blockId: block.id, kind: "round", mode, operand }
-    );
+    return mode && operand && { id: block.id, kind: "round", mode, operand };
   },
-  math_random_int: (block, _context, tools) => {
+  math_random_int: (block, tools) => {
     const bounds = [
       tools.value("FROM", "from"),
       tools.value("TO", "to"),
@@ -135,19 +118,19 @@ export const expressionCompilers: Record<string, ExpressionCompiler> = {
 
     if (!allDefined(bounds)) return undefined;
     const [from, to] = bounds;
-    return { blockId: block.id, kind: "random", from, to };
+    return { id: block.id, kind: "random", from, to };
   },
-  text_join: (block, _context, tools) => {
+  text_join: (block, tools) => {
     const parts = Array.from({ length: joinPartCount(block) }, (_, index) =>
       tools.optionalValue(`ADD${index}`),
     ).filter((part) => part !== undefined);
 
-    return { blockId: block.id, kind: "join", parts };
+    return { id: block.id, kind: "join", parts };
   },
   text_length: length,
   lists_length: length,
-  lists_create_empty: (block) => ({ blockId: block.id, kind: "empty_list" }),
-  cutaway_list_item: (block, _context, tools) => {
+  lists_create_empty: (block) => ({ id: block.id, kind: "empty_list" }),
+  cutaway_list_item: (block, tools) => {
     const operands = [
       tools.value("INDEX", "position"),
       tools.value("LIST", "list"),
@@ -155,6 +138,6 @@ export const expressionCompilers: Record<string, ExpressionCompiler> = {
 
     if (!allDefined(operands)) return undefined;
     const [index, list] = operands;
-    return { blockId: block.id, kind: "list_item", index, list };
+    return { id: block.id, kind: "list_item", index, list };
   },
 };

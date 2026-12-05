@@ -1,4 +1,4 @@
-import type { Expression } from "../program/Expression";
+import type { Expression } from "../dsl/Expression";
 import type { Value } from "../values/Value";
 import { applyArithmetic } from "./applyArithmetic";
 import { applyComparison } from "./applyComparison";
@@ -14,13 +14,13 @@ export const applyBinary = (
   expression: BinaryExpression,
   evaluate: (expression: Expression) => Value,
 ): Value => {
-  const { operator, blockId } = expression;
+  const { operator, id: nodeId } = expression;
 
   if (operator === "and" || operator === "or") {
     const purpose = `"${operator}"`;
-    const left = requireBoolean(evaluate(expression.left), blockId, purpose);
+    const left = requireBoolean(evaluate(expression.left), nodeId, purpose);
     if (operator === "and" ? !left : left) return left;
-    return requireBoolean(evaluate(expression.right), blockId, purpose);
+    return requireBoolean(evaluate(expression.right), nodeId, purpose);
   }
 
   const left = evaluate(expression.left);
@@ -33,8 +33,8 @@ export const applyBinary = (
     case "less_or_equal":
     case "greater":
     case "greater_or_equal":
-      return applyComparison(operator, left, right, blockId);
+      return applyComparison(operator, left, right, nodeId);
     default:
-      return applyArithmetic(operator, left, right, blockId);
+      return applyArithmetic(operator, left, right, nodeId);
   }
 };

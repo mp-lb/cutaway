@@ -20,13 +20,13 @@ const input = (id: string, name: string) => ({
   fields: { NAME: name },
 });
 
-const addWorkspace: SerializedWorkspace = {
+const calculator = (op: "ADD" | "DIVIDE"): SerializedWorkspace => ({
   blocks: {
     blocks: [
       {
         type: "cutaway_endpoint",
         id: "endpoint",
-        fields: { NAME: "add", INPUTS: "a, b" },
+        fields: { NAME: "calculate", INPUTS: "a: number, b: number" },
         inputs: {
           BODY: {
             block: {
@@ -36,8 +36,8 @@ const addWorkspace: SerializedWorkspace = {
                 VALUE: {
                   block: {
                     type: "math_arithmetic",
-                    id: "sum",
-                    fields: { OP: "ADD" },
+                    id: "maths",
+                    fields: { OP: op },
                     inputs: {
                       A: { block: input("a", "a") },
                       B: { block: input("b", "b") },
@@ -51,62 +51,80 @@ const addWorkspace: SerializedWorkspace = {
       },
     ],
   },
+});
+
+type HarnessProps = {
+  workspace: SerializedWorkspace;
+  onShowBlock?: (nodeId: string) => void;
 };
 
-function Harness({
-  onShowBlock = vi.fn(),
-}: {
-  onShowBlock?: (id: string) => void;
-}) {
+function Harness({ workspace, onShowBlock = vi.fn() }: HarnessProps) {
   const [result, setResult] = useState<RunResult>();
 
   return (
     <RunPanel
+      compiled={compileWorkspace(workspace)}
       onResult={setResult}
       onShowBlock={onShowBlock}
-      program={compileWorkspace(addWorkspace)}
       result={result}
     />
   );
 }
 
+const fillAndRun = async (a: string, b: string) => {
+  const user = userEvent.setup();
+
+  if (a) await user.type(screen.getByRole("textbox", { name: /^a/ }), a);
+  if (b) await user.type(screen.getByRole("textbox", { name: /^b/ }), b);
+  await user.click(screen.getByRole("button", { name: "Run" }));
+
+  return user;
+};
+
 describe("RunPanel", () => {
-  it("calls an endpoint with the typed inputs and shows the result", async () => {
-    const user = userEvent.setup();
+  it("converts fields to their input types and shows the result", async () => {
+    render(<Harness workspace={calculator("ADD")} />);
 
-    render(<Harness />);
-
-    await user.type(screen.getByLabelText("a"), "2");
-    await user.type(screen.getByLabelText("b"), "40");
-    await user.click(screen.getByRole("button", { name: "Run" }));
+    await fillAndRun("2", "40");
 
     expect(screen.getByText("42")).toBeInTheDocument();
   });
 
-  it("shows runtime errors with a link to the block", async () => {
-    const user = userEvent.setup();
+  it("explains fields that don't match their type, without running", async () => {
     const onShowBlock = vi.fn();
 
-    render(<Harness onShowBlock={onShowBlock} />);
+    render(<Harness onShowBlock={onShowBlock} workspace={calculator("ADD")} />);
 
-    await user.type(screen.getByLabelText("a"), "hello");
-    await user.type(screen.getByLabelText("b"), "1");
-    await user.click(screen.getByRole("button", { name: "Run" }));
+    await fillAndRun("hello", "");
 
-    expect(screen.getByText(/use the "join" block/)).toBeInTheDocument();
+    expect(screen.getByText('Input "a" must be a number.')).toBeInTheDocument();
+    expect(screen.getByText('Input "b" must be a number.')).toBeInTheDocument();
+    expect(screen.queryByText("Returned")).not.toBeInTheDocument();
+  });
+
+  it("shows runtime errors with a link to the block", async () => {
+    const onShowBlock = vi.fn();
+
+    render(
+      <Harness onShowBlock={onShowBlock} workspace={calculator("DIVIDE")} />,
+    );
+
+    const user = await fillAndRun("1", "0");
+
+    expect(screen.getByText("Can't divide by zero.")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Show block" }));
-    expect(onShowBlock).toHaveBeenCalledWith("sum");
+    expect(onShowBlock).toHaveBeenCalledWith("maths");
   });
 
   it("lists compile problems", () => {
     render(
       <RunPanel
+        compiled={{
+          program: { endpoints: [] },
+          problems: [{ nodeId: "x", message: 'The "value" slot is empty.' }],
+        }}
         onResult={vi.fn()}
         onShowBlock={vi.fn()}
-        program={{
-          endpoints: [],
-          problems: [{ blockId: "x", message: 'The "value" slot is empty.' }],
-        }}
         result={undefined}
       />,
     );

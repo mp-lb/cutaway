@@ -23,11 +23,11 @@ export function Playground() {
   const [workspace, setWorkspace] = useState<SerializedWorkspace>({});
   const [result, setResult] = useState<RunResult>();
   const dark = useIsDarkMode();
-  const program = useMemo(() => compileWorkspace(workspace), [workspace]);
+  const compiled = useMemo(() => compileWorkspace(workspace), [workspace]);
 
   const markers = useMemo(
-    () => buildMarkers(program, result),
-    [program, result],
+    () => buildMarkers(compiled, result),
+    [compiled, result],
   );
 
   const handleChange = useCallback((state: SerializedWorkspace) => {
@@ -69,7 +69,7 @@ export function Playground() {
             <RunPanel
               onResult={setResult}
               onShowBlock={showBlock}
-              program={program}
+              compiled={compiled}
               result={result}
             />
           </ScrollArea>

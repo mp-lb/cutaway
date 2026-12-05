@@ -1,4 +1,4 @@
-import type { Statement } from "../program/Statement";
+import type { Statement } from "../dsl/Statement";
 import type { ExecutionContext } from "./ExecutionContext";
 import type { ExecutionSignal } from "./ExecutionSignal";
 import { countStep } from "./countStep";
@@ -23,17 +23,17 @@ export const executeLoop = (
   context: ExecutionContext,
   runBody: RunBody,
 ): ExecutionSignal | undefined => {
-  const { blockId } = loop;
+  const { id: nodeId } = loop;
 
   if (loop.kind === "repeat") {
     const times = requireNumber(
       evaluateExpression(loop.times, context),
-      blockId,
+      nodeId,
       '"repeat"',
     );
 
     for (let pass = 0; pass < Math.floor(times); pass += 1) {
-      countStep(context, blockId);
+      countStep(context, nodeId);
       const signal = runBody(loop.body, context);
       if (signal) return signal;
     }
@@ -43,11 +43,11 @@ export const executeLoop = (
 
   if (loop.kind === "repeat_while") {
     for (;;) {
-      countStep(context, blockId);
+      countStep(context, nodeId);
 
       const condition = requireBoolean(
         evaluateExpression(loop.condition, context),
-        blockId,
+        nodeId,
         `"repeat ${loop.mode}"`,
       );
 
@@ -59,12 +59,12 @@ export const executeLoop = (
 
   const list = requireList(
     evaluateExpression(loop.list, context),
-    blockId,
+    nodeId,
     '"for each"',
   );
 
   for (const item of [...list]) {
-    countStep(context, blockId);
+    countStep(context, nodeId);
     context.variables.set(loop.name, item);
     const signal = runBody(loop.body, context);
     if (signal) return signal;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { compileWorkspace } from "./compileWorkspace";
+import { parseProgram } from "../dsl/parseProgram";
 import {
   boolean,
   endpoint,
@@ -13,99 +13,137 @@ import {
   text,
   workspace,
 } from "../testing/testBlocks";
+import { compileWorkspace } from "./compileWorkspace";
+
+const messages = (result: ReturnType<typeof compileWorkspace>) =>
+  result.problems.map(({ message }) => message);
 
 describe("compileWorkspace", () => {
-  it("compiles an endpoint with its inputs and steps", () => {
-    const program = compileWorkspace(
-      workspace([
-        endpoint("add", "a, b", returns(math(input("a"), "+", input("b")))),
-      ]),
+  it("turns an endpoint block into DSL, keeping block ids on nodes", () => {
+    const sum = math(input("a"), "+", input("b"));
+
+    const result = compileWorkspace(
+      workspace([endpoint("add", "a: number, b: number", returns(sum, "r"))]),
     );
 
-    expect(program.problems).toEqual([]);
-    expect(program.endpoints).toHaveLength(1);
-    expect(program.endpoints[0]).toMatchObject({
-      name: "add",
-      inputs: ["a", "b"],
-      body: [{ kind: "return", value: { kind: "binary", operator: "add" } }],
-    });
-  });
-
-  it("ignores loose blocks outside endpoints", () => {
-    const program = compileWorkspace(
-      workspace([log(text("loose")), endpoint("ping", "")]),
-    );
-
-    expect(program.problems).toEqual([]);
-    expect(program.endpoints.map(({ name }) => name)).toEqual(["ping"]);
-  });
-
-  it("reports an empty slot on the block that has it", () => {
-    const empty = returns(undefined, "the-return");
-
-    const program = compileWorkspace(
-      workspace([endpoint("broken", "", empty)]),
-    );
-
-    expect(program.endpoints).toEqual([]);
-    expect(program.problems).toEqual([
-      { blockId: "the-return", message: 'The "value" slot is empty.' },
+    expect(result.problems).toEqual([]);
+    expect(result.program.endpoints).toEqual([
+      {
+        id: expect.any(String),
+        name: "add",
+        inputs: [
+          { name: "a", type: "number" },
+          { name: "b", type: "number" },
+        ],
+        body: [
+          {
+            id: "r",
+            kind: "return",
+            value: {
+              id: sum.id,
+              kind: "binary",
+              operator: "add",
+              left: { id: expect.any(String), kind: "input", name: "a" },
+              right: { id: expect.any(String), kind: "input", name: "b" },
+            },
+          },
+        ],
+      },
     ]);
   });
 
-  it("reports inputs the endpoint doesn't declare", () => {
-    const program = compileWorkspace(
-      workspace([endpoint("greet", "name", returns(input("nmae")))]),
+  it("ignores loose blocks outside endpoints", () => {
+    const result = compileWorkspace(
+      workspace([log(text("loose")), endpoint("ping", "")]),
     );
 
-    expect(program.problems[0]?.message).toBe(
-      'This endpoint has no input called "nmae".',
+    expect(result.problems).toEqual([]);
+    expect(result.program.endpoints.map(({ name }) => name)).toEqual(["ping"]);
+  });
+
+  it("reports an empty slot on the block that has it", () => {
+    const result = compileWorkspace(
+      workspace([endpoint("broken", "", returns(undefined, "the-return"))]),
     );
+
+    expect(result.program.endpoints).toEqual([]);
+    expect(result.problems).toEqual([
+      { nodeId: "the-return", message: 'The "value" slot is empty.' },
+    ]);
+  });
+
+  it("requires every input to have a known type", () => {
+    const result = compileWorkspace(
+      workspace([endpoint("e", "price, note: words")]),
+    );
+
+    expect(messages(result)).toEqual([
+      'Give "price" a type, like "price: number". Types are number, text, boolean, list.',
+      '"words" isn\'t a type. Types are number, text, boolean, list.',
+    ]);
+  });
+
+  it("accepts input types in any case", () => {
+    const result = compileWorkspace(workspace([endpoint("e", "n: Number")]));
+
+    expect(result.program.endpoints[0]?.inputs).toEqual([
+      { name: "n", type: "number" },
+    ]);
+  });
+
+  it("reports inputs the endpoint doesn't declare, on the input block", () => {
+    const typo = input("nmae");
+
+    const result = compileWorkspace(
+      workspace([endpoint("greet", "name: text", returns(typo))]),
+    );
+
+    expect(result.problems).toEqual([
+      { nodeId: typo.id, message: 'This endpoint has no input called "nmae".' },
+    ]);
   });
 
   it("reports a variable block with no variable chosen", () => {
-    const program = compileWorkspace(
+    const result = compileWorkspace(
       workspace([endpoint("e", "", set("missing", number(1)))]),
     );
 
-    expect(program.problems[0]?.message).toBe(
-      "Choose a variable for this block.",
-    );
+    expect(messages(result)).toEqual(["Choose a variable for this block."]);
   });
 
   it("reports invalid and duplicate names", () => {
-    const program = compileWorkspace(
+    const result = compileWorkspace(
       workspace([
-        endpoint("my endpoint", "x, x, 2y"),
+        endpoint("my endpoint", "x: text, x: text, 2y: text"),
         endpoint("same", ""),
         endpoint("same", ""),
       ]),
     );
 
-    expect(program.problems.map(({ message }) => message)).toEqual([
+    expect(messages(result)).toEqual([
       expect.stringContaining('"my endpoint" isn\'t a valid endpoint name'),
       expect.stringContaining('"2y" isn\'t a valid input name'),
       "Two inputs have the same name.",
       'Another endpoint is already called "same".',
     ]);
 
-    expect(program.endpoints.map(({ name }) => name)).toEqual(["same"]);
+    expect(result.program.endpoints.map(({ name }) => name)).toEqual(["same"]);
   });
 
   it("keeps working endpoints when another has problems", () => {
-    const program = compileWorkspace(
+    const result = compileWorkspace(
       workspace([
         endpoint("good", "", returns(number(1))),
         endpoint("bad", "", returns()),
       ]),
     );
 
-    expect(program.endpoints.map(({ name }) => name)).toEqual(["good"]);
-    expect(program.problems).toHaveLength(1);
+    expect(result.program.endpoints.map(({ name }) => name)).toEqual(["good"]);
+    expect(result.problems).toHaveLength(1);
   });
 
   it("compiles else-if and else branches", () => {
-    const program = compileWorkspace(
+    const result = compileWorkspace(
       workspace([
         endpoint(
           "pick",
@@ -121,23 +159,34 @@ describe("compileWorkspace", () => {
       ]),
     );
 
-    expect(program.endpoints[0]?.body[0]).toMatchObject({
+    expect(result.program.endpoints[0]?.body[0]).toMatchObject({
       kind: "if",
       branches: [
-        { body: [{ kind: "return" }] },
-        { body: [{ kind: "return" }] },
+        { condition: { kind: "literal", value: false } },
+        { condition: { kind: "literal", value: true } },
       ],
-      otherwise: [{ kind: "return" }],
+      otherwise: [{ kind: "return", value: { kind: "literal", value: 3 } }],
     });
   });
 
   it("reports blocks Cutaway doesn't know", () => {
-    const program = compileWorkspace(
+    const result = compileWorkspace(
       workspace([endpoint("e", "", { type: "mystery_block", id: "m" })]),
     );
 
-    expect(program.problems).toEqual([
-      { blockId: "m", message: "This block can't be used as a step." },
+    expect(result.problems).toEqual([
+      { nodeId: "m", message: "This block can't be used as a step." },
     ]);
+  });
+
+  it("produces a program that passes DSL validation", () => {
+    const result = compileWorkspace(
+      workspace([endpoint("add", "a: number", returns(input("a")))]),
+    );
+
+    expect(parseProgram(JSON.parse(JSON.stringify(result.program)))).toEqual({
+      ok: true,
+      program: result.program,
+    });
   });
 });

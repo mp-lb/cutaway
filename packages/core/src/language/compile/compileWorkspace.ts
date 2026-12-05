@@ -1,35 +1,36 @@
-import type { Program } from "../program/Program";
+import { checkProgram } from "../dsl/checkProgram";
+import type { CompileResult } from "./CompileResult";
 import type { SerializedWorkspace } from "./SerializedWorkspace";
 import { compileEndpoint } from "./compileEndpoint";
 
 /**
- * Compiles a Blockly workspace into a program. Only endpoint blocks and the
- * blocks inside them run; loose blocks elsewhere on the canvas are ignored.
+ * Compiles a Blockly workspace into a DSL program. Only endpoint blocks and
+ * the blocks inside them count; loose blocks elsewhere on the canvas are
+ * ignored.
  */
-export const compileWorkspace = (workspace: SerializedWorkspace): Program => {
+export const compileWorkspace = (
+  workspace: SerializedWorkspace,
+): CompileResult => {
   const variableNames = new Map(
     (workspace.variables ?? []).map((variable) => [variable.id, variable.name]),
   );
 
-  const results = (workspace.blocks?.blocks ?? [])
+  const compiled = (workspace.blocks?.blocks ?? [])
     .filter((block) => block.type === "cutaway_endpoint")
     .map((block) => compileEndpoint(block, variableNames));
 
-  const program: Program = { endpoints: [], problems: [] };
-  const seenNames = new Set<string>();
+  const checks = checkProgram({
+    endpoints: compiled.map(({ endpoint }) => endpoint),
+  });
 
-  for (const { endpoint, problems } of results) {
-    if (seenNames.has(endpoint.name)) {
-      problems.push({
-        blockId: endpoint.blockId,
-        message: `Another endpoint is already called "${endpoint.name}".`,
-      });
-    }
+  const result: CompileResult = { program: { endpoints: [] }, problems: [] };
 
-    seenNames.add(endpoint.name);
-    if (problems.length === 0) program.endpoints.push(endpoint);
-    program.problems.push(...problems);
-  }
+  checks.forEach(({ endpoint, problems }, index) => {
+    const allProblems = [...(compiled[index]?.problems ?? []), ...problems];
 
-  return program;
+    if (allProblems.length === 0) result.program.endpoints.push(endpoint);
+    result.problems.push(...allProblems);
+  });
+
+  return result;
 };

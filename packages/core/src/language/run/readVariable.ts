@@ -6,12 +6,12 @@ import { RuntimeError } from "./RuntimeError";
 export const readVariable = (
   name: string,
   context: ExecutionContext,
-  blockId: string,
+  nodeId: string | undefined,
 ): Value => {
   const value = context.variables.get(name);
   if (value !== undefined) return value;
   throw new RuntimeError(
     `The variable "${name}" doesn't have a value yet. Set it first.`,
-    blockId,
+    nodeId,
   );
 };

@@ -1,4 +1,4 @@
-import type { BinaryOperator } from "../program/Expression";
+import type { BinaryOperator } from "../dsl/Expression";
 import type { Value } from "../values/Value";
 import { describeType } from "../values/describeType";
 import { RuntimeError } from "./RuntimeError";
@@ -36,7 +36,7 @@ export const applyArithmetic = (
   operator: ArithmeticOperator,
   left: Value,
   right: Value,
-  blockId: string,
+  nodeId: string | undefined,
 ): number => {
   if (
     operator === "add" &&
@@ -44,16 +44,16 @@ export const applyArithmetic = (
   ) {
     throw new RuntimeError(
       `Can't add ${describeType(left)} and ${describeType(right)}. To combine text, use the "join" block.`,
-      blockId,
+      nodeId,
     );
   }
 
-  const a = requireNumber(left, blockId, "This calculation");
-  const b = requireNumber(right, blockId, "This calculation");
+  const a = requireNumber(left, nodeId, "This calculation");
+  const b = requireNumber(right, nodeId, "This calculation");
 
   if ((operator === "divide" || operator === "modulo") && b === 0) {
-    throw new RuntimeError("Can't divide by zero.", blockId);
+    throw new RuntimeError("Can't divide by zero.", nodeId);
   }
 
-  return requireFinite(calculate(operator, a, b), blockId);
+  return requireFinite(calculate(operator, a, b), nodeId);
 };

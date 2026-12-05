@@ -1,10 +1,10 @@
-/** A problem found while running a program, pointing at the block involved. */
+/** A problem found while running a program, pointing at the node involved. */
 export class RuntimeError extends Error {
-  readonly blockId: string;
+  readonly nodeId: string | undefined;
 
-  constructor(message: string, blockId: string) {
+  constructor(message: string, nodeId: string | undefined) {
     super(message);
     this.name = "RuntimeError";
-    this.blockId = blockId;
+    this.nodeId = nodeId;
   }
 }

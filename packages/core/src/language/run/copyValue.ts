@@ -9,11 +9,11 @@ import { countStep } from "./countStep";
 export const copyValue = (
   value: Value,
   context: ExecutionContext,
-  blockId: string,
+  nodeId: string | undefined,
 ): Value => {
   if (!Array.isArray(value)) return value;
   return value.map((item) => {
-    countStep(context, blockId);
-    return copyValue(item, context, blockId);
+    countStep(context, nodeId);
+    return copyValue(item, context, nodeId);
   });
 };

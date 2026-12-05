@@ -23,10 +23,10 @@ export function RunResultView({ result, onShowBlock }: RunResultViewProps) {
         <section className="grid gap-2 rounded-lg border border-destructive/40 bg-destructive/10 p-3">
           <h3 className="text-sm font-medium text-destructive">Error</h3>
           <p className="text-sm">{result.error.message}</p>
-          {result.error.blockId ? (
+          {result.error.nodeId ? (
             <Button
               className="justify-self-start"
-              onClick={() => onShowBlock(result.error.blockId ?? "")}
+              onClick={() => onShowBlock(result.error.nodeId ?? "")}
               size="sm"
               type="button"
               variant="outline"

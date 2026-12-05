@@ -5,8 +5,8 @@ export type ConditionalBranch = {
   body: Statement[];
 };
 
-/** Something a program does. Every node remembers its block. */
-export type Statement = { blockId: string } & (
+/** Something a program does. `id` links a node back to its block. */
+export type Statement = { id?: string } & (
   | { kind: "set"; name: string; value: Expression }
   | { kind: "change"; name: string; by: Expression }
   | { kind: "if"; branches: ConditionalBranch[]; otherwise: Statement[] }

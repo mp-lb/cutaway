@@ -1,4 +1,4 @@
-import type { Expression } from "../program/Expression";
+import type { Expression } from "../dsl/Expression";
 import type { CompileContext } from "./CompileContext";
 import type { SerializedBlock } from "./SerializedWorkspace";
 import { compileStatementChain } from "./compileStatementChain";
@@ -14,7 +14,7 @@ export const compileExpression = (
 
   if (!compiler) {
     context.problems.push({
-      blockId: block.id,
+      nodeId: block.id,
       message: "This block can't be used as a value.",
     });
 
@@ -26,5 +26,5 @@ export const compileExpression = (
     chain: compileStatementChain,
   });
 
-  return compiler(block, context, tools);
+  return compiler(block, tools);
 };

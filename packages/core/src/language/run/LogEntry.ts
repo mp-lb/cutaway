@@ -1,4 +1,4 @@
 export type LogEntry = {
-  blockId: string;
+  nodeId?: string;
   text: string;
 };

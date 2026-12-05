@@ -14,6 +14,9 @@ export type SerializedBlock = {
   inputs?: Record<string, SerializedConnection>;
   next?: SerializedConnection;
   extraState?: unknown;
+  /** Canvas position, only on top-level blocks. */
+  x?: number;
+  y?: number;
 };
 
 export type SerializedVariable = {
@@ -22,6 +25,6 @@ export type SerializedVariable = {
 };
 
 export type SerializedWorkspace = {
-  blocks?: { blocks?: SerializedBlock[] };
+  blocks?: { languageVersion?: number; blocks?: SerializedBlock[] };
   variables?: SerializedVariable[];
 };

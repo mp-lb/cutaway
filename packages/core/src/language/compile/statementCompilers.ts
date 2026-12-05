@@ -1,4 +1,4 @@
-import type { ConditionalBranch, Statement } from "../program/Statement";
+import type { ConditionalBranch, Statement } from "../dsl/Statement";
 import type { CompileTools } from "./CompileTools";
 import type { SerializedBlock } from "./SerializedWorkspace";
 import { allDefined } from "./allDefined";
@@ -38,7 +38,7 @@ export const statementCompilers: Record<string, StatementCompiler> = {
 
     if (!allDefined(parts)) return undefined;
     const [name, value] = parts;
-    return { blockId: block.id, kind: "set", name, value };
+    return { id: block.id, kind: "set", name, value };
   },
   math_change: (block, tools) => {
     const parts = [
@@ -48,7 +48,7 @@ export const statementCompilers: Record<string, StatementCompiler> = {
 
     if (!allDefined(parts)) return undefined;
     const [name, by] = parts;
-    return { blockId: block.id, kind: "change", name, by };
+    return { id: block.id, kind: "change", name, by };
   },
   controls_if: (block, tools) => {
     const branches = Array.from({ length: branchCount(block) }, (_, index) =>
@@ -57,12 +57,12 @@ export const statementCompilers: Record<string, StatementCompiler> = {
 
     const otherwise = hasElse(block) ? tools.statements("ELSE") : [];
     if (!allDefined(branches)) return undefined;
-    return { blockId: block.id, kind: "if", branches, otherwise };
+    return { id: block.id, kind: "if", branches, otherwise };
   },
   controls_repeat_ext: (block, tools) => {
     const times = tools.value("TIMES", "times");
     const body = tools.statements("DO");
-    return times && { blockId: block.id, kind: "repeat", times, body };
+    return times && { id: block.id, kind: "repeat", times, body };
   },
   controls_whileUntil: (block, tools) => {
     const mode = fieldText(block, "MODE") === "UNTIL" ? "until" : "while";
@@ -70,7 +70,7 @@ export const statementCompilers: Record<string, StatementCompiler> = {
     const body = tools.statements("DO");
     return (
       condition && {
-        blockId: block.id,
+        id: block.id,
         kind: "repeat_while",
         mode,
         condition,
@@ -83,20 +83,20 @@ export const statementCompilers: Record<string, StatementCompiler> = {
     const body = tools.statements("DO");
     if (!allDefined(parts)) return undefined;
     const [name, list] = parts;
-    return { blockId: block.id, kind: "for_each", name, list, body };
+    return { id: block.id, kind: "for_each", name, list, body };
   },
   cutaway_list_add: (block, tools) => {
     const parts = [tools.variable("VAR"), tools.value("ITEM", "item")] as const;
     if (!allDefined(parts)) return undefined;
     const [name, item] = parts;
-    return { blockId: block.id, kind: "add_to_list", name, item };
+    return { id: block.id, kind: "add_to_list", name, item };
   },
   cutaway_log: (block, tools) => {
     const value = tools.value("VALUE", "value");
-    return value && { blockId: block.id, kind: "log", value };
+    return value && { id: block.id, kind: "log", value };
   },
   cutaway_return: (block, tools) => {
     const value = tools.value("VALUE", "value");
-    return value && { blockId: block.id, kind: "return", value };
+    return value && { id: block.id, kind: "return", value };
   },
 };

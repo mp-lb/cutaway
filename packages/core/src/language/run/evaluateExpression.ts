@@ -1,4 +1,4 @@
-import type { Expression } from "../program/Expression";
+import type { Expression } from "../dsl/Expression";
 import type { Value } from "../values/Value";
 import { describeType } from "../values/describeType";
 import { formatValue } from "../values/formatValue";
@@ -20,8 +20,8 @@ export const evaluateExpression = (
   expression: Expression,
   context: ExecutionContext,
 ): Value => {
-  const { blockId } = expression;
-  countStep(context, blockId);
+  const { id: nodeId } = expression;
+  countStep(context, nodeId);
   const evaluate = (child: Expression) => evaluateExpression(child, context);
 
   switch (expression.kind) {
@@ -30,18 +30,18 @@ export const evaluateExpression = (
     case "empty_list":
       return [];
     case "variable":
-      return readVariable(expression.name, context, blockId);
+      return readVariable(expression.name, context, nodeId);
     case "input":
       return context.inputs.get(expression.name) ?? null;
     case "binary":
       return applyBinary(expression, evaluate);
     case "not":
-      return !requireBoolean(evaluate(expression.operand), blockId, '"not"');
+      return !requireBoolean(evaluate(expression.operand), nodeId, '"not"');
     case "join":
       return requireTextLength(
         expression.parts.map((part) => formatValue(evaluate(part))).join(""),
         context,
-        blockId,
+        nodeId,
       );
 
     case "length": {
@@ -50,34 +50,34 @@ export const evaluateExpression = (
         return value.length;
       throw new RuntimeError(
         `"length of" needs text or a list, but got ${describeType(value)}.`,
-        blockId,
+        nodeId,
       );
     }
 
     case "round":
       return roundNumber(
-        requireNumber(evaluate(expression.operand), blockId, "Rounding"),
+        requireNumber(evaluate(expression.operand), nodeId, "Rounding"),
         expression.mode,
       );
     case "random":
       return randomInteger(
         requireNumber(
           evaluate(expression.from),
-          blockId,
+          nodeId,
           "Picking a random number",
         ),
         requireNumber(
           evaluate(expression.to),
-          blockId,
+          nodeId,
           "Picking a random number",
         ),
         context.random,
       );
     case "list_item":
       return readListItem(
-        requireList(evaluate(expression.list), blockId, '"item of"'),
-        requireNumber(evaluate(expression.index), blockId, '"item of"'),
-        blockId,
+        requireList(evaluate(expression.list), nodeId, '"item of"'),
+        requireNumber(evaluate(expression.index), nodeId, '"item of"'),
+        nodeId,
       );
   }
 };

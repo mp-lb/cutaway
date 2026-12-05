@@ -1,7 +1,6 @@
 import {
-  parseInputText,
   runEndpoint,
-  type Program,
+  type CompileResult,
   type RunResult,
 } from "@mp-lb/cutaway-core";
 import { PlayIcon } from "lucide-react";
@@ -11,27 +10,30 @@ import { Separator } from "@/components/ui/separator";
 import { EndpointInputs } from "./EndpointInputs";
 import { EndpointPicker } from "./EndpointPicker";
 import { ProblemList } from "./ProblemList";
+import { ProgramJson } from "./ProgramJson";
 import { RunResultView } from "./RunResultView";
+import { parseFormValues } from "./parseFormValues";
 
 type RunPanelProps = {
-  program: Program;
+  compiled: CompileResult;
   result: RunResult | undefined;
   onResult: (result: RunResult) => void;
-  onShowBlock: (blockId: string) => void;
+  onShowBlock: (nodeId: string) => void;
 };
+
+type FieldValues = Record<string, Record<string, string>>;
 
 /** Calls an endpoint with values typed into a form, like a client would. */
 export function RunPanel({
-  program,
+  compiled,
   result,
   onResult,
   onShowBlock,
 }: RunPanelProps) {
+  const { program, problems } = compiled;
   const [selected, setSelected] = useState<string>();
-
-  const [values, setValues] = useState<Record<string, Record<string, string>>>(
-    {},
-  );
+  const [values, setValues] = useState<FieldValues>({});
+  const [errors, setErrors] = useState<FieldValues>({});
 
   const endpoint =
     program.endpoints.find(({ name }) => name === selected) ??
@@ -42,14 +44,14 @@ export function RunPanel({
   const run = () => {
     if (!endpoint) return;
 
-    const args = Object.fromEntries(
-      endpoint.inputs.map((input) => [
-        input,
-        parseInputText(endpointValues[input] ?? ""),
-      ]),
-    );
+    const parsed = parseFormValues(endpoint, endpointValues);
 
-    onResult(runEndpoint(program, endpoint.name, args));
+    setErrors((current) => ({
+      ...current,
+      [endpoint.name]: parsed.ok ? {} : parsed.errors,
+    }));
+
+    if (parsed.ok) onResult(runEndpoint(program, endpoint.name, parsed.args));
   };
 
   return (
@@ -60,7 +62,7 @@ export function RunPanel({
           Call an endpoint the way a client would.
         </p>
       </div>
-      <ProblemList onShowBlock={onShowBlock} problems={program.problems} />
+      <ProblemList onShowBlock={onShowBlock} problems={problems} />
       {endpoint ? (
         <form
           className="grid gap-4"
@@ -75,6 +77,7 @@ export function RunPanel({
             selected={endpoint.name}
           />
           <EndpointInputs
+            errors={errors[endpoint.name] ?? {}}
             inputs={endpoint.inputs}
             onChange={(input, value) =>
               setValues((current) => ({
@@ -101,6 +104,8 @@ export function RunPanel({
           <RunResultView onShowBlock={onShowBlock} result={result} />
         </>
       ) : null}
+      <Separator />
+      <ProgramJson program={program} />
     </div>
   );
 }

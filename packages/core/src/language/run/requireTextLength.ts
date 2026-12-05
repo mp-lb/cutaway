@@ -5,12 +5,12 @@ import { RuntimeError } from "./RuntimeError";
 export const requireTextLength = (
   text: string,
   context: ExecutionContext,
-  blockId: string,
+  nodeId: string | undefined,
 ): string => {
   const { maxTextLength } = context.limits;
   if (text.length <= maxTextLength) return text;
   throw new RuntimeError(
     `This text is longer than ${maxTextLength.toLocaleString("en")} characters.`,
-    blockId,
+    nodeId,
   );
 };

@@ -18,8 +18,8 @@ export type BinaryOperator =
 
 export type RoundMode = "round" | "round_up" | "round_down";
 
-/** Something that produces a value. Every node remembers its block. */
-export type Expression = { blockId: string } & (
+/** Something that produces a value. `id` links a node back to its block. */
+export type Expression = { id?: string } & (
   | { kind: "literal"; value: Value }
   | { kind: "variable"; name: string }
   | { kind: "input"; name: string }
