@@ -2,7 +2,6 @@ import "@xyflow/react/dist/style.css";
 import { Background, Controls, ReactFlow, type NodeTypes } from "@xyflow/react";
 import type { Database } from "@mp-lb/cutaway-core";
 import { useMemo, useState } from "react";
-import { useIsDarkMode } from "@/hooks/useIsDarkMode";
 import type { Layout, Position } from "../state/DatabaseEditorState";
 import { FitViewOnChange } from "./FitViewOnChange";
 import { TableNode } from "./TableNode";
@@ -30,8 +29,6 @@ export function SchemaCanvas({
   onSelect,
   onMove,
 }: SchemaCanvasProps) {
-  const dark = useIsDarkMode();
-
   const built = useMemo(
     () => buildNodes({ database, layout, selected, highlighted }),
     [database, layout, selected, highlighted],
@@ -50,7 +47,6 @@ export function SchemaCanvas({
 
   return (
     <ReactFlow
-      colorMode={dark ? "dark" : "light"}
       edges={edges}
       fitView
       fitViewOptions={{ padding: 0.15 }}

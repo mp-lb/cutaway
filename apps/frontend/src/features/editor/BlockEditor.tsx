@@ -3,7 +3,7 @@ import { toolbox, type SerializedWorkspace } from "@mp-lb/cutaway-core";
 import { useEffect, useImperativeHandle, useRef, type Ref } from "react";
 import type { BlockEditorHandle } from "./BlockEditorHandle";
 import { applyMarkers } from "./applyMarkers";
-import { blocklyThemes } from "./blocklyThemes";
+import { blocklyTheme } from "./blocklyTheme";
 import { loadWorkspace } from "./loadWorkspace";
 import { registerBlocks } from "./registerBlocks";
 
@@ -11,7 +11,6 @@ type BlockEditorProps = {
   initialState: object | undefined;
   onChange: (state: SerializedWorkspace) => void;
   markers: ReadonlyMap<string, string>;
-  dark: boolean;
   ref?: Ref<BlockEditorHandle>;
 };
 
@@ -20,13 +19,12 @@ export function BlockEditor({
   initialState,
   onChange,
   markers,
-  dark,
   ref,
 }: BlockEditorProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const workspaceRef = useRef<Blockly.WorkspaceSvg>(null);
   const onChangeRef = useRef(onChange);
-  const initialRef = useRef({ state: initialState, dark });
+  const initialRef = useRef(initialState);
 
   useEffect(() => {
     onChangeRef.current = onChange;
@@ -38,12 +36,11 @@ export function BlockEditor({
     if (!container) return;
 
     registerBlocks();
-    const { state, dark: startDark } = initialRef.current;
 
     const workspace = Blockly.inject(container, {
       toolbox,
       renderer: "zelos",
-      theme: startDark ? blocklyThemes.dark : blocklyThemes.light,
+      theme: blocklyTheme,
       trashcan: true,
       grid: { spacing: 24, length: 2, colour: "#8884", snap: true },
       zoom: { controls: true, wheel: true, startScale: 0.75 },
@@ -51,7 +48,7 @@ export function BlockEditor({
     });
 
     workspaceRef.current = workspace;
-    loadWorkspace(workspace, state);
+    loadWorkspace(workspace, initialRef.current);
     workspace.addChangeListener(Blockly.Events.disableOrphans);
 
     let lastSaved = "";
@@ -83,12 +80,6 @@ export function BlockEditor({
       workspaceRef.current = null;
     };
   }, []);
-
-  useEffect(() => {
-    workspaceRef.current?.setTheme(
-      dark ? blocklyThemes.dark : blocklyThemes.light,
-    );
-  }, [dark]);
 
   useEffect(() => {
     if (workspaceRef.current) applyMarkers(workspaceRef.current, markers);

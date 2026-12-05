@@ -13,7 +13,6 @@ import type { BlockEditorHandle } from "@/features/editor/BlockEditorHandle";
 import { readStoredWorkspace } from "@/features/editor/readStoredWorkspace";
 import { writeStoredWorkspace } from "@/features/editor/writeStoredWorkspace";
 import { RunPanel } from "@/features/runner/RunPanel";
-import { useIsDarkMode } from "@/hooks/useIsDarkMode";
 import { buildMarkers } from "./buildMarkers";
 
 /** The logic page: the block editor beside a panel for calling its endpoints. */
@@ -23,7 +22,6 @@ export function LogicPage() {
   const [editorKey, setEditorKey] = useState(0);
   const [workspace, setWorkspace] = useState<SerializedWorkspace>({});
   const [result, setResult] = useState<RunResult>();
-  const dark = useIsDarkMode();
   const compiled = useMemo(() => compileWorkspace(workspace), [workspace]);
 
   const markers = useMemo(
@@ -57,7 +55,6 @@ export function LogicPage() {
       <div className="flex min-h-0 flex-1 flex-col md:flex-row">
         <main className="min-h-[60dvh] flex-1 md:min-h-0">
           <BlockEditor
-            dark={dark}
             initialState={initialState}
             key={editorKey}
             markers={markers}
