@@ -1,3 +1,4 @@
+export { blockColours } from "./blocks/blockColours";
 export { cutawayBlockDefinitions } from "./blocks/cutawayBlockDefinitions";
 export { toolbox } from "./blocks/toolbox";
 export type { SerializedWorkspace } from "./compile/SerializedWorkspace";

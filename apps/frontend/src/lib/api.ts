@@ -23,8 +23,3 @@ export const createApiClient = (apiBaseUrl = readApiBaseUrl()) =>
       }),
     ],
   });
-
-export const fetchGreeting = async (name = "Cutaway") => {
-  const client = createApiClient();
-  return client.greet.mutate({ name });
-};

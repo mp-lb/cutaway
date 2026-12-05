@@ -1,0 +1,44 @@
+# Visual programming
+
+People build business logic by dragging blocks, Scratch-style. The blocks define **endpoints**: named functions that a client calls. For now the client is the "Try it" form beside the editor. Later the chatbot will call endpoints as tools.
+
+## Programming model
+
+- **Event driven, no game loop.** Each endpoint is a hat block, "when `name` is called with inputs `a, b`". A call runs the blocks inside it once and returns a value. This is closer to a web API, tRPC or an MCP tool than to Scratch's "when flag clicked, forever" loop.
+- **Variables are local to each call.** Every call starts with no variables set. Keeping data between calls will be the database's job.
+- **Strict, friendly types.** Values are numbers, text, true/false, lists or nothing. Adding text to a number is an error that points you to the "join" block. Conditions must be true or false.
+- **Lists count from 1**, as in Scratch.
+- **Loose blocks don't run.** Blocks outside an endpoint are greyed out and ignored.
+
+## How it fits together
+
+| Piece | Where | What it does |
+| --- | --- | --- |
+| Block definitions and toolbox | `packages/core/src/language/blocks` | Plain Blockly JSON. Built-in Blockly blocks cover operators, variables and loops. Cutaway adds endpoint, input, return, log and two list blocks. |
+| Compiler | `packages/core/src/language/compile` | Turns Blockly's workspace JSON into a small program tree. Reports problems (empty slots, unknown inputs, bad names) against the block involved. |
+| Interpreter | `packages/core/src/language/run` | Walks the program tree. It never uses `eval` or generated JavaScript. |
+| Editor | `apps/frontend/src/features/editor` | Hosts Blockly (Zelos renderer), keeps the workspace in `localStorage` and shows problems as warning icons on blocks. |
+| Try it panel | `apps/frontend/src/features/runner` | Picks an endpoint, builds an input form and shows the result, the log and any error. |
+
+The compiler and interpreter don't depend on Blockly or the browser, so the backend can run the same programs later (for chatbot tool calls).
+
+## Safety limits
+
+Programs run on the page's main thread, so every way of running away is capped (`RunLimits`):
+
+- **Steps:** 200,000. Each block, each loop pass and each list item copied counts as a step. This catches infinite loops.
+- **Time:** 2 seconds, as a backstop.
+- **Text length:** 100,000 characters. This catches text that doubles in size.
+- **List length:** 10,000 items.
+- **Log:** 500 lines.
+
+A list added to a list is copied, so a list can never contain itself. Copying costs steps, so nesting a list exponentially hits the step limit too. "For each" loops over a snapshot, so adding to the list inside the loop can't make it run forever. Any unexpected engine error is caught and reported, never thrown into the page.
+
+If we ever need longer-running programs, the next step is running the interpreter in a Web Worker that can be terminated.
+
+## Not built yet
+
+- Helper functions ("My blocks") and endpoints calling other endpoints
+- Records/objects (needed for database rows)
+- Typed inputs (the form currently guesses: numbers and true/false are recognised, everything else is text)
+- Step-by-step execution with block highlighting

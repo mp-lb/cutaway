@@ -1,9 +1,8 @@
-import { blockColours } from "./blockColours";
-
 /**
  * Blockly JSON definitions for the blocks Cutaway adds. Everything else in the
  * toolbox is one of Blockly's built-in blocks. The compiler reads the field and
- * input names used here, so change both together.
+ * input names used here, so change both together. Styles are defined by the
+ * editor theme.
  */
 export const cutawayBlockDefinitions = [
   {
@@ -14,7 +13,7 @@ export const cutawayBlockDefinitions = [
     args1: [{ type: "field_input", name: "INPUTS", text: "" }],
     message2: "%1",
     args2: [{ type: "input_statement", name: "BODY" }],
-    colour: blockColours.endpoints,
+    style: "endpoint_blocks",
     tooltip:
       "An endpoint is a function a client can call by name. List its inputs, separated by commas.",
   },
@@ -23,7 +22,7 @@ export const cutawayBlockDefinitions = [
     message0: "input %1",
     args0: [{ type: "field_input", name: "NAME", text: "name" }],
     output: null,
-    colour: blockColours.endpoints,
+    style: "endpoint_blocks",
     tooltip: "The value the caller sent for one of this endpoint's inputs.",
   },
   {
@@ -31,7 +30,7 @@ export const cutawayBlockDefinitions = [
     message0: "return %1",
     args0: [{ type: "input_value", name: "VALUE" }],
     previousStatement: null,
-    colour: blockColours.endpoints,
+    style: "endpoint_blocks",
     tooltip: "Stop here and send this value back to the caller.",
   },
   {
@@ -40,7 +39,7 @@ export const cutawayBlockDefinitions = [
     args0: [{ type: "input_value", name: "VALUE" }],
     previousStatement: null,
     nextStatement: null,
-    colour: blockColours.output,
+    style: "output_blocks",
     tooltip: "Write a value to the log, to see what your program is doing.",
   },
   {
@@ -52,7 +51,7 @@ export const cutawayBlockDefinitions = [
     ],
     inputsInline: true,
     output: null,
-    colour: blockColours.lists,
+    style: "list_blocks",
     tooltip: "The item at this position in a list. The first item is item 1.",
   },
   {
@@ -65,7 +64,7 @@ export const cutawayBlockDefinitions = [
     inputsInline: true,
     previousStatement: null,
     nextStatement: null,
-    colour: blockColours.lists,
+    style: "list_blocks",
     tooltip: "Add an item to the end of the list in this variable.",
   },
 ];

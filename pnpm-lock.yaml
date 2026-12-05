@@ -74,6 +74,9 @@ importers:
       '@fontsource-variable/dm-sans':
         specifier: 5.3.0
         version: 5.3.0
+      '@mp-lb/cutaway-core':
+        specifier: workspace:*
+        version: link:../../packages/core
       '@mp-lb/cutaway-trpc':
         specifier: workspace:*
         version: link:../../packages/trpc
@@ -83,6 +86,9 @@ importers:
       '@trpc/client':
         specifier: 11.7.1
         version: 11.7.1(@trpc/server@11.7.1(typescript@5.9.3))(typescript@5.9.3)
+      blockly:
+        specifier: 13.5.0
+        version: 13.5.0(jsdom@31.0.1)
       class-variance-authority:
         specifier: 0.7.1
         version: 0.7.1
@@ -1575,6 +1581,12 @@ packages:
 
   bcp-47@2.1.2:
     resolution: {integrity: sha512-wsv86UuNFuPnVieKLyECTT+CP1WSAHeoIg5P3xu2kA9Z+7fVPoKt7dxzSeEhtJel0AI+NW3fIW3KtTKQKUCngg==}
+
+  blockly@13.5.0:
+    resolution: {integrity: sha512-naWZHTzwnFHI8XZBLRGwTHODb71KDH+U79dCPaohKsEYnWUgFL3Cq6AaZzDAMHtAj5NdtTuUnKJ982saalVfhQ==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      jsdom: '>=27.4.0 <31.0.0'
 
   brace-expansion@1.1.15:
     resolution: {integrity: sha512-EwOCDEex4quD37XhqM3omwtMoJjr//isUZz1JopUNWms+4Z2ViyM/k1YIRePpoVNnQhENnxtFjLaxNHrT7xIUg==}
@@ -4964,6 +4976,10 @@ snapshots:
       is-alphabetical: 2.0.1
       is-alphanumerical: 2.0.1
       is-decimal: 2.0.1
+
+  blockly@13.5.0(jsdom@31.0.1):
+    dependencies:
+      jsdom: 31.0.1
 
   brace-expansion@1.1.15:
     dependencies:
