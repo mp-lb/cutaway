@@ -1,11 +1,12 @@
 # Visual programming
 
-People build business logic by dragging blocks, Scratch-style. The blocks define **endpoints**: named functions that a client calls. For now the client is the "Try it" form beside the editor. Later the chatbot will call endpoints as tools.
+People build business logic by dragging blocks, Scratch-style. Blocks compile to a JSON program (see [the program DSL](dsl.md)), and only that JSON runs. The blocks define **endpoints**: named functions that a client calls. For now the client is the "Try it" form beside the editor. Later the chatbot will call endpoints as tools.
 
 ## Programming model
 
-- **Event driven, no game loop.** Each endpoint is a hat block, "when `name` is called with inputs `a, b`". A call runs the blocks inside it once and returns a value. This is closer to a web API, tRPC or an MCP tool than to Scratch's "when flag clicked, forever" loop.
+- **Event driven, no game loop.** Each endpoint is a hat block, "when `name` is called with inputs `price: number, note: text`". A call runs the blocks inside it once and returns a value. This is closer to a web API, tRPC or an MCP tool than to Scratch's "when flag clicked, forever" loop.
 - **Variables are local to each call.** Every call starts with no variables set. Keeping data between calls will be the database's job.
+- **Typed inputs.** Every input declares a type: `number`, `text`, `boolean` or `list`. Callers' values are checked against it and never converted. The "Try it" form converts each field by its type and explains values that don't fit.
 - **Strict, friendly types.** Values are numbers, text, true/false, lists or nothing. Adding text to a number is an error that points you to the "join" block. Conditions must be true or false.
 - **Lists count from 1**, as in Scratch.
 - **Loose blocks don't run.** Blocks outside an endpoint are greyed out and ignored.
@@ -15,10 +16,12 @@ People build business logic by dragging blocks, Scratch-style. The blocks define
 | Piece | Where | What it does |
 | --- | --- | --- |
 | Block definitions and toolbox | `packages/core/src/language/blocks` | Plain Blockly JSON. Built-in Blockly blocks cover operators, variables and loops. Cutaway adds endpoint, input, return, log and two list blocks. |
-| Compiler | `packages/core/src/language/compile` | Turns Blockly's workspace JSON into a small program tree. Reports problems (empty slots, unknown inputs, bad names) against the block involved. |
-| Interpreter | `packages/core/src/language/run` | Walks the program tree. It never uses `eval` or generated JavaScript. |
+| DSL | `packages/core/src/language/dsl` | The JSON program format: types, zod schema and semantic checks. |
+| Compiler | `packages/core/src/language/compile` | Turns Blockly's workspace JSON into DSL. Reports problems (empty slots, untyped inputs, unknown inputs, bad names) against the block involved. |
+| Interpreter | `packages/core/src/language/run` | Runs DSL. It never uses `eval` or generated JavaScript. |
+| Examples | `packages/core/src/language/examples` | The default workspace and the example programs the tests run. |
 | Editor | `apps/frontend/src/features/editor` | Hosts Blockly (Zelos renderer), keeps the workspace in `localStorage` and shows problems as warning icons on blocks. |
-| Try it panel | `apps/frontend/src/features/runner` | Picks an endpoint, builds an input form and shows the result, the log and any error. |
+| Try it panel | `apps/frontend/src/features/runner` | Picks an endpoint, builds a typed input form, and shows the result, the log, any error and the program as JSON. |
 
 The compiler and interpreter don't depend on Blockly or the browser, so the backend can run the same programs later (for chatbot tool calls).
 
@@ -40,5 +43,4 @@ If we ever need longer-running programs, the next step is running the interprete
 
 - Helper functions ("My blocks") and endpoints calling other endpoints
 - Records/objects (needed for database rows)
-- Typed inputs (the form currently guesses: numbers and true/false are recognised, everything else is text)
 - Step-by-step execution with block highlighting

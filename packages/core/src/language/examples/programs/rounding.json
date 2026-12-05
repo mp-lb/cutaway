@@ -1,0 +1,124 @@
+{
+  "description": "Rounding to whole numbers.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "roundIt",
+        "inputs": [
+          {
+            "name": "n",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "round",
+              "mode": "round",
+              "operand": {
+                "kind": "input",
+                "name": "n"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "roundUp",
+        "inputs": [
+          {
+            "name": "n",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "round",
+              "mode": "round_up",
+              "operand": {
+                "kind": "input",
+                "name": "n"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "roundDown",
+        "inputs": [
+          {
+            "name": "n",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "round",
+              "mode": "round_down",
+              "operand": {
+                "kind": "input",
+                "name": "n"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "roundIt",
+      "input": {
+        "n": 2.5
+      },
+      "returns": 3
+    },
+    {
+      "endpoint": "roundIt",
+      "input": {
+        "n": 2.4
+      },
+      "returns": 2
+    },
+    {
+      "endpoint": "roundIt",
+      "input": {
+        "n": -2.5
+      },
+      "returns": -2
+    },
+    {
+      "endpoint": "roundUp",
+      "input": {
+        "n": 2.1
+      },
+      "returns": 3
+    },
+    {
+      "endpoint": "roundUp",
+      "input": {
+        "n": -2.1
+      },
+      "returns": -2
+    },
+    {
+      "endpoint": "roundDown",
+      "input": {
+        "n": 2.9
+      },
+      "returns": 2
+    },
+    {
+      "endpoint": "roundDown",
+      "input": {
+        "n": -2.1
+      },
+      "returns": -3
+    }
+  ]
+}

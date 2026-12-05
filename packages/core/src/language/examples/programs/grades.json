@@ -1,0 +1,168 @@
+{
+  "description": "The first matching branch wins.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "grade",
+        "inputs": [
+          {
+            "name": "score",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "if",
+            "branches": [
+              {
+                "condition": {
+                  "kind": "binary",
+                  "operator": "greater_or_equal",
+                  "left": {
+                    "kind": "input",
+                    "name": "score"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 90
+                  }
+                },
+                "body": [
+                  {
+                    "kind": "return",
+                    "value": {
+                      "kind": "literal",
+                      "value": "A"
+                    }
+                  }
+                ]
+              },
+              {
+                "condition": {
+                  "kind": "binary",
+                  "operator": "greater_or_equal",
+                  "left": {
+                    "kind": "input",
+                    "name": "score"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 80
+                  }
+                },
+                "body": [
+                  {
+                    "kind": "return",
+                    "value": {
+                      "kind": "literal",
+                      "value": "B"
+                    }
+                  }
+                ]
+              },
+              {
+                "condition": {
+                  "kind": "binary",
+                  "operator": "greater_or_equal",
+                  "left": {
+                    "kind": "input",
+                    "name": "score"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 70
+                  }
+                },
+                "body": [
+                  {
+                    "kind": "return",
+                    "value": {
+                      "kind": "literal",
+                      "value": "C"
+                    }
+                  }
+                ]
+              },
+              {
+                "condition": {
+                  "kind": "binary",
+                  "operator": "greater_or_equal",
+                  "left": {
+                    "kind": "input",
+                    "name": "score"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 50
+                  }
+                },
+                "body": [
+                  {
+                    "kind": "return",
+                    "value": {
+                      "kind": "literal",
+                      "value": "D"
+                    }
+                  }
+                ]
+              }
+            ],
+            "otherwise": [
+              {
+                "kind": "return",
+                "value": {
+                  "kind": "literal",
+                  "value": "F"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "grade",
+      "input": {
+        "score": 95
+      },
+      "returns": "A"
+    },
+    {
+      "endpoint": "grade",
+      "input": {
+        "score": 90
+      },
+      "returns": "A"
+    },
+    {
+      "endpoint": "grade",
+      "input": {
+        "score": 85
+      },
+      "returns": "B"
+    },
+    {
+      "endpoint": "grade",
+      "input": {
+        "score": 72
+      },
+      "returns": "C"
+    },
+    {
+      "endpoint": "grade",
+      "input": {
+        "score": 55
+      },
+      "returns": "D"
+    },
+    {
+      "endpoint": "grade",
+      "input": {
+        "score": 10
+      },
+      "returns": "F"
+    }
+  ]
+}

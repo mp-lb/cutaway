@@ -1,0 +1,61 @@
+{
+  "description": "Joining text with an input.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "greet",
+        "inputs": [
+          {
+            "name": "name",
+            "type": "text"
+          }
+        ],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "join",
+              "parts": [
+                {
+                  "kind": "literal",
+                  "value": "Hello, "
+                },
+                {
+                  "kind": "input",
+                  "name": "name"
+                },
+                {
+                  "kind": "literal",
+                  "value": "!"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "greet",
+      "input": {
+        "name": "Ada"
+      },
+      "returns": "Hello, Ada!"
+    },
+    {
+      "endpoint": "greet",
+      "input": {
+        "name": ""
+      },
+      "returns": "Hello, !"
+    },
+    {
+      "endpoint": "greet",
+      "input": {
+        "name": 5
+      },
+      "error": "Input \"name\" must be text."
+    }
+  ]
+}

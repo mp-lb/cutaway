@@ -1,0 +1,121 @@
+{
+  "description": "Walking two lists side by side by position.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "cartTotal",
+        "inputs": [
+          {
+            "name": "prices",
+            "type": "list"
+          },
+          {
+            "name": "quantities",
+            "type": "list"
+          }
+        ],
+        "body": [
+          {
+            "kind": "set",
+            "name": "total",
+            "value": {
+              "kind": "literal",
+              "value": 0
+            }
+          },
+          {
+            "kind": "set",
+            "name": "i",
+            "value": {
+              "kind": "literal",
+              "value": 1
+            }
+          },
+          {
+            "kind": "repeat",
+            "times": {
+              "kind": "length",
+              "operand": {
+                "kind": "input",
+                "name": "prices"
+              }
+            },
+            "body": [
+              {
+                "kind": "change",
+                "name": "total",
+                "by": {
+                  "kind": "binary",
+                  "operator": "multiply",
+                  "left": {
+                    "kind": "list_item",
+                    "list": {
+                      "kind": "input",
+                      "name": "prices"
+                    },
+                    "index": {
+                      "kind": "variable",
+                      "name": "i"
+                    }
+                  },
+                  "right": {
+                    "kind": "list_item",
+                    "list": {
+                      "kind": "input",
+                      "name": "quantities"
+                    },
+                    "index": {
+                      "kind": "variable",
+                      "name": "i"
+                    }
+                  }
+                }
+              },
+              {
+                "kind": "change",
+                "name": "i",
+                "by": {
+                  "kind": "literal",
+                  "value": 1
+                }
+              }
+            ]
+          },
+          {
+            "kind": "return",
+            "value": {
+              "kind": "variable",
+              "name": "total"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "cartTotal",
+      "input": {
+        "prices": [2, 3],
+        "quantities": [4, 5]
+      },
+      "returns": 23
+    },
+    {
+      "endpoint": "cartTotal",
+      "input": {
+        "prices": [],
+        "quantities": []
+      },
+      "returns": 0
+    },
+    {
+      "endpoint": "cartTotal",
+      "input": {
+        "prices": [1, 2],
+        "quantities": [1]
+      },
+      "error": "There's no item 2 in a list of 1 item. The first item is item 1."
+    }
+  ]
+}

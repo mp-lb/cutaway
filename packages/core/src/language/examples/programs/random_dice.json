@@ -1,0 +1,120 @@
+{
+  "description": "Random whole numbers, made repeatable by fixing the random source.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "roll",
+        "inputs": [],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "random",
+              "from": {
+                "kind": "literal",
+                "value": 1
+              },
+              "to": {
+                "kind": "literal",
+                "value": 6
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "backwards",
+        "inputs": [],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "random",
+              "from": {
+                "kind": "literal",
+                "value": 6
+              },
+              "to": {
+                "kind": "literal",
+                "value": 1
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "between",
+        "inputs": [
+          {
+            "name": "low",
+            "type": "number"
+          },
+          {
+            "name": "high",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "random",
+              "from": {
+                "kind": "input",
+                "name": "low"
+              },
+              "to": {
+                "kind": "input",
+                "name": "high"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "roll",
+      "input": {},
+      "returns": 1,
+      "random": 0
+    },
+    {
+      "endpoint": "roll",
+      "input": {},
+      "returns": 4,
+      "random": 0.5
+    },
+    {
+      "endpoint": "roll",
+      "input": {},
+      "returns": 6,
+      "random": 0.999
+    },
+    {
+      "endpoint": "backwards",
+      "input": {},
+      "returns": 1,
+      "random": 0
+    },
+    {
+      "endpoint": "between",
+      "input": {
+        "low": 1.5,
+        "high": 3.5
+      },
+      "returns": 2,
+      "random": 0
+    },
+    {
+      "endpoint": "between",
+      "input": {
+        "low": 1.5,
+        "high": 3.5
+      },
+      "returns": 3,
+      "random": 0.999
+    }
+  ]
+}

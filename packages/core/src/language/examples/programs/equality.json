@@ -1,0 +1,143 @@
+{
+  "description": "Equality never converts types, and compares lists item by item.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "numberEqualsText",
+        "inputs": [],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "binary",
+              "operator": "equal",
+              "left": {
+                "kind": "literal",
+                "value": 1
+              },
+              "right": {
+                "kind": "literal",
+                "value": "1"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "listsEqual",
+        "inputs": [
+          {
+            "name": "a",
+            "type": "list"
+          },
+          {
+            "name": "b",
+            "type": "list"
+          }
+        ],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "binary",
+              "operator": "equal",
+              "left": {
+                "kind": "input",
+                "name": "a"
+              },
+              "right": {
+                "kind": "input",
+                "name": "b"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "booleansEqual",
+        "inputs": [
+          {
+            "name": "a",
+            "type": "boolean"
+          },
+          {
+            "name": "b",
+            "type": "boolean"
+          }
+        ],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "binary",
+              "operator": "equal",
+              "left": {
+                "kind": "input",
+                "name": "a"
+              },
+              "right": {
+                "kind": "input",
+                "name": "b"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "numberEqualsText",
+      "input": {},
+      "returns": false
+    },
+    {
+      "endpoint": "listsEqual",
+      "input": {
+        "a": [1, [2, "x"]],
+        "b": [1, [2, "x"]]
+      },
+      "returns": true
+    },
+    {
+      "endpoint": "listsEqual",
+      "input": {
+        "a": [1, 2],
+        "b": [2, 1]
+      },
+      "returns": false
+    },
+    {
+      "endpoint": "listsEqual",
+      "input": {
+        "a": [1],
+        "b": [1, 1]
+      },
+      "returns": false
+    },
+    {
+      "endpoint": "listsEqual",
+      "input": {
+        "a": [],
+        "b": []
+      },
+      "returns": true
+    },
+    {
+      "endpoint": "booleansEqual",
+      "input": {
+        "a": true,
+        "b": true
+      },
+      "returns": true
+    },
+    {
+      "endpoint": "booleansEqual",
+      "input": {
+        "a": true,
+        "b": false
+      },
+      "returns": false
+    }
+  ]
+}

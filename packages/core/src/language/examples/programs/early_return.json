@@ -1,0 +1,119 @@
+{
+  "description": "A return inside nested loops stops the whole endpoint.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "firstPair",
+        "inputs": [
+          {
+            "name": "numbers",
+            "type": "list"
+          },
+          {
+            "name": "target",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "for_each",
+            "name": "a",
+            "list": {
+              "kind": "input",
+              "name": "numbers"
+            },
+            "body": [
+              {
+                "kind": "for_each",
+                "name": "b",
+                "list": {
+                  "kind": "input",
+                  "name": "numbers"
+                },
+                "body": [
+                  {
+                    "kind": "if",
+                    "branches": [
+                      {
+                        "condition": {
+                          "kind": "binary",
+                          "operator": "equal",
+                          "left": {
+                            "kind": "binary",
+                            "operator": "add",
+                            "left": {
+                              "kind": "variable",
+                              "name": "a"
+                            },
+                            "right": {
+                              "kind": "variable",
+                              "name": "b"
+                            }
+                          },
+                          "right": {
+                            "kind": "input",
+                            "name": "target"
+                          }
+                        },
+                        "body": [
+                          {
+                            "kind": "return",
+                            "value": {
+                              "kind": "join",
+                              "parts": [
+                                {
+                                  "kind": "variable",
+                                  "name": "a"
+                                },
+                                {
+                                  "kind": "literal",
+                                  "value": "+"
+                                },
+                                {
+                                  "kind": "variable",
+                                  "name": "b"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ],
+                    "otherwise": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "log",
+            "value": {
+              "kind": "literal",
+              "value": "no pair found"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "firstPair",
+      "input": {
+        "numbers": [1, 2, 3],
+        "target": 5
+      },
+      "returns": "2+3",
+      "logs": []
+    },
+    {
+      "endpoint": "firstPair",
+      "input": {
+        "numbers": [1, 2, 3],
+        "target": 100
+      },
+      "returns": null,
+      "logs": ["no pair found"]
+    }
+  ]
+}

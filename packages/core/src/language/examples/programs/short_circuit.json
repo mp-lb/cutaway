@@ -1,0 +1,157 @@
+{
+  "description": "\"and\" stops early, so the division never runs when b is 0.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "ratioAboveOne",
+        "inputs": [
+          {
+            "name": "a",
+            "type": "number"
+          },
+          {
+            "name": "b",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "binary",
+              "operator": "and",
+              "left": {
+                "kind": "binary",
+                "operator": "not_equal",
+                "left": {
+                  "kind": "input",
+                  "name": "b"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": 0
+                }
+              },
+              "right": {
+                "kind": "binary",
+                "operator": "greater",
+                "left": {
+                  "kind": "binary",
+                  "operator": "divide",
+                  "left": {
+                    "kind": "input",
+                    "name": "a"
+                  },
+                  "right": {
+                    "kind": "input",
+                    "name": "b"
+                  }
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "zeroOrRatio",
+        "inputs": [
+          {
+            "name": "a",
+            "type": "number"
+          },
+          {
+            "name": "b",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "binary",
+              "operator": "or",
+              "left": {
+                "kind": "binary",
+                "operator": "equal",
+                "left": {
+                  "kind": "input",
+                  "name": "b"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": 0
+                }
+              },
+              "right": {
+                "kind": "binary",
+                "operator": "greater",
+                "left": {
+                  "kind": "binary",
+                  "operator": "divide",
+                  "left": {
+                    "kind": "input",
+                    "name": "a"
+                  },
+                  "right": {
+                    "kind": "input",
+                    "name": "b"
+                  }
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": 1
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "ratioAboveOne",
+      "input": {
+        "a": 10,
+        "b": 0
+      },
+      "returns": false
+    },
+    {
+      "endpoint": "ratioAboveOne",
+      "input": {
+        "a": 10,
+        "b": 2
+      },
+      "returns": true
+    },
+    {
+      "endpoint": "ratioAboveOne",
+      "input": {
+        "a": 1,
+        "b": 2
+      },
+      "returns": false
+    },
+    {
+      "endpoint": "zeroOrRatio",
+      "input": {
+        "a": 10,
+        "b": 0
+      },
+      "returns": true
+    },
+    {
+      "endpoint": "zeroOrRatio",
+      "input": {
+        "a": 1,
+        "b": 2
+      },
+      "returns": false
+    }
+  ]
+}

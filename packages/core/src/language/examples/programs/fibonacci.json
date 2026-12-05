@@ -1,0 +1,119 @@
+{
+  "description": "Keeping two running values.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "fibonacci",
+        "inputs": [
+          {
+            "name": "n",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "set",
+            "name": "a",
+            "value": {
+              "kind": "literal",
+              "value": 0
+            }
+          },
+          {
+            "kind": "set",
+            "name": "b",
+            "value": {
+              "kind": "literal",
+              "value": 1
+            }
+          },
+          {
+            "kind": "repeat",
+            "times": {
+              "kind": "input",
+              "name": "n"
+            },
+            "body": [
+              {
+                "kind": "set",
+                "name": "next",
+                "value": {
+                  "kind": "binary",
+                  "operator": "add",
+                  "left": {
+                    "kind": "variable",
+                    "name": "a"
+                  },
+                  "right": {
+                    "kind": "variable",
+                    "name": "b"
+                  }
+                }
+              },
+              {
+                "kind": "set",
+                "name": "a",
+                "value": {
+                  "kind": "variable",
+                  "name": "b"
+                }
+              },
+              {
+                "kind": "set",
+                "name": "b",
+                "value": {
+                  "kind": "variable",
+                  "name": "next"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "return",
+            "value": {
+              "kind": "variable",
+              "name": "a"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "fibonacci",
+      "input": {
+        "n": 0
+      },
+      "returns": 0
+    },
+    {
+      "endpoint": "fibonacci",
+      "input": {
+        "n": 1
+      },
+      "returns": 1
+    },
+    {
+      "endpoint": "fibonacci",
+      "input": {
+        "n": 2
+      },
+      "returns": 1
+    },
+    {
+      "endpoint": "fibonacci",
+      "input": {
+        "n": 10
+      },
+      "returns": 55
+    },
+    {
+      "endpoint": "fibonacci",
+      "input": {
+        "n": 30
+      },
+      "returns": 832040
+    }
+  ]
+}

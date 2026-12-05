@@ -1,0 +1,146 @@
+{
+  "description": "Lists inside lists, looped over with nested for-each.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "gridSum",
+        "inputs": [
+          {
+            "name": "grid",
+            "type": "list"
+          }
+        ],
+        "body": [
+          {
+            "kind": "set",
+            "name": "total",
+            "value": {
+              "kind": "literal",
+              "value": 0
+            }
+          },
+          {
+            "kind": "for_each",
+            "name": "row",
+            "list": {
+              "kind": "input",
+              "name": "grid"
+            },
+            "body": [
+              {
+                "kind": "for_each",
+                "name": "cell",
+                "list": {
+                  "kind": "variable",
+                  "name": "row"
+                },
+                "body": [
+                  {
+                    "kind": "change",
+                    "name": "total",
+                    "by": {
+                      "kind": "variable",
+                      "name": "cell"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "return",
+            "value": {
+              "kind": "variable",
+              "name": "total"
+            }
+          }
+        ]
+      },
+      {
+        "name": "cell",
+        "inputs": [
+          {
+            "name": "grid",
+            "type": "list"
+          },
+          {
+            "name": "row",
+            "type": "number"
+          },
+          {
+            "name": "column",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "list_item",
+              "list": {
+                "kind": "list_item",
+                "list": {
+                  "kind": "input",
+                  "name": "grid"
+                },
+                "index": {
+                  "kind": "input",
+                  "name": "row"
+                }
+              },
+              "index": {
+                "kind": "input",
+                "name": "column"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "gridSum",
+      "input": {
+        "grid": [
+          [1, 2],
+          [3, 4]
+        ]
+      },
+      "returns": 10
+    },
+    {
+      "endpoint": "gridSum",
+      "input": {
+        "grid": []
+      },
+      "returns": 0
+    },
+    {
+      "endpoint": "gridSum",
+      "input": {
+        "grid": [[1], [2, [3]]]
+      },
+      "error": "\"change by\" needs a number, but got a list."
+    },
+    {
+      "endpoint": "gridSum",
+      "input": {
+        "grid": [1]
+      },
+      "error": "\"for each\" needs a list, but got a number."
+    },
+    {
+      "endpoint": "cell",
+      "input": {
+        "grid": [
+          [1, 2],
+          [3, 4]
+        ],
+        "row": 2,
+        "column": 1
+      },
+      "returns": 3
+    }
+  ]
+}

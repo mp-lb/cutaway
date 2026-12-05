@@ -1,0 +1,202 @@
+{
+  "description": "Text helpers built from join and lists.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "initials",
+        "inputs": [
+          {
+            "name": "first",
+            "type": "text"
+          },
+          {
+            "name": "last",
+            "type": "text"
+          }
+        ],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "join",
+              "parts": [
+                {
+                  "kind": "input",
+                  "name": "first"
+                },
+                {
+                  "kind": "literal",
+                  "value": " "
+                },
+                {
+                  "kind": "input",
+                  "name": "last"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "shout",
+        "inputs": [
+          {
+            "name": "words",
+            "type": "list"
+          }
+        ],
+        "body": [
+          {
+            "kind": "set",
+            "name": "out",
+            "value": {
+              "kind": "literal",
+              "value": ""
+            }
+          },
+          {
+            "kind": "for_each",
+            "name": "w",
+            "list": {
+              "kind": "input",
+              "name": "words"
+            },
+            "body": [
+              {
+                "kind": "set",
+                "name": "out",
+                "value": {
+                  "kind": "join",
+                  "parts": [
+                    {
+                      "kind": "variable",
+                      "name": "out"
+                    },
+                    {
+                      "kind": "variable",
+                      "name": "w"
+                    },
+                    {
+                      "kind": "literal",
+                      "value": "! "
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "kind": "return",
+            "value": {
+              "kind": "variable",
+              "name": "out"
+            }
+          }
+        ]
+      },
+      {
+        "name": "longest",
+        "inputs": [
+          {
+            "name": "words",
+            "type": "list"
+          }
+        ],
+        "body": [
+          {
+            "kind": "set",
+            "name": "best",
+            "value": {
+              "kind": "literal",
+              "value": ""
+            }
+          },
+          {
+            "kind": "for_each",
+            "name": "w",
+            "list": {
+              "kind": "input",
+              "name": "words"
+            },
+            "body": [
+              {
+                "kind": "if",
+                "branches": [
+                  {
+                    "condition": {
+                      "kind": "binary",
+                      "operator": "greater",
+                      "left": {
+                        "kind": "length",
+                        "operand": {
+                          "kind": "variable",
+                          "name": "w"
+                        }
+                      },
+                      "right": {
+                        "kind": "length",
+                        "operand": {
+                          "kind": "variable",
+                          "name": "best"
+                        }
+                      }
+                    },
+                    "body": [
+                      {
+                        "kind": "set",
+                        "name": "best",
+                        "value": {
+                          "kind": "variable",
+                          "name": "w"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "otherwise": []
+              }
+            ]
+          },
+          {
+            "kind": "return",
+            "value": {
+              "kind": "variable",
+              "name": "best"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "initials",
+      "input": {
+        "first": "Ada",
+        "last": "Lovelace"
+      },
+      "returns": "Ada Lovelace"
+    },
+    {
+      "endpoint": "shout",
+      "input": {
+        "words": ["hey", "you"]
+      },
+      "returns": "hey! you! "
+    },
+    {
+      "endpoint": "longest",
+      "input": {
+        "words": ["a", "abc", "ab", "xyz"]
+      },
+      "returns": "abc"
+    },
+    {
+      "endpoint": "longest",
+      "input": {
+        "words": []
+      },
+      "returns": ""
+    }
+  ]
+}

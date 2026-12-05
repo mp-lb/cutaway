@@ -1,0 +1,119 @@
+{
+  "description": "Combining conditions with and/or.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "isLeapYear",
+        "inputs": [
+          {
+            "name": "year",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "binary",
+              "operator": "or",
+              "left": {
+                "kind": "binary",
+                "operator": "and",
+                "left": {
+                  "kind": "binary",
+                  "operator": "equal",
+                  "left": {
+                    "kind": "binary",
+                    "operator": "modulo",
+                    "left": {
+                      "kind": "input",
+                      "name": "year"
+                    },
+                    "right": {
+                      "kind": "literal",
+                      "value": 4
+                    }
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 0
+                  }
+                },
+                "right": {
+                  "kind": "binary",
+                  "operator": "not_equal",
+                  "left": {
+                    "kind": "binary",
+                    "operator": "modulo",
+                    "left": {
+                      "kind": "input",
+                      "name": "year"
+                    },
+                    "right": {
+                      "kind": "literal",
+                      "value": 100
+                    }
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 0
+                  }
+                }
+              },
+              "right": {
+                "kind": "binary",
+                "operator": "equal",
+                "left": {
+                  "kind": "binary",
+                  "operator": "modulo",
+                  "left": {
+                    "kind": "input",
+                    "name": "year"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 400
+                  }
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": 0
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "isLeapYear",
+      "input": {
+        "year": 2024
+      },
+      "returns": true
+    },
+    {
+      "endpoint": "isLeapYear",
+      "input": {
+        "year": 2023
+      },
+      "returns": false
+    },
+    {
+      "endpoint": "isLeapYear",
+      "input": {
+        "year": 1900
+      },
+      "returns": false
+    },
+    {
+      "endpoint": "isLeapYear",
+      "input": {
+        "year": 2000
+      },
+      "returns": true
+    }
+  ]
+}

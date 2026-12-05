@@ -1,0 +1,161 @@
+{
+  "description": "Repeat until, with an if/else inside.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "collatzSteps",
+        "inputs": [
+          {
+            "name": "n",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "set",
+            "name": "x",
+            "value": {
+              "kind": "input",
+              "name": "n"
+            }
+          },
+          {
+            "kind": "set",
+            "name": "steps",
+            "value": {
+              "kind": "literal",
+              "value": 0
+            }
+          },
+          {
+            "kind": "repeat_while",
+            "mode": "until",
+            "condition": {
+              "kind": "binary",
+              "operator": "equal",
+              "left": {
+                "kind": "variable",
+                "name": "x"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 1
+              }
+            },
+            "body": [
+              {
+                "kind": "if",
+                "branches": [
+                  {
+                    "condition": {
+                      "kind": "binary",
+                      "operator": "equal",
+                      "left": {
+                        "kind": "binary",
+                        "operator": "modulo",
+                        "left": {
+                          "kind": "variable",
+                          "name": "x"
+                        },
+                        "right": {
+                          "kind": "literal",
+                          "value": 2
+                        }
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "value": 0
+                      }
+                    },
+                    "body": [
+                      {
+                        "kind": "set",
+                        "name": "x",
+                        "value": {
+                          "kind": "binary",
+                          "operator": "divide",
+                          "left": {
+                            "kind": "variable",
+                            "name": "x"
+                          },
+                          "right": {
+                            "kind": "literal",
+                            "value": 2
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "otherwise": [
+                  {
+                    "kind": "set",
+                    "name": "x",
+                    "value": {
+                      "kind": "binary",
+                      "operator": "add",
+                      "left": {
+                        "kind": "binary",
+                        "operator": "multiply",
+                        "left": {
+                          "kind": "variable",
+                          "name": "x"
+                        },
+                        "right": {
+                          "kind": "literal",
+                          "value": 3
+                        }
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "value": 1
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "kind": "change",
+                "name": "steps",
+                "by": {
+                  "kind": "literal",
+                  "value": 1
+                }
+              }
+            ]
+          },
+          {
+            "kind": "return",
+            "value": {
+              "kind": "variable",
+              "name": "steps"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "collatzSteps",
+      "input": {
+        "n": 1
+      },
+      "returns": 0
+    },
+    {
+      "endpoint": "collatzSteps",
+      "input": {
+        "n": 6
+      },
+      "returns": 8
+    },
+    {
+      "endpoint": "collatzSteps",
+      "input": {
+        "n": 27
+      },
+      "returns": 111
+    }
+  ]
+}

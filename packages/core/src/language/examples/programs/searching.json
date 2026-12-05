@@ -1,0 +1,187 @@
+{
+  "description": "Returning early from inside a loop.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "contains",
+        "inputs": [
+          {
+            "name": "items",
+            "type": "list"
+          },
+          {
+            "name": "target",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "for_each",
+            "name": "x",
+            "list": {
+              "kind": "input",
+              "name": "items"
+            },
+            "body": [
+              {
+                "kind": "if",
+                "branches": [
+                  {
+                    "condition": {
+                      "kind": "binary",
+                      "operator": "equal",
+                      "left": {
+                        "kind": "variable",
+                        "name": "x"
+                      },
+                      "right": {
+                        "kind": "input",
+                        "name": "target"
+                      }
+                    },
+                    "body": [
+                      {
+                        "kind": "return",
+                        "value": {
+                          "kind": "literal",
+                          "value": true
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "otherwise": []
+              }
+            ]
+          },
+          {
+            "kind": "return",
+            "value": {
+              "kind": "literal",
+              "value": false
+            }
+          }
+        ]
+      },
+      {
+        "name": "indexOf",
+        "inputs": [
+          {
+            "name": "items",
+            "type": "list"
+          },
+          {
+            "name": "target",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "set",
+            "name": "i",
+            "value": {
+              "kind": "literal",
+              "value": 1
+            }
+          },
+          {
+            "kind": "for_each",
+            "name": "x",
+            "list": {
+              "kind": "input",
+              "name": "items"
+            },
+            "body": [
+              {
+                "kind": "if",
+                "branches": [
+                  {
+                    "condition": {
+                      "kind": "binary",
+                      "operator": "equal",
+                      "left": {
+                        "kind": "variable",
+                        "name": "x"
+                      },
+                      "right": {
+                        "kind": "input",
+                        "name": "target"
+                      }
+                    },
+                    "body": [
+                      {
+                        "kind": "return",
+                        "value": {
+                          "kind": "variable",
+                          "name": "i"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "otherwise": []
+              },
+              {
+                "kind": "change",
+                "name": "i",
+                "by": {
+                  "kind": "literal",
+                  "value": 1
+                }
+              }
+            ]
+          },
+          {
+            "kind": "return",
+            "value": {
+              "kind": "literal",
+              "value": 0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "contains",
+      "input": {
+        "items": [1, 2, 3],
+        "target": 2
+      },
+      "returns": true
+    },
+    {
+      "endpoint": "contains",
+      "input": {
+        "items": [1, 2, 3],
+        "target": 5
+      },
+      "returns": false
+    },
+    {
+      "endpoint": "contains",
+      "input": {
+        "items": ["2"],
+        "target": 2
+      },
+      "returns": false
+    },
+    {
+      "endpoint": "indexOf",
+      "input": {
+        "items": [5, 6, 7],
+        "target": 7
+      },
+      "returns": 3
+    },
+    {
+      "endpoint": "indexOf",
+      "input": {
+        "items": [5, 6, 7],
+        "target": 8
+      },
+      "returns": 0
+    }
+  ]
+}

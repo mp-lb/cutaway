@@ -1,0 +1,381 @@
+{
+  "description": "Sum, maximum, minimum and average of a list of numbers.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "sum",
+        "inputs": [
+          {
+            "name": "numbers",
+            "type": "list"
+          }
+        ],
+        "body": [
+          {
+            "kind": "set",
+            "name": "total",
+            "value": {
+              "kind": "literal",
+              "value": 0
+            }
+          },
+          {
+            "kind": "for_each",
+            "name": "x",
+            "list": {
+              "kind": "input",
+              "name": "numbers"
+            },
+            "body": [
+              {
+                "kind": "change",
+                "name": "total",
+                "by": {
+                  "kind": "variable",
+                  "name": "x"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "return",
+            "value": {
+              "kind": "variable",
+              "name": "total"
+            }
+          }
+        ]
+      },
+      {
+        "name": "maximum",
+        "inputs": [
+          {
+            "name": "numbers",
+            "type": "list"
+          }
+        ],
+        "body": [
+          {
+            "kind": "if",
+            "branches": [
+              {
+                "condition": {
+                  "kind": "binary",
+                  "operator": "equal",
+                  "left": {
+                    "kind": "length",
+                    "operand": {
+                      "kind": "input",
+                      "name": "numbers"
+                    }
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 0
+                  }
+                },
+                "body": [
+                  {
+                    "kind": "return",
+                    "value": {
+                      "kind": "literal",
+                      "value": null
+                    }
+                  }
+                ]
+              }
+            ],
+            "otherwise": []
+          },
+          {
+            "kind": "set",
+            "name": "best",
+            "value": {
+              "kind": "list_item",
+              "list": {
+                "kind": "input",
+                "name": "numbers"
+              },
+              "index": {
+                "kind": "literal",
+                "value": 1
+              }
+            }
+          },
+          {
+            "kind": "for_each",
+            "name": "x",
+            "list": {
+              "kind": "input",
+              "name": "numbers"
+            },
+            "body": [
+              {
+                "kind": "if",
+                "branches": [
+                  {
+                    "condition": {
+                      "kind": "binary",
+                      "operator": "greater",
+                      "left": {
+                        "kind": "variable",
+                        "name": "x"
+                      },
+                      "right": {
+                        "kind": "variable",
+                        "name": "best"
+                      }
+                    },
+                    "body": [
+                      {
+                        "kind": "set",
+                        "name": "best",
+                        "value": {
+                          "kind": "variable",
+                          "name": "x"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "otherwise": []
+              }
+            ]
+          },
+          {
+            "kind": "return",
+            "value": {
+              "kind": "variable",
+              "name": "best"
+            }
+          }
+        ]
+      },
+      {
+        "name": "minimum",
+        "inputs": [
+          {
+            "name": "numbers",
+            "type": "list"
+          }
+        ],
+        "body": [
+          {
+            "kind": "if",
+            "branches": [
+              {
+                "condition": {
+                  "kind": "binary",
+                  "operator": "equal",
+                  "left": {
+                    "kind": "length",
+                    "operand": {
+                      "kind": "input",
+                      "name": "numbers"
+                    }
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 0
+                  }
+                },
+                "body": [
+                  {
+                    "kind": "return",
+                    "value": {
+                      "kind": "literal",
+                      "value": null
+                    }
+                  }
+                ]
+              }
+            ],
+            "otherwise": []
+          },
+          {
+            "kind": "set",
+            "name": "best",
+            "value": {
+              "kind": "list_item",
+              "list": {
+                "kind": "input",
+                "name": "numbers"
+              },
+              "index": {
+                "kind": "literal",
+                "value": 1
+              }
+            }
+          },
+          {
+            "kind": "for_each",
+            "name": "x",
+            "list": {
+              "kind": "input",
+              "name": "numbers"
+            },
+            "body": [
+              {
+                "kind": "if",
+                "branches": [
+                  {
+                    "condition": {
+                      "kind": "binary",
+                      "operator": "less",
+                      "left": {
+                        "kind": "variable",
+                        "name": "x"
+                      },
+                      "right": {
+                        "kind": "variable",
+                        "name": "best"
+                      }
+                    },
+                    "body": [
+                      {
+                        "kind": "set",
+                        "name": "best",
+                        "value": {
+                          "kind": "variable",
+                          "name": "x"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "otherwise": []
+              }
+            ]
+          },
+          {
+            "kind": "return",
+            "value": {
+              "kind": "variable",
+              "name": "best"
+            }
+          }
+        ]
+      },
+      {
+        "name": "average",
+        "inputs": [
+          {
+            "name": "numbers",
+            "type": "list"
+          }
+        ],
+        "body": [
+          {
+            "kind": "set",
+            "name": "total",
+            "value": {
+              "kind": "literal",
+              "value": 0
+            }
+          },
+          {
+            "kind": "for_each",
+            "name": "x",
+            "list": {
+              "kind": "input",
+              "name": "numbers"
+            },
+            "body": [
+              {
+                "kind": "change",
+                "name": "total",
+                "by": {
+                  "kind": "variable",
+                  "name": "x"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "return",
+            "value": {
+              "kind": "binary",
+              "operator": "divide",
+              "left": {
+                "kind": "variable",
+                "name": "total"
+              },
+              "right": {
+                "kind": "length",
+                "operand": {
+                  "kind": "input",
+                  "name": "numbers"
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "sum",
+      "input": {
+        "numbers": [1, 2, 3]
+      },
+      "returns": 6
+    },
+    {
+      "endpoint": "sum",
+      "input": {
+        "numbers": []
+      },
+      "returns": 0
+    },
+    {
+      "endpoint": "sum",
+      "input": {
+        "numbers": [1, "a"]
+      },
+      "error": "\"change by\" needs a number, but got text."
+    },
+    {
+      "endpoint": "maximum",
+      "input": {
+        "numbers": [3, 9, 2]
+      },
+      "returns": 9
+    },
+    {
+      "endpoint": "maximum",
+      "input": {
+        "numbers": [-5, -2]
+      },
+      "returns": -2
+    },
+    {
+      "endpoint": "maximum",
+      "input": {
+        "numbers": []
+      },
+      "returns": null
+    },
+    {
+      "endpoint": "minimum",
+      "input": {
+        "numbers": [3, 9, 2]
+      },
+      "returns": 2
+    },
+    {
+      "endpoint": "average",
+      "input": {
+        "numbers": [1, 2, 3, 4]
+      },
+      "returns": 2.5
+    },
+    {
+      "endpoint": "average",
+      "input": {
+        "numbers": []
+      },
+      "error": "Can't divide by zero."
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "description": "Variables start empty on every call and must be set before use.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "counter",
+        "inputs": [
+          {
+            "name": "reset",
+            "type": "boolean"
+          }
+        ],
+        "body": [
+          {
+            "kind": "if",
+            "branches": [
+              {
+                "condition": {
+                  "kind": "input",
+                  "name": "reset"
+                },
+                "body": [
+                  {
+                    "kind": "set",
+                    "name": "count",
+                    "value": {
+                      "kind": "literal",
+                      "value": 0
+                    }
+                  }
+                ]
+              }
+            ],
+            "otherwise": []
+          },
+          {
+            "kind": "change",
+            "name": "count",
+            "by": {
+              "kind": "literal",
+              "value": 1
+            }
+          },
+          {
+            "kind": "return",
+            "value": {
+              "kind": "variable",
+              "name": "count"
+            }
+          }
+        ]
+      },
+      {
+        "name": "readBeforeSet",
+        "inputs": [],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "variable",
+              "name": "total"
+            }
+          }
+        ]
+      },
+      {
+        "name": "overwrite",
+        "inputs": [],
+        "body": [
+          {
+            "kind": "set",
+            "name": "x",
+            "value": {
+              "kind": "literal",
+              "value": 1
+            }
+          },
+          {
+            "kind": "set",
+            "name": "x",
+            "value": {
+              "kind": "literal",
+              "value": "now text"
+            }
+          },
+          {
+            "kind": "return",
+            "value": {
+              "kind": "variable",
+              "name": "x"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "counter",
+      "input": {
+        "reset": true
+      },
+      "returns": 1
+    },
+    {
+      "endpoint": "counter",
+      "input": {
+        "reset": false
+      },
+      "error": "The variable \"count\" doesn't have a value yet. Set it first."
+    },
+    {
+      "endpoint": "readBeforeSet",
+      "input": {},
+      "error": "The variable \"total\" doesn't have a value yet. Set it first."
+    },
+    {
+      "endpoint": "overwrite",
+      "input": {},
+      "returns": "now text"
+    }
+  ]
+}

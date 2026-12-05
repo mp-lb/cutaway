@@ -1,0 +1,143 @@
+{
+  "description": "Every input type, passed straight through.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "echoNumber",
+        "inputs": [
+          {
+            "name": "value",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "input",
+              "name": "value"
+            }
+          }
+        ]
+      },
+      {
+        "name": "echoText",
+        "inputs": [
+          {
+            "name": "value",
+            "type": "text"
+          }
+        ],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "input",
+              "name": "value"
+            }
+          }
+        ]
+      },
+      {
+        "name": "echoBoolean",
+        "inputs": [
+          {
+            "name": "value",
+            "type": "boolean"
+          }
+        ],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "input",
+              "name": "value"
+            }
+          }
+        ]
+      },
+      {
+        "name": "echoList",
+        "inputs": [
+          {
+            "name": "value",
+            "type": "list"
+          }
+        ],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "input",
+              "name": "value"
+            }
+          }
+        ]
+      },
+      {
+        "name": "noInputs",
+        "inputs": [],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "literal",
+              "value": "ok"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "echoNumber",
+      "input": {
+        "value": -0.5
+      },
+      "returns": -0.5
+    },
+    {
+      "endpoint": "echoText",
+      "input": {
+        "value": "with \"quotes\""
+      },
+      "returns": "with \"quotes\""
+    },
+    {
+      "endpoint": "echoBoolean",
+      "input": {
+        "value": false
+      },
+      "returns": false
+    },
+    {
+      "endpoint": "echoList",
+      "input": {
+        "value": [null, [true, "x", 1]]
+      },
+      "returns": [null, [true, "x", 1]]
+    },
+    {
+      "endpoint": "echoList",
+      "input": {
+        "value": "[1]"
+      },
+      "error": "Input \"value\" must be a list."
+    },
+    {
+      "endpoint": "echoBoolean",
+      "input": {
+        "value": 0
+      },
+      "error": "Input \"value\" must be true or false."
+    },
+    {
+      "endpoint": "noInputs",
+      "input": {
+        "ignored": 1
+      },
+      "returns": "ok"
+    }
+  ]
+}

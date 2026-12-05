@@ -1,0 +1,218 @@
+{
+  "description": "Building text in a loop, and measuring length.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "repeatText",
+        "inputs": [
+          {
+            "name": "word",
+            "type": "text"
+          },
+          {
+            "name": "times",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "set",
+            "name": "result",
+            "value": {
+              "kind": "literal",
+              "value": ""
+            }
+          },
+          {
+            "kind": "repeat",
+            "times": {
+              "kind": "input",
+              "name": "times"
+            },
+            "body": [
+              {
+                "kind": "set",
+                "name": "result",
+                "value": {
+                  "kind": "join",
+                  "parts": [
+                    {
+                      "kind": "variable",
+                      "name": "result"
+                    },
+                    {
+                      "kind": "input",
+                      "name": "word"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "kind": "return",
+            "value": {
+              "kind": "variable",
+              "name": "result"
+            }
+          }
+        ]
+      },
+      {
+        "name": "textLength",
+        "inputs": [
+          {
+            "name": "value",
+            "type": "text"
+          }
+        ],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "length",
+              "operand": {
+                "kind": "input",
+                "name": "value"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "listLength",
+        "inputs": [
+          {
+            "name": "value",
+            "type": "list"
+          }
+        ],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "length",
+              "operand": {
+                "kind": "input",
+                "name": "value"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "numberLength",
+        "inputs": [],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "length",
+              "operand": {
+                "kind": "literal",
+                "value": 12
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "joinEverything",
+        "inputs": [],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "join",
+              "parts": [
+                {
+                  "kind": "literal",
+                  "value": 1
+                },
+                {
+                  "kind": "literal",
+                  "value": true
+                },
+                {
+                  "kind": "literal",
+                  "value": [1, "a"]
+                },
+                {
+                  "kind": "literal",
+                  "value": null
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "joinNothing",
+        "inputs": [],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "join",
+              "parts": []
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "repeatText",
+      "input": {
+        "word": "ab",
+        "times": 3
+      },
+      "returns": "ababab"
+    },
+    {
+      "endpoint": "repeatText",
+      "input": {
+        "word": "x",
+        "times": 0
+      },
+      "returns": ""
+    },
+    {
+      "endpoint": "textLength",
+      "input": {
+        "value": "hello"
+      },
+      "returns": 5
+    },
+    {
+      "endpoint": "textLength",
+      "input": {
+        "value": ""
+      },
+      "returns": 0
+    },
+    {
+      "endpoint": "listLength",
+      "input": {
+        "value": [1, [2, 3]]
+      },
+      "returns": 2
+    },
+    {
+      "endpoint": "numberLength",
+      "input": {},
+      "error": "\"length of\" needs text or a list, but got a number."
+    },
+    {
+      "endpoint": "joinEverything",
+      "input": {},
+      "returns": "1true[1,\"a\"]null"
+    },
+    {
+      "endpoint": "joinNothing",
+      "input": {},
+      "returns": ""
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "description": "Applying a list of transactions, refusing overdrafts.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "applyTransactions",
+        "inputs": [
+          {
+            "name": "balance",
+            "type": "number"
+          },
+          {
+            "name": "amounts",
+            "type": "list"
+          }
+        ],
+        "body": [
+          {
+            "kind": "set",
+            "name": "total",
+            "value": {
+              "kind": "input",
+              "name": "balance"
+            }
+          },
+          {
+            "kind": "for_each",
+            "name": "amount",
+            "list": {
+              "kind": "input",
+              "name": "amounts"
+            },
+            "body": [
+              {
+                "kind": "if",
+                "branches": [
+                  {
+                    "condition": {
+                      "kind": "binary",
+                      "operator": "less",
+                      "left": {
+                        "kind": "binary",
+                        "operator": "add",
+                        "left": {
+                          "kind": "variable",
+                          "name": "total"
+                        },
+                        "right": {
+                          "kind": "variable",
+                          "name": "amount"
+                        }
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "value": 0
+                      }
+                    },
+                    "body": [
+                      {
+                        "kind": "log",
+                        "value": {
+                          "kind": "join",
+                          "parts": [
+                            {
+                              "kind": "literal",
+                              "value": "Refused "
+                            },
+                            {
+                              "kind": "variable",
+                              "name": "amount"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "otherwise": [
+                  {
+                    "kind": "change",
+                    "name": "total",
+                    "by": {
+                      "kind": "variable",
+                      "name": "amount"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "return",
+            "value": {
+              "kind": "variable",
+              "name": "total"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "applyTransactions",
+      "input": {
+        "balance": 100,
+        "amounts": [50, -30, -200, 10]
+      },
+      "returns": 130,
+      "logs": ["Refused -200"]
+    },
+    {
+      "endpoint": "applyTransactions",
+      "input": {
+        "balance": 0,
+        "amounts": []
+      },
+      "returns": 0,
+      "logs": []
+    }
+  ]
+}

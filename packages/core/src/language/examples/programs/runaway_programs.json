@@ -1,0 +1,200 @@
+{
+  "description": "Programs that would freeze the browser are stopped with an explanation.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "forever",
+        "inputs": [],
+        "body": [
+          {
+            "kind": "repeat_while",
+            "mode": "while",
+            "condition": {
+              "kind": "literal",
+              "value": true
+            },
+            "body": []
+          }
+        ]
+      },
+      {
+        "name": "foreverUntil",
+        "inputs": [],
+        "body": [
+          {
+            "kind": "repeat_while",
+            "mode": "until",
+            "condition": {
+              "kind": "literal",
+              "value": false
+            },
+            "body": [
+              {
+                "kind": "log",
+                "value": {
+                  "kind": "literal",
+                  "value": "again"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "hugeRepeat",
+        "inputs": [],
+        "body": [
+          {
+            "kind": "repeat",
+            "times": {
+              "kind": "literal",
+              "value": 1000000000.0
+            },
+            "body": []
+          }
+        ]
+      },
+      {
+        "name": "doublingText",
+        "inputs": [],
+        "body": [
+          {
+            "kind": "set",
+            "name": "s",
+            "value": {
+              "kind": "literal",
+              "value": "ab"
+            }
+          },
+          {
+            "kind": "repeat",
+            "times": {
+              "kind": "literal",
+              "value": 100
+            },
+            "body": [
+              {
+                "kind": "set",
+                "name": "s",
+                "value": {
+                  "kind": "join",
+                  "parts": [
+                    {
+                      "kind": "variable",
+                      "name": "s"
+                    },
+                    {
+                      "kind": "variable",
+                      "name": "s"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "endlessList",
+        "inputs": [],
+        "body": [
+          {
+            "kind": "set",
+            "name": "items",
+            "value": {
+              "kind": "empty_list"
+            }
+          },
+          {
+            "kind": "repeat_while",
+            "mode": "while",
+            "condition": {
+              "kind": "literal",
+              "value": true
+            },
+            "body": [
+              {
+                "kind": "add_to_list",
+                "name": "items",
+                "item": {
+                  "kind": "literal",
+                  "value": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "doublingNestedList",
+        "inputs": [],
+        "body": [
+          {
+            "kind": "set",
+            "name": "box",
+            "value": {
+              "kind": "empty_list"
+            }
+          },
+          {
+            "kind": "add_to_list",
+            "name": "box",
+            "item": {
+              "kind": "literal",
+              "value": 1
+            }
+          },
+          {
+            "kind": "repeat",
+            "times": {
+              "kind": "literal",
+              "value": 100
+            },
+            "body": [
+              {
+                "kind": "add_to_list",
+                "name": "box",
+                "item": {
+                  "kind": "variable",
+                  "name": "box"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "forever",
+      "input": {},
+      "error": "Stopped after 200,000 steps. Is there a loop that never ends?"
+    },
+    {
+      "endpoint": "foreverUntil",
+      "input": {},
+      "error": "Is there a loop that never ends?"
+    },
+    {
+      "endpoint": "hugeRepeat",
+      "input": {},
+      "error": "Is there a loop that never ends?"
+    },
+    {
+      "endpoint": "doublingText",
+      "input": {},
+      "error": "This text is longer than 100,000 characters."
+    },
+    {
+      "endpoint": "endlessList",
+      "input": {},
+      "error": "The list \"items\" can't hold more than 10,000 items."
+    },
+    {
+      "endpoint": "doublingNestedList",
+      "input": {},
+      "error": "Is there a loop that never ends?"
+    }
+  ]
+}

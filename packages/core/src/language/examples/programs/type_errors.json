@@ -1,0 +1,215 @@
+{
+  "description": "Mixing types is an error with a hint, never a silent conversion.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "addTextToNumber",
+        "inputs": [],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "binary",
+              "operator": "add",
+              "left": {
+                "kind": "literal",
+                "value": "1"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 1
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "ifNumber",
+        "inputs": [],
+        "body": [
+          {
+            "kind": "if",
+            "branches": [
+              {
+                "condition": {
+                  "kind": "literal",
+                  "value": 1
+                },
+                "body": [
+                  {
+                    "kind": "return",
+                    "value": {
+                      "kind": "literal",
+                      "value": "yes"
+                    }
+                  }
+                ]
+              }
+            ],
+            "otherwise": []
+          }
+        ]
+      },
+      {
+        "name": "whileText",
+        "inputs": [],
+        "body": [
+          {
+            "kind": "repeat_while",
+            "mode": "while",
+            "condition": {
+              "kind": "literal",
+              "value": "yes"
+            },
+            "body": []
+          }
+        ]
+      },
+      {
+        "name": "repeatText",
+        "inputs": [],
+        "body": [
+          {
+            "kind": "repeat",
+            "times": {
+              "kind": "literal",
+              "value": "3"
+            },
+            "body": [
+              {
+                "kind": "log",
+                "value": {
+                  "kind": "literal",
+                  "value": "hi"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "changeText",
+        "inputs": [],
+        "body": [
+          {
+            "kind": "set",
+            "name": "x",
+            "value": {
+              "kind": "literal",
+              "value": "a"
+            }
+          },
+          {
+            "kind": "change",
+            "name": "x",
+            "by": {
+              "kind": "literal",
+              "value": 1
+            }
+          }
+        ]
+      },
+      {
+        "name": "roundText",
+        "inputs": [],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "round",
+              "mode": "round",
+              "operand": {
+                "kind": "literal",
+                "value": "2.5"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "andNumber",
+        "inputs": [],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "binary",
+              "operator": "and",
+              "left": {
+                "kind": "literal",
+                "value": true
+              },
+              "right": {
+                "kind": "literal",
+                "value": 1
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "multiplyList",
+        "inputs": [],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "binary",
+              "operator": "multiply",
+              "left": {
+                "kind": "literal",
+                "value": [1]
+              },
+              "right": {
+                "kind": "literal",
+                "value": 2
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "addTextToNumber",
+      "input": {},
+      "error": "Can't add text and a number. To combine text, use the \"join\" block."
+    },
+    {
+      "endpoint": "ifNumber",
+      "input": {},
+      "error": "\"if\" needs true or false, but got a number."
+    },
+    {
+      "endpoint": "whileText",
+      "input": {},
+      "error": "\"repeat while\" needs true or false, but got text."
+    },
+    {
+      "endpoint": "repeatText",
+      "input": {},
+      "error": "\"repeat\" needs a number, but got text."
+    },
+    {
+      "endpoint": "changeText",
+      "input": {},
+      "error": "Changing \"x\" needs a number, but got text."
+    },
+    {
+      "endpoint": "roundText",
+      "input": {},
+      "error": "Rounding needs a number, but got text."
+    },
+    {
+      "endpoint": "andNumber",
+      "input": {},
+      "error": "\"and\" needs true or false, but got a number."
+    },
+    {
+      "endpoint": "multiplyList",
+      "input": {},
+      "error": "This calculation needs a number, but got a list."
+    }
+  ]
+}

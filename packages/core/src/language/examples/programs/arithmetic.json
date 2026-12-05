@@ -1,0 +1,277 @@
+{
+  "description": "Each maths operator, including the ones that can fail.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "add",
+        "inputs": [
+          {
+            "name": "a",
+            "type": "number"
+          },
+          {
+            "name": "b",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "binary",
+              "operator": "add",
+              "left": {
+                "kind": "input",
+                "name": "a"
+              },
+              "right": {
+                "kind": "input",
+                "name": "b"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "subtract",
+        "inputs": [
+          {
+            "name": "a",
+            "type": "number"
+          },
+          {
+            "name": "b",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "binary",
+              "operator": "subtract",
+              "left": {
+                "kind": "input",
+                "name": "a"
+              },
+              "right": {
+                "kind": "input",
+                "name": "b"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "multiply",
+        "inputs": [
+          {
+            "name": "a",
+            "type": "number"
+          },
+          {
+            "name": "b",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "binary",
+              "operator": "multiply",
+              "left": {
+                "kind": "input",
+                "name": "a"
+              },
+              "right": {
+                "kind": "input",
+                "name": "b"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "divide",
+        "inputs": [
+          {
+            "name": "a",
+            "type": "number"
+          },
+          {
+            "name": "b",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "binary",
+              "operator": "divide",
+              "left": {
+                "kind": "input",
+                "name": "a"
+              },
+              "right": {
+                "kind": "input",
+                "name": "b"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "power",
+        "inputs": [
+          {
+            "name": "a",
+            "type": "number"
+          },
+          {
+            "name": "b",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "binary",
+              "operator": "power",
+              "left": {
+                "kind": "input",
+                "name": "a"
+              },
+              "right": {
+                "kind": "input",
+                "name": "b"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "modulo",
+        "inputs": [
+          {
+            "name": "a",
+            "type": "number"
+          },
+          {
+            "name": "b",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "binary",
+              "operator": "modulo",
+              "left": {
+                "kind": "input",
+                "name": "a"
+              },
+              "right": {
+                "kind": "input",
+                "name": "b"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "add",
+      "input": {
+        "a": 2,
+        "b": 3
+      },
+      "returns": 5
+    },
+    {
+      "endpoint": "add",
+      "input": {
+        "a": -2,
+        "b": 0.5
+      },
+      "returns": -1.5
+    },
+    {
+      "endpoint": "subtract",
+      "input": {
+        "a": 2,
+        "b": 5
+      },
+      "returns": -3
+    },
+    {
+      "endpoint": "multiply",
+      "input": {
+        "a": 6,
+        "b": 7
+      },
+      "returns": 42
+    },
+    {
+      "endpoint": "divide",
+      "input": {
+        "a": 7,
+        "b": 2
+      },
+      "returns": 3.5
+    },
+    {
+      "endpoint": "divide",
+      "input": {
+        "a": 1,
+        "b": 0
+      },
+      "error": "Can't divide by zero."
+    },
+    {
+      "endpoint": "power",
+      "input": {
+        "a": 2,
+        "b": 10
+      },
+      "returns": 1024
+    },
+    {
+      "endpoint": "power",
+      "input": {
+        "a": 10,
+        "b": 400
+      },
+      "error": "The result of this calculation is too big."
+    },
+    {
+      "endpoint": "modulo",
+      "input": {
+        "a": 7,
+        "b": 3
+      },
+      "returns": 1
+    },
+    {
+      "endpoint": "modulo",
+      "input": {
+        "a": -7,
+        "b": 3
+      },
+      "returns": -1
+    },
+    {
+      "endpoint": "modulo",
+      "input": {
+        "a": 7,
+        "b": 0
+      },
+      "error": "Can't divide by zero."
+    }
+  ]
+}

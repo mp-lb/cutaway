@@ -1,0 +1,96 @@
+{
+  "description": "Text is ordered alphabetically, but can't be ordered against numbers.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "comesFirst",
+        "inputs": [
+          {
+            "name": "a",
+            "type": "text"
+          },
+          {
+            "name": "b",
+            "type": "text"
+          }
+        ],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "binary",
+              "operator": "less",
+              "left": {
+                "kind": "input",
+                "name": "a"
+              },
+              "right": {
+                "kind": "input",
+                "name": "b"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "textBeforeNumber",
+        "inputs": [
+          {
+            "name": "a",
+            "type": "text"
+          }
+        ],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "binary",
+              "operator": "less",
+              "left": {
+                "kind": "input",
+                "name": "a"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "comesFirst",
+      "input": {
+        "a": "apple",
+        "b": "banana"
+      },
+      "returns": true
+    },
+    {
+      "endpoint": "comesFirst",
+      "input": {
+        "a": "b",
+        "b": "a"
+      },
+      "returns": false
+    },
+    {
+      "endpoint": "comesFirst",
+      "input": {
+        "a": "same",
+        "b": "same"
+      },
+      "returns": false
+    },
+    {
+      "endpoint": "textBeforeNumber",
+      "input": {
+        "a": "x"
+      },
+      "error": "Can't compare text with a number."
+    }
+  ]
+}

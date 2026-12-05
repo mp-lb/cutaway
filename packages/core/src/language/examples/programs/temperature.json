@@ -1,0 +1,121 @@
+{
+  "description": "Formulas with several operators.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "toFahrenheit",
+        "inputs": [
+          {
+            "name": "celsius",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "binary",
+              "operator": "add",
+              "left": {
+                "kind": "binary",
+                "operator": "divide",
+                "left": {
+                  "kind": "binary",
+                  "operator": "multiply",
+                  "left": {
+                    "kind": "input",
+                    "name": "celsius"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 9
+                  }
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": 5
+                }
+              },
+              "right": {
+                "kind": "literal",
+                "value": 32
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "toCelsius",
+        "inputs": [
+          {
+            "name": "fahrenheit",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "binary",
+              "operator": "divide",
+              "left": {
+                "kind": "binary",
+                "operator": "multiply",
+                "left": {
+                  "kind": "binary",
+                  "operator": "subtract",
+                  "left": {
+                    "kind": "input",
+                    "name": "fahrenheit"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 32
+                  }
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": 5
+                }
+              },
+              "right": {
+                "kind": "literal",
+                "value": 9
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "toFahrenheit",
+      "input": {
+        "celsius": 100
+      },
+      "returns": 212
+    },
+    {
+      "endpoint": "toFahrenheit",
+      "input": {
+        "celsius": 0
+      },
+      "returns": 32
+    },
+    {
+      "endpoint": "toFahrenheit",
+      "input": {
+        "celsius": -40
+      },
+      "returns": -40
+    },
+    {
+      "endpoint": "toCelsius",
+      "input": {
+        "fahrenheit": 212
+      },
+      "returns": 100
+    }
+  ]
+}

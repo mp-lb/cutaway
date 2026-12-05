@@ -55,7 +55,7 @@ export function RunPanel({
   };
 
   return (
-    <div className="grid gap-5 p-4">
+    <div className="grid grid-cols-1 gap-5 p-4">
       <div className="grid gap-1">
         <h2 className="font-heading text-base font-medium">Try it</h2>
         <p className="text-sm text-muted-foreground">

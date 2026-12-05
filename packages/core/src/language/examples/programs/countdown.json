@@ -1,0 +1,98 @@
+{
+  "description": "Repeat while, counting down from an input.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "countdown",
+        "inputs": [
+          {
+            "name": "from",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "set",
+            "name": "n",
+            "value": {
+              "kind": "input",
+              "name": "from"
+            }
+          },
+          {
+            "kind": "set",
+            "name": "numbers",
+            "value": {
+              "kind": "empty_list"
+            }
+          },
+          {
+            "kind": "repeat_while",
+            "mode": "while",
+            "condition": {
+              "kind": "binary",
+              "operator": "greater",
+              "left": {
+                "kind": "variable",
+                "name": "n"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 0
+              }
+            },
+            "body": [
+              {
+                "kind": "add_to_list",
+                "name": "numbers",
+                "item": {
+                  "kind": "variable",
+                  "name": "n"
+                }
+              },
+              {
+                "kind": "change",
+                "name": "n",
+                "by": {
+                  "kind": "literal",
+                  "value": -1
+                }
+              }
+            ]
+          },
+          {
+            "kind": "add_to_list",
+            "name": "numbers",
+            "item": {
+              "kind": "literal",
+              "value": "liftoff"
+            }
+          },
+          {
+            "kind": "return",
+            "value": {
+              "kind": "variable",
+              "name": "numbers"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "countdown",
+      "input": {
+        "from": 3
+      },
+      "returns": [3, 2, 1, "liftoff"]
+    },
+    {
+      "endpoint": "countdown",
+      "input": {
+        "from": 0
+      },
+      "returns": ["liftoff"]
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "description": "Every comparison operator on numbers, collected into a list.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "compare",
+        "inputs": [
+          {
+            "name": "a",
+            "type": "number"
+          },
+          {
+            "name": "b",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "set",
+            "name": "results",
+            "value": {
+              "kind": "empty_list"
+            }
+          },
+          {
+            "kind": "add_to_list",
+            "name": "results",
+            "item": {
+              "kind": "binary",
+              "operator": "equal",
+              "left": {
+                "kind": "input",
+                "name": "a"
+              },
+              "right": {
+                "kind": "input",
+                "name": "b"
+              }
+            }
+          },
+          {
+            "kind": "add_to_list",
+            "name": "results",
+            "item": {
+              "kind": "binary",
+              "operator": "not_equal",
+              "left": {
+                "kind": "input",
+                "name": "a"
+              },
+              "right": {
+                "kind": "input",
+                "name": "b"
+              }
+            }
+          },
+          {
+            "kind": "add_to_list",
+            "name": "results",
+            "item": {
+              "kind": "binary",
+              "operator": "less",
+              "left": {
+                "kind": "input",
+                "name": "a"
+              },
+              "right": {
+                "kind": "input",
+                "name": "b"
+              }
+            }
+          },
+          {
+            "kind": "add_to_list",
+            "name": "results",
+            "item": {
+              "kind": "binary",
+              "operator": "less_or_equal",
+              "left": {
+                "kind": "input",
+                "name": "a"
+              },
+              "right": {
+                "kind": "input",
+                "name": "b"
+              }
+            }
+          },
+          {
+            "kind": "add_to_list",
+            "name": "results",
+            "item": {
+              "kind": "binary",
+              "operator": "greater",
+              "left": {
+                "kind": "input",
+                "name": "a"
+              },
+              "right": {
+                "kind": "input",
+                "name": "b"
+              }
+            }
+          },
+          {
+            "kind": "add_to_list",
+            "name": "results",
+            "item": {
+              "kind": "binary",
+              "operator": "greater_or_equal",
+              "left": {
+                "kind": "input",
+                "name": "a"
+              },
+              "right": {
+                "kind": "input",
+                "name": "b"
+              }
+            }
+          },
+          {
+            "kind": "return",
+            "value": {
+              "kind": "variable",
+              "name": "results"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "compare",
+      "input": {
+        "a": 1,
+        "b": 2
+      },
+      "returns": [false, true, true, true, false, false]
+    },
+    {
+      "endpoint": "compare",
+      "input": {
+        "a": 2,
+        "b": 2
+      },
+      "returns": [true, false, false, true, false, true]
+    },
+    {
+      "endpoint": "compare",
+      "input": {
+        "a": 3,
+        "b": 2
+      },
+      "returns": [false, true, false, false, true, true]
+    }
+  ]
+}

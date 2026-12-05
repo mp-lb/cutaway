@@ -64,7 +64,7 @@ export function Playground() {
             ref={editorRef}
           />
         </main>
-        <aside className="min-h-0 border-t md:w-96 md:border-t-0 md:border-l">
+        <aside className="min-h-0 min-w-0 border-t md:w-96 md:flex-none md:border-t-0 md:border-l">
           <ScrollArea className="h-full">
             <RunPanel
               onResult={setResult}

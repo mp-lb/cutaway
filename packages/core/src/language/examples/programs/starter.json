@@ -1,0 +1,220 @@
+{
+  "description": "The program new visitors see. The starter test checks the default blocks compile to exactly this.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "orderTotal",
+        "inputs": [
+          {
+            "name": "price",
+            "type": "number"
+          },
+          {
+            "name": "quantity",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "set",
+            "name": "total",
+            "value": {
+              "kind": "binary",
+              "operator": "multiply",
+              "left": {
+                "kind": "input",
+                "name": "price"
+              },
+              "right": {
+                "kind": "input",
+                "name": "quantity"
+              }
+            }
+          },
+          {
+            "kind": "if",
+            "branches": [
+              {
+                "condition": {
+                  "kind": "binary",
+                  "operator": "greater",
+                  "left": {
+                    "kind": "variable",
+                    "name": "total"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 100
+                  }
+                },
+                "body": [
+                  {
+                    "kind": "log",
+                    "value": {
+                      "kind": "literal",
+                      "value": "Big order, 10% off"
+                    }
+                  },
+                  {
+                    "kind": "set",
+                    "name": "total",
+                    "value": {
+                      "kind": "binary",
+                      "operator": "multiply",
+                      "left": {
+                        "kind": "variable",
+                        "name": "total"
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "value": 0.9
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "otherwise": []
+          },
+          {
+            "kind": "return",
+            "value": {
+              "kind": "variable",
+              "name": "total"
+            }
+          }
+        ]
+      },
+      {
+        "name": "countTo",
+        "inputs": [
+          {
+            "name": "n",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "set",
+            "name": "numbers",
+            "value": {
+              "kind": "empty_list"
+            }
+          },
+          {
+            "kind": "set",
+            "name": "i",
+            "value": {
+              "kind": "literal",
+              "value": 1
+            }
+          },
+          {
+            "kind": "repeat",
+            "times": {
+              "kind": "input",
+              "name": "n"
+            },
+            "body": [
+              {
+                "kind": "add_to_list",
+                "name": "numbers",
+                "item": {
+                  "kind": "variable",
+                  "name": "i"
+                }
+              },
+              {
+                "kind": "change",
+                "name": "i",
+                "by": {
+                  "kind": "literal",
+                  "value": 1
+                }
+              }
+            ]
+          },
+          {
+            "kind": "return",
+            "value": {
+              "kind": "variable",
+              "name": "numbers"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "orderTotal",
+      "input": {
+        "price": 30,
+        "quantity": 5
+      },
+      "returns": 135,
+      "logs": ["Big order, 10% off"]
+    },
+    {
+      "endpoint": "orderTotal",
+      "input": {
+        "price": 10,
+        "quantity": 2
+      },
+      "returns": 20,
+      "logs": []
+    },
+    {
+      "endpoint": "orderTotal",
+      "input": {
+        "price": 50,
+        "quantity": 2
+      },
+      "returns": 100,
+      "logs": []
+    },
+    {
+      "endpoint": "orderTotal",
+      "input": {
+        "price": "30",
+        "quantity": 5
+      },
+      "error": "Input \"price\" must be a number."
+    },
+    {
+      "endpoint": "orderTotal",
+      "input": {
+        "price": 30
+      },
+      "error": "Input \"quantity\" must be a number."
+    },
+    {
+      "endpoint": "countTo",
+      "input": {
+        "n": 5
+      },
+      "returns": [1, 2, 3, 4, 5]
+    },
+    {
+      "endpoint": "countTo",
+      "input": {
+        "n": 0
+      },
+      "returns": []
+    },
+    {
+      "endpoint": "countTo",
+      "input": {
+        "n": -3
+      },
+      "returns": []
+    },
+    {
+      "endpoint": "countTo",
+      "input": {
+        "n": 2.7
+      },
+      "returns": [1, 2]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "description": "What each kind of value looks like in the log.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "logEverything",
+        "inputs": [],
+        "body": [
+          {
+            "kind": "log",
+            "value": {
+              "kind": "literal",
+              "value": 1
+            }
+          },
+          {
+            "kind": "log",
+            "value": {
+              "kind": "literal",
+              "value": 2.5
+            }
+          },
+          {
+            "kind": "log",
+            "value": {
+              "kind": "literal",
+              "value": "hi"
+            }
+          },
+          {
+            "kind": "log",
+            "value": {
+              "kind": "literal",
+              "value": true
+            }
+          },
+          {
+            "kind": "log",
+            "value": {
+              "kind": "literal",
+              "value": null
+            }
+          },
+          {
+            "kind": "log",
+            "value": {
+              "kind": "literal",
+              "value": [1, "a", [false]]
+            }
+          },
+          {
+            "kind": "log",
+            "value": {
+              "kind": "literal",
+              "value": ""
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "logEverything",
+      "input": {},
+      "returns": null,
+      "logs": ["1", "2.5", "hi", "true", "null", "[1,\"a\",[false]]", ""]
+    }
+  ]
+}

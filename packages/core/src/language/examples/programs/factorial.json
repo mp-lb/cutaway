@@ -1,0 +1,111 @@
+{
+  "description": "Multiplying in a loop.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "factorial",
+        "inputs": [
+          {
+            "name": "n",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "set",
+            "name": "result",
+            "value": {
+              "kind": "literal",
+              "value": 1
+            }
+          },
+          {
+            "kind": "set",
+            "name": "i",
+            "value": {
+              "kind": "literal",
+              "value": 1
+            }
+          },
+          {
+            "kind": "repeat",
+            "times": {
+              "kind": "input",
+              "name": "n"
+            },
+            "body": [
+              {
+                "kind": "set",
+                "name": "result",
+                "value": {
+                  "kind": "binary",
+                  "operator": "multiply",
+                  "left": {
+                    "kind": "variable",
+                    "name": "result"
+                  },
+                  "right": {
+                    "kind": "variable",
+                    "name": "i"
+                  }
+                }
+              },
+              {
+                "kind": "change",
+                "name": "i",
+                "by": {
+                  "kind": "literal",
+                  "value": 1
+                }
+              }
+            ]
+          },
+          {
+            "kind": "return",
+            "value": {
+              "kind": "variable",
+              "name": "result"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "factorial",
+      "input": {
+        "n": 0
+      },
+      "returns": 1
+    },
+    {
+      "endpoint": "factorial",
+      "input": {
+        "n": 1
+      },
+      "returns": 1
+    },
+    {
+      "endpoint": "factorial",
+      "input": {
+        "n": 5
+      },
+      "returns": 120
+    },
+    {
+      "endpoint": "factorial",
+      "input": {
+        "n": 10
+      },
+      "returns": 3628800
+    },
+    {
+      "endpoint": "factorial",
+      "input": {
+        "n": 171
+      },
+      "error": "The result of this calculation is too big."
+    }
+  ]
+}

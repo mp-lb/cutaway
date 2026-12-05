@@ -1,0 +1,121 @@
+{
+  "description": "Euclid's algorithm with a while loop.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "gcd",
+        "inputs": [
+          {
+            "name": "a",
+            "type": "number"
+          },
+          {
+            "name": "b",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "set",
+            "name": "x",
+            "value": {
+              "kind": "input",
+              "name": "a"
+            }
+          },
+          {
+            "kind": "set",
+            "name": "y",
+            "value": {
+              "kind": "input",
+              "name": "b"
+            }
+          },
+          {
+            "kind": "repeat_while",
+            "mode": "while",
+            "condition": {
+              "kind": "binary",
+              "operator": "not_equal",
+              "left": {
+                "kind": "variable",
+                "name": "y"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 0
+              }
+            },
+            "body": [
+              {
+                "kind": "set",
+                "name": "t",
+                "value": {
+                  "kind": "variable",
+                  "name": "y"
+                }
+              },
+              {
+                "kind": "set",
+                "name": "y",
+                "value": {
+                  "kind": "binary",
+                  "operator": "modulo",
+                  "left": {
+                    "kind": "variable",
+                    "name": "x"
+                  },
+                  "right": {
+                    "kind": "variable",
+                    "name": "y"
+                  }
+                }
+              },
+              {
+                "kind": "set",
+                "name": "x",
+                "value": {
+                  "kind": "variable",
+                  "name": "t"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "return",
+            "value": {
+              "kind": "variable",
+              "name": "x"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "gcd",
+      "input": {
+        "a": 48,
+        "b": 18
+      },
+      "returns": 6
+    },
+    {
+      "endpoint": "gcd",
+      "input": {
+        "a": 17,
+        "b": 5
+      },
+      "returns": 1
+    },
+    {
+      "endpoint": "gcd",
+      "input": {
+        "a": 0,
+        "b": 9
+      },
+      "returns": 9
+    }
+  ]
+}

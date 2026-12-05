@@ -1,0 +1,393 @@
+{
+  "description": "Business rules: discount tiers, tax brackets and compound interest.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "discountedPrice",
+        "inputs": [
+          {
+            "name": "total",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "if",
+            "branches": [
+              {
+                "condition": {
+                  "kind": "binary",
+                  "operator": "greater_or_equal",
+                  "left": {
+                    "kind": "input",
+                    "name": "total"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 500
+                  }
+                },
+                "body": [
+                  {
+                    "kind": "return",
+                    "value": {
+                      "kind": "binary",
+                      "operator": "subtract",
+                      "left": {
+                        "kind": "input",
+                        "name": "total"
+                      },
+                      "right": {
+                        "kind": "binary",
+                        "operator": "divide",
+                        "left": {
+                          "kind": "binary",
+                          "operator": "multiply",
+                          "left": {
+                            "kind": "input",
+                            "name": "total"
+                          },
+                          "right": {
+                            "kind": "literal",
+                            "value": 20
+                          }
+                        },
+                        "right": {
+                          "kind": "literal",
+                          "value": 100
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "condition": {
+                  "kind": "binary",
+                  "operator": "greater_or_equal",
+                  "left": {
+                    "kind": "input",
+                    "name": "total"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 100
+                  }
+                },
+                "body": [
+                  {
+                    "kind": "return",
+                    "value": {
+                      "kind": "binary",
+                      "operator": "subtract",
+                      "left": {
+                        "kind": "input",
+                        "name": "total"
+                      },
+                      "right": {
+                        "kind": "binary",
+                        "operator": "divide",
+                        "left": {
+                          "kind": "binary",
+                          "operator": "multiply",
+                          "left": {
+                            "kind": "input",
+                            "name": "total"
+                          },
+                          "right": {
+                            "kind": "literal",
+                            "value": 10
+                          }
+                        },
+                        "right": {
+                          "kind": "literal",
+                          "value": 100
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "otherwise": []
+          },
+          {
+            "kind": "return",
+            "value": {
+              "kind": "input",
+              "name": "total"
+            }
+          }
+        ]
+      },
+      {
+        "name": "incomeTax",
+        "inputs": [
+          {
+            "name": "income",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "if",
+            "branches": [
+              {
+                "condition": {
+                  "kind": "binary",
+                  "operator": "greater",
+                  "left": {
+                    "kind": "input",
+                    "name": "income"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 40000
+                  }
+                },
+                "body": [
+                  {
+                    "kind": "return",
+                    "value": {
+                      "kind": "binary",
+                      "operator": "add",
+                      "left": {
+                        "kind": "binary",
+                        "operator": "divide",
+                        "left": {
+                          "kind": "binary",
+                          "operator": "multiply",
+                          "left": {
+                            "kind": "binary",
+                            "operator": "subtract",
+                            "left": {
+                              "kind": "input",
+                              "name": "income"
+                            },
+                            "right": {
+                              "kind": "literal",
+                              "value": 40000
+                            }
+                          },
+                          "right": {
+                            "kind": "literal",
+                            "value": 40
+                          }
+                        },
+                        "right": {
+                          "kind": "literal",
+                          "value": 100
+                        }
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "value": 6000
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "condition": {
+                  "kind": "binary",
+                  "operator": "greater",
+                  "left": {
+                    "kind": "input",
+                    "name": "income"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 10000
+                  }
+                },
+                "body": [
+                  {
+                    "kind": "return",
+                    "value": {
+                      "kind": "binary",
+                      "operator": "divide",
+                      "left": {
+                        "kind": "binary",
+                        "operator": "multiply",
+                        "left": {
+                          "kind": "binary",
+                          "operator": "subtract",
+                          "left": {
+                            "kind": "input",
+                            "name": "income"
+                          },
+                          "right": {
+                            "kind": "literal",
+                            "value": 10000
+                          }
+                        },
+                        "right": {
+                          "kind": "literal",
+                          "value": 20
+                        }
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "value": 100
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "otherwise": []
+          },
+          {
+            "kind": "return",
+            "value": {
+              "kind": "literal",
+              "value": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "compoundInterest",
+        "inputs": [
+          {
+            "name": "principal",
+            "type": "number"
+          },
+          {
+            "name": "rate",
+            "type": "number"
+          },
+          {
+            "name": "years",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "set",
+            "name": "amount",
+            "value": {
+              "kind": "input",
+              "name": "principal"
+            }
+          },
+          {
+            "kind": "repeat",
+            "times": {
+              "kind": "input",
+              "name": "years"
+            },
+            "body": [
+              {
+                "kind": "change",
+                "name": "amount",
+                "by": {
+                  "kind": "binary",
+                  "operator": "divide",
+                  "left": {
+                    "kind": "binary",
+                    "operator": "multiply",
+                    "left": {
+                      "kind": "variable",
+                      "name": "amount"
+                    },
+                    "right": {
+                      "kind": "input",
+                      "name": "rate"
+                    }
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 100
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "kind": "return",
+            "value": {
+              "kind": "round",
+              "mode": "round",
+              "operand": {
+                "kind": "variable",
+                "name": "amount"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "discountedPrice",
+      "input": {
+        "total": 600
+      },
+      "returns": 480
+    },
+    {
+      "endpoint": "discountedPrice",
+      "input": {
+        "total": 100
+      },
+      "returns": 90
+    },
+    {
+      "endpoint": "discountedPrice",
+      "input": {
+        "total": 50
+      },
+      "returns": 50
+    },
+    {
+      "endpoint": "incomeTax",
+      "input": {
+        "income": 5000
+      },
+      "returns": 0
+    },
+    {
+      "endpoint": "incomeTax",
+      "input": {
+        "income": 20000
+      },
+      "returns": 2000
+    },
+    {
+      "endpoint": "incomeTax",
+      "input": {
+        "income": 50000
+      },
+      "returns": 10000
+    },
+    {
+      "endpoint": "compoundInterest",
+      "input": {
+        "principal": 1000,
+        "rate": 10,
+        "years": 2
+      },
+      "returns": 1210
+    },
+    {
+      "endpoint": "compoundInterest",
+      "input": {
+        "principal": 1000,
+        "rate": 5,
+        "years": 0
+      },
+      "returns": 1000
+    },
+    {
+      "endpoint": "compoundInterest",
+      "input": {
+        "principal": 100,
+        "rate": 50,
+        "years": 3
+      },
+      "returns": 338
+    }
+  ]
+}

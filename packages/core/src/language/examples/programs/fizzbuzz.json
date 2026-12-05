@@ -1,0 +1,356 @@
+{
+  "description": "Else-if chains, for one number and for a whole list.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "fizzbuzz",
+        "inputs": [
+          {
+            "name": "n",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "if",
+            "branches": [
+              {
+                "condition": {
+                  "kind": "binary",
+                  "operator": "equal",
+                  "left": {
+                    "kind": "binary",
+                    "operator": "modulo",
+                    "left": {
+                      "kind": "input",
+                      "name": "n"
+                    },
+                    "right": {
+                      "kind": "literal",
+                      "value": 15
+                    }
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 0
+                  }
+                },
+                "body": [
+                  {
+                    "kind": "return",
+                    "value": {
+                      "kind": "literal",
+                      "value": "FizzBuzz"
+                    }
+                  }
+                ]
+              },
+              {
+                "condition": {
+                  "kind": "binary",
+                  "operator": "equal",
+                  "left": {
+                    "kind": "binary",
+                    "operator": "modulo",
+                    "left": {
+                      "kind": "input",
+                      "name": "n"
+                    },
+                    "right": {
+                      "kind": "literal",
+                      "value": 3
+                    }
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 0
+                  }
+                },
+                "body": [
+                  {
+                    "kind": "return",
+                    "value": {
+                      "kind": "literal",
+                      "value": "Fizz"
+                    }
+                  }
+                ]
+              },
+              {
+                "condition": {
+                  "kind": "binary",
+                  "operator": "equal",
+                  "left": {
+                    "kind": "binary",
+                    "operator": "modulo",
+                    "left": {
+                      "kind": "input",
+                      "name": "n"
+                    },
+                    "right": {
+                      "kind": "literal",
+                      "value": 5
+                    }
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 0
+                  }
+                },
+                "body": [
+                  {
+                    "kind": "return",
+                    "value": {
+                      "kind": "literal",
+                      "value": "Buzz"
+                    }
+                  }
+                ]
+              }
+            ],
+            "otherwise": [
+              {
+                "kind": "return",
+                "value": {
+                  "kind": "join",
+                  "parts": [
+                    {
+                      "kind": "input",
+                      "name": "n"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "fizzbuzzList",
+        "inputs": [
+          {
+            "name": "n",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "set",
+            "name": "out",
+            "value": {
+              "kind": "empty_list"
+            }
+          },
+          {
+            "kind": "set",
+            "name": "i",
+            "value": {
+              "kind": "literal",
+              "value": 1
+            }
+          },
+          {
+            "kind": "repeat",
+            "times": {
+              "kind": "input",
+              "name": "n"
+            },
+            "body": [
+              {
+                "kind": "if",
+                "branches": [
+                  {
+                    "condition": {
+                      "kind": "binary",
+                      "operator": "equal",
+                      "left": {
+                        "kind": "binary",
+                        "operator": "modulo",
+                        "left": {
+                          "kind": "variable",
+                          "name": "i"
+                        },
+                        "right": {
+                          "kind": "literal",
+                          "value": 15
+                        }
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "value": 0
+                      }
+                    },
+                    "body": [
+                      {
+                        "kind": "add_to_list",
+                        "name": "out",
+                        "item": {
+                          "kind": "literal",
+                          "value": "FizzBuzz"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "condition": {
+                      "kind": "binary",
+                      "operator": "equal",
+                      "left": {
+                        "kind": "binary",
+                        "operator": "modulo",
+                        "left": {
+                          "kind": "variable",
+                          "name": "i"
+                        },
+                        "right": {
+                          "kind": "literal",
+                          "value": 3
+                        }
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "value": 0
+                      }
+                    },
+                    "body": [
+                      {
+                        "kind": "add_to_list",
+                        "name": "out",
+                        "item": {
+                          "kind": "literal",
+                          "value": "Fizz"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "condition": {
+                      "kind": "binary",
+                      "operator": "equal",
+                      "left": {
+                        "kind": "binary",
+                        "operator": "modulo",
+                        "left": {
+                          "kind": "variable",
+                          "name": "i"
+                        },
+                        "right": {
+                          "kind": "literal",
+                          "value": 5
+                        }
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "value": 0
+                      }
+                    },
+                    "body": [
+                      {
+                        "kind": "add_to_list",
+                        "name": "out",
+                        "item": {
+                          "kind": "literal",
+                          "value": "Buzz"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "otherwise": [
+                  {
+                    "kind": "add_to_list",
+                    "name": "out",
+                    "item": {
+                      "kind": "join",
+                      "parts": [
+                        {
+                          "kind": "variable",
+                          "name": "i"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "kind": "change",
+                "name": "i",
+                "by": {
+                  "kind": "literal",
+                  "value": 1
+                }
+              }
+            ]
+          },
+          {
+            "kind": "return",
+            "value": {
+              "kind": "variable",
+              "name": "out"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "fizzbuzz",
+      "input": {
+        "n": 15
+      },
+      "returns": "FizzBuzz"
+    },
+    {
+      "endpoint": "fizzbuzz",
+      "input": {
+        "n": 9
+      },
+      "returns": "Fizz"
+    },
+    {
+      "endpoint": "fizzbuzz",
+      "input": {
+        "n": 10
+      },
+      "returns": "Buzz"
+    },
+    {
+      "endpoint": "fizzbuzz",
+      "input": {
+        "n": 7
+      },
+      "returns": "7"
+    },
+    {
+      "endpoint": "fizzbuzzList",
+      "input": {
+        "n": 5
+      },
+      "returns": ["1", "2", "Fizz", "4", "Buzz"]
+    },
+    {
+      "endpoint": "fizzbuzzList",
+      "input": {
+        "n": 15
+      },
+      "returns": [
+        "1",
+        "2",
+        "Fizz",
+        "4",
+        "Buzz",
+        "Fizz",
+        "7",
+        "8",
+        "Fizz",
+        "Buzz",
+        "11",
+        "Fizz",
+        "13",
+        "14",
+        "FizzBuzz"
+      ]
+    }
+  ]
+}

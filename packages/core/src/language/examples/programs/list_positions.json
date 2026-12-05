@@ -1,0 +1,111 @@
+{
+  "description": "List positions start at 1 and must be whole numbers inside the list.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "itemAt",
+        "inputs": [
+          {
+            "name": "items",
+            "type": "list"
+          },
+          {
+            "name": "position",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "list_item",
+              "list": {
+                "kind": "input",
+                "name": "items"
+              },
+              "index": {
+                "kind": "input",
+                "name": "position"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "itemOfText",
+        "inputs": [],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "list_item",
+              "list": {
+                "kind": "literal",
+                "value": "abc"
+              },
+              "index": {
+                "kind": "literal",
+                "value": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "itemAt",
+      "input": {
+        "items": ["a", "b"],
+        "position": 1
+      },
+      "returns": "a"
+    },
+    {
+      "endpoint": "itemAt",
+      "input": {
+        "items": ["a", "b"],
+        "position": 2
+      },
+      "returns": "b"
+    },
+    {
+      "endpoint": "itemAt",
+      "input": {
+        "items": ["a", "b"],
+        "position": 0
+      },
+      "error": "There's no item 0 in a list of 2 items. The first item is item 1."
+    },
+    {
+      "endpoint": "itemAt",
+      "input": {
+        "items": ["a", "b"],
+        "position": 3
+      },
+      "error": "There's no item 3 in a list of 2 items."
+    },
+    {
+      "endpoint": "itemAt",
+      "input": {
+        "items": ["a", "b"],
+        "position": 1.5
+      },
+      "error": "There's no item 1.5"
+    },
+    {
+      "endpoint": "itemAt",
+      "input": {
+        "items": [],
+        "position": 1
+      },
+      "error": "There's no item 1 in a list of 0 items."
+    },
+    {
+      "endpoint": "itemOfText",
+      "input": {},
+      "error": "\"item of\" needs a list, but got text."
+    }
+  ]
+}

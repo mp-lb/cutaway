@@ -1,0 +1,114 @@
+{
+  "description": "Walking a list backwards by position.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "reverse",
+        "inputs": [
+          {
+            "name": "items",
+            "type": "list"
+          }
+        ],
+        "body": [
+          {
+            "kind": "set",
+            "name": "result",
+            "value": {
+              "kind": "empty_list"
+            }
+          },
+          {
+            "kind": "set",
+            "name": "i",
+            "value": {
+              "kind": "length",
+              "operand": {
+                "kind": "input",
+                "name": "items"
+              }
+            }
+          },
+          {
+            "kind": "repeat_while",
+            "mode": "until",
+            "condition": {
+              "kind": "binary",
+              "operator": "less",
+              "left": {
+                "kind": "variable",
+                "name": "i"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 1
+              }
+            },
+            "body": [
+              {
+                "kind": "add_to_list",
+                "name": "result",
+                "item": {
+                  "kind": "list_item",
+                  "list": {
+                    "kind": "input",
+                    "name": "items"
+                  },
+                  "index": {
+                    "kind": "variable",
+                    "name": "i"
+                  }
+                }
+              },
+              {
+                "kind": "change",
+                "name": "i",
+                "by": {
+                  "kind": "literal",
+                  "value": -1
+                }
+              }
+            ]
+          },
+          {
+            "kind": "return",
+            "value": {
+              "kind": "variable",
+              "name": "result"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "reverse",
+      "input": {
+        "items": [1, 2, 3]
+      },
+      "returns": [3, 2, 1]
+    },
+    {
+      "endpoint": "reverse",
+      "input": {
+        "items": ["a"]
+      },
+      "returns": ["a"]
+    },
+    {
+      "endpoint": "reverse",
+      "input": {
+        "items": []
+      },
+      "returns": []
+    },
+    {
+      "endpoint": "reverse",
+      "input": {
+        "items": [[1, 2], "x"]
+      },
+      "returns": ["x", [1, 2]]
+    }
+  ]
+}

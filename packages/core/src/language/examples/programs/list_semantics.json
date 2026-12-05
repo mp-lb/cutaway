@@ -1,0 +1,177 @@
+{
+  "description": "How lists behave when shared, nested or changed while looping.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "sharedList",
+        "inputs": [],
+        "body": [
+          {
+            "kind": "set",
+            "name": "a",
+            "value": {
+              "kind": "empty_list"
+            }
+          },
+          {
+            "kind": "set",
+            "name": "b",
+            "value": {
+              "kind": "variable",
+              "name": "a"
+            }
+          },
+          {
+            "kind": "add_to_list",
+            "name": "b",
+            "item": {
+              "kind": "literal",
+              "value": 1
+            }
+          },
+          {
+            "kind": "return",
+            "value": {
+              "kind": "variable",
+              "name": "a"
+            }
+          }
+        ]
+      },
+      {
+        "name": "addListToItself",
+        "inputs": [],
+        "body": [
+          {
+            "kind": "set",
+            "name": "box",
+            "value": {
+              "kind": "empty_list"
+            }
+          },
+          {
+            "kind": "add_to_list",
+            "name": "box",
+            "item": {
+              "kind": "variable",
+              "name": "box"
+            }
+          },
+          {
+            "kind": "add_to_list",
+            "name": "box",
+            "item": {
+              "kind": "variable",
+              "name": "box"
+            }
+          },
+          {
+            "kind": "return",
+            "value": {
+              "kind": "variable",
+              "name": "box"
+            }
+          }
+        ]
+      },
+      {
+        "name": "growWhileLooping",
+        "inputs": [],
+        "body": [
+          {
+            "kind": "set",
+            "name": "items",
+            "value": {
+              "kind": "empty_list"
+            }
+          },
+          {
+            "kind": "add_to_list",
+            "name": "items",
+            "item": {
+              "kind": "literal",
+              "value": 1
+            }
+          },
+          {
+            "kind": "add_to_list",
+            "name": "items",
+            "item": {
+              "kind": "literal",
+              "value": 2
+            }
+          },
+          {
+            "kind": "for_each",
+            "name": "x",
+            "list": {
+              "kind": "variable",
+              "name": "items"
+            },
+            "body": [
+              {
+                "kind": "add_to_list",
+                "name": "items",
+                "item": {
+                  "kind": "variable",
+                  "name": "x"
+                }
+              }
+            ]
+          },
+          {
+            "kind": "return",
+            "value": {
+              "kind": "variable",
+              "name": "items"
+            }
+          }
+        ]
+      },
+      {
+        "name": "addToNonList",
+        "inputs": [],
+        "body": [
+          {
+            "kind": "set",
+            "name": "n",
+            "value": {
+              "kind": "literal",
+              "value": 5
+            }
+          },
+          {
+            "kind": "add_to_list",
+            "name": "n",
+            "item": {
+              "kind": "literal",
+              "value": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "sharedList",
+      "input": {},
+      "returns": [1]
+    },
+    {
+      "endpoint": "addListToItself",
+      "input": {},
+      "returns": [[], [[]]]
+    },
+    {
+      "endpoint": "growWhileLooping",
+      "input": {},
+      "returns": [1, 2, 1, 2]
+    },
+    {
+      "endpoint": "addToNonList",
+      "input": {},
+      "error": "Adding to \"n\" needs a list, but got a number."
+    }
+  ]
+}

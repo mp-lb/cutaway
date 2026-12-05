@@ -1,0 +1,189 @@
+{
+  "description": "and, or and not.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "both",
+        "inputs": [
+          {
+            "name": "a",
+            "type": "boolean"
+          },
+          {
+            "name": "b",
+            "type": "boolean"
+          }
+        ],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "binary",
+              "operator": "and",
+              "left": {
+                "kind": "input",
+                "name": "a"
+              },
+              "right": {
+                "kind": "input",
+                "name": "b"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "either",
+        "inputs": [
+          {
+            "name": "a",
+            "type": "boolean"
+          },
+          {
+            "name": "b",
+            "type": "boolean"
+          }
+        ],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "binary",
+              "operator": "or",
+              "left": {
+                "kind": "input",
+                "name": "a"
+              },
+              "right": {
+                "kind": "input",
+                "name": "b"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "opposite",
+        "inputs": [
+          {
+            "name": "a",
+            "type": "boolean"
+          }
+        ],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "not",
+              "operand": {
+                "kind": "input",
+                "name": "a"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "notANumber",
+        "inputs": [],
+        "body": [
+          {
+            "kind": "return",
+            "value": {
+              "kind": "not",
+              "operand": {
+                "kind": "literal",
+                "value": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "both",
+      "input": {
+        "a": true,
+        "b": true
+      },
+      "returns": true
+    },
+    {
+      "endpoint": "both",
+      "input": {
+        "a": true,
+        "b": false
+      },
+      "returns": false
+    },
+    {
+      "endpoint": "both",
+      "input": {
+        "a": false,
+        "b": true
+      },
+      "returns": false
+    },
+    {
+      "endpoint": "both",
+      "input": {
+        "a": false,
+        "b": false
+      },
+      "returns": false
+    },
+    {
+      "endpoint": "either",
+      "input": {
+        "a": true,
+        "b": true
+      },
+      "returns": true
+    },
+    {
+      "endpoint": "either",
+      "input": {
+        "a": true,
+        "b": false
+      },
+      "returns": true
+    },
+    {
+      "endpoint": "either",
+      "input": {
+        "a": false,
+        "b": true
+      },
+      "returns": true
+    },
+    {
+      "endpoint": "either",
+      "input": {
+        "a": false,
+        "b": false
+      },
+      "returns": false
+    },
+    {
+      "endpoint": "opposite",
+      "input": {
+        "a": true
+      },
+      "returns": false
+    },
+    {
+      "endpoint": "opposite",
+      "input": {
+        "a": false
+      },
+      "returns": true
+    },
+    {
+      "endpoint": "notANumber",
+      "input": {},
+      "error": "\"not\" needs true or false, but got a number."
+    }
+  ]
+}

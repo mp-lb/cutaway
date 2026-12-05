@@ -1,0 +1,361 @@
+{
+  "description": "A while loop with an early return, and a nested loop with a flag.",
+  "program": {
+    "endpoints": [
+      {
+        "name": "isPrime",
+        "inputs": [
+          {
+            "name": "n",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "if",
+            "branches": [
+              {
+                "condition": {
+                  "kind": "binary",
+                  "operator": "less",
+                  "left": {
+                    "kind": "input",
+                    "name": "n"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": 2
+                  }
+                },
+                "body": [
+                  {
+                    "kind": "return",
+                    "value": {
+                      "kind": "literal",
+                      "value": false
+                    }
+                  }
+                ]
+              }
+            ],
+            "otherwise": []
+          },
+          {
+            "kind": "set",
+            "name": "d",
+            "value": {
+              "kind": "literal",
+              "value": 2
+            }
+          },
+          {
+            "kind": "repeat_while",
+            "mode": "while",
+            "condition": {
+              "kind": "binary",
+              "operator": "less_or_equal",
+              "left": {
+                "kind": "binary",
+                "operator": "multiply",
+                "left": {
+                  "kind": "variable",
+                  "name": "d"
+                },
+                "right": {
+                  "kind": "variable",
+                  "name": "d"
+                }
+              },
+              "right": {
+                "kind": "input",
+                "name": "n"
+              }
+            },
+            "body": [
+              {
+                "kind": "if",
+                "branches": [
+                  {
+                    "condition": {
+                      "kind": "binary",
+                      "operator": "equal",
+                      "left": {
+                        "kind": "binary",
+                        "operator": "modulo",
+                        "left": {
+                          "kind": "input",
+                          "name": "n"
+                        },
+                        "right": {
+                          "kind": "variable",
+                          "name": "d"
+                        }
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "value": 0
+                      }
+                    },
+                    "body": [
+                      {
+                        "kind": "return",
+                        "value": {
+                          "kind": "literal",
+                          "value": false
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "otherwise": []
+              },
+              {
+                "kind": "change",
+                "name": "d",
+                "by": {
+                  "kind": "literal",
+                  "value": 1
+                }
+              }
+            ]
+          },
+          {
+            "kind": "return",
+            "value": {
+              "kind": "literal",
+              "value": true
+            }
+          }
+        ]
+      },
+      {
+        "name": "primesUpTo",
+        "inputs": [
+          {
+            "name": "n",
+            "type": "number"
+          }
+        ],
+        "body": [
+          {
+            "kind": "set",
+            "name": "primes",
+            "value": {
+              "kind": "empty_list"
+            }
+          },
+          {
+            "kind": "set",
+            "name": "candidate",
+            "value": {
+              "kind": "literal",
+              "value": 2
+            }
+          },
+          {
+            "kind": "repeat_while",
+            "mode": "while",
+            "condition": {
+              "kind": "binary",
+              "operator": "less_or_equal",
+              "left": {
+                "kind": "variable",
+                "name": "candidate"
+              },
+              "right": {
+                "kind": "input",
+                "name": "n"
+              }
+            },
+            "body": [
+              {
+                "kind": "set",
+                "name": "prime",
+                "value": {
+                  "kind": "literal",
+                  "value": true
+                }
+              },
+              {
+                "kind": "set",
+                "name": "d",
+                "value": {
+                  "kind": "literal",
+                  "value": 2
+                }
+              },
+              {
+                "kind": "repeat_while",
+                "mode": "while",
+                "condition": {
+                  "kind": "binary",
+                  "operator": "and",
+                  "left": {
+                    "kind": "variable",
+                    "name": "prime"
+                  },
+                  "right": {
+                    "kind": "binary",
+                    "operator": "less_or_equal",
+                    "left": {
+                      "kind": "binary",
+                      "operator": "multiply",
+                      "left": {
+                        "kind": "variable",
+                        "name": "d"
+                      },
+                      "right": {
+                        "kind": "variable",
+                        "name": "d"
+                      }
+                    },
+                    "right": {
+                      "kind": "variable",
+                      "name": "candidate"
+                    }
+                  }
+                },
+                "body": [
+                  {
+                    "kind": "if",
+                    "branches": [
+                      {
+                        "condition": {
+                          "kind": "binary",
+                          "operator": "equal",
+                          "left": {
+                            "kind": "binary",
+                            "operator": "modulo",
+                            "left": {
+                              "kind": "variable",
+                              "name": "candidate"
+                            },
+                            "right": {
+                              "kind": "variable",
+                              "name": "d"
+                            }
+                          },
+                          "right": {
+                            "kind": "literal",
+                            "value": 0
+                          }
+                        },
+                        "body": [
+                          {
+                            "kind": "set",
+                            "name": "prime",
+                            "value": {
+                              "kind": "literal",
+                              "value": false
+                            }
+                          }
+                        ]
+                      }
+                    ],
+                    "otherwise": []
+                  },
+                  {
+                    "kind": "change",
+                    "name": "d",
+                    "by": {
+                      "kind": "literal",
+                      "value": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "kind": "if",
+                "branches": [
+                  {
+                    "condition": {
+                      "kind": "variable",
+                      "name": "prime"
+                    },
+                    "body": [
+                      {
+                        "kind": "add_to_list",
+                        "name": "primes",
+                        "item": {
+                          "kind": "variable",
+                          "name": "candidate"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "otherwise": []
+              },
+              {
+                "kind": "change",
+                "name": "candidate",
+                "by": {
+                  "kind": "literal",
+                  "value": 1
+                }
+              }
+            ]
+          },
+          {
+            "kind": "return",
+            "value": {
+              "kind": "variable",
+              "name": "primes"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "calls": [
+    {
+      "endpoint": "isPrime",
+      "input": {
+        "n": 1
+      },
+      "returns": false
+    },
+    {
+      "endpoint": "isPrime",
+      "input": {
+        "n": 2
+      },
+      "returns": true
+    },
+    {
+      "endpoint": "isPrime",
+      "input": {
+        "n": 9
+      },
+      "returns": false
+    },
+    {
+      "endpoint": "isPrime",
+      "input": {
+        "n": 97
+      },
+      "returns": true
+    },
+    {
+      "endpoint": "isPrime",
+      "input": {
+        "n": 7919
+      },
+      "returns": true
+    },
+    {
+      "endpoint": "primesUpTo",
+      "input": {
+        "n": 20
+      },
+      "returns": [2, 3, 5, 7, 11, 13, 17, 19]
+    },
+    {
+      "endpoint": "primesUpTo",
+      "input": {
+        "n": 1
+      },
+      "returns": []
+    }
+  ]
+}
