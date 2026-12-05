@@ -21,3 +21,4 @@ export const createGreeting = (input: GreetingInput): Greeting => ({
 });
 
 export * from "./language";
+export * from "./database";
