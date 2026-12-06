@@ -42,7 +42,9 @@ export function LogicPage() {
     writeStoredWorkspace(state);
   }, []);
 
+  // The example blocks need the example tables and queries, so both reset.
   const resetExample = () => {
+    database.reset();
     writeStoredWorkspace(undefined);
     setInitialState(undefined);
     setResult(undefined);

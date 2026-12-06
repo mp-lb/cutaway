@@ -100,7 +100,9 @@ describe("database blocks", () => {
 
     expect(call(missing)).toMatchObject({
       ok: false,
-      error: { message: `There's no saved query called "nope".` },
+      error: {
+        message: `There's no saved query called "nope". Add it on the Database page.`,
+      },
     });
 
     expect(call(noInput)).toMatchObject({

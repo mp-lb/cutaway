@@ -24,7 +24,7 @@ export const runSavedQuery = (
 
   if (!saved) {
     throw new RuntimeError(
-      `There's no saved query called "${expression.query}".`,
+      `There's no saved query called "${expression.query}". Add it on the Database page.`,
       nodeId,
     );
   }
