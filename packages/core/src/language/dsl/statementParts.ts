@@ -32,5 +32,12 @@ export const statementParts = (statement: Statement): StatementParts => {
     case "log":
     case "return":
       return { expressions: [statement.value], bodies: [] };
+    case "save":
+      return {
+        expressions: statement.values.map(({ value }) => value),
+        bodies: [],
+      };
+    case "refuse":
+      return { expressions: [statement.message], bodies: [] };
   }
 };

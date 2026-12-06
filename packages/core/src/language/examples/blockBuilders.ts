@@ -4,8 +4,8 @@ import type {
 } from "../compile/SerializedWorkspace";
 
 /**
- * Small builders for Blockly's workspace JSON, so tests read like the block
- * programs they describe.
+ * Small builders for Blockly's workspace JSON, so tests and the starter
+ * workspace read like the block programs they describe.
  */
 let nextId = 0;
 const id = () => `block${(nextId += 1)}`;
@@ -161,6 +161,43 @@ export const forEach = (name: string, list: Block, ...body: Block[]) =>
     fields: { VAR: variableField(name) },
     inputs: inputs({ LIST: list, DO: stack(...body) }),
   });
+
+export const empty = () => block("cutaway_empty");
+export const refuse = (message: Block) =>
+  block("cutaway_refuse", { inputs: inputs({ MESSAGE: message }) });
+export const column = (name: string, row: Block) =>
+  block("cutaway_column", {
+    fields: { COLUMN: name },
+    inputs: inputs({ ROW: row }),
+  });
+export const runQuery = (name: string, values: Record<string, Block> = {}) =>
+  block("cutaway_run_query", {
+    fields: { QUERY: name },
+    extraState: { inputs: Object.keys(values) },
+    inputs: inputs(
+      Object.fromEntries(
+        Object.entries(values).map(([input, value]) => [
+          `INPUT_${input}`,
+          value,
+        ]),
+      ),
+    ),
+  });
+
+const saveParts = (table: string, values: Record<string, Block>) => ({
+  fields: { TABLE: table },
+  extraState: { columns: Object.keys(values) },
+  inputs: inputs(
+    Object.fromEntries(
+      Object.entries(values).map(([name, value]) => [`COLUMN_${name}`, value]),
+    ),
+  ),
+});
+
+export const save = (table: string, values: Record<string, Block>) =>
+  block("cutaway_save", saveParts(table, values));
+export const saveRow = (table: string, values: Record<string, Block>) =>
+  block("cutaway_save_row", saveParts(table, values));
 
 export const procedure = (name: string, inputNames: string, ...body: Block[]) =>
   block("cutaway_procedure", {

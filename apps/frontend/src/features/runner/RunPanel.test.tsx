@@ -1,6 +1,9 @@
 import "@testing-library/jest-dom/vitest";
 import {
+  cakeShopDatabase,
+  cakeShopQueries,
   compileWorkspace,
+  type Database,
   type RunResult,
   type SerializedWorkspace,
 } from "@mp-lb/cutaway-core";
@@ -9,6 +12,8 @@ import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { RunPanel } from "./RunPanel";
+
+const shop = cakeShopDatabase();
 
 afterEach(() => {
   cleanup();
@@ -53,17 +58,91 @@ const calculator = (op: "ADD" | "DIVIDE"): SerializedWorkspace => ({
   },
 });
 
+/** A procedure that adds a flavour, refusing when it's called "liquorice". */
+const addFlavour: SerializedWorkspace = {
+  blocks: {
+    blocks: [
+      {
+        type: "cutaway_procedure",
+        id: "procedure",
+        fields: { NAME: "add_flavour", INPUTS: "name: text" },
+        inputs: {
+          BODY: {
+            block: {
+              type: "controls_if",
+              id: "if",
+              inputs: {
+                IF0: {
+                  block: {
+                    type: "logic_compare",
+                    id: "compare",
+                    fields: { OP: "EQ" },
+                    inputs: {
+                      A: { block: input("name", "name") },
+                      B: {
+                        block: {
+                          type: "text",
+                          id: "liquorice",
+                          fields: { TEXT: "liquorice" },
+                        },
+                      },
+                    },
+                  },
+                },
+                DO0: {
+                  block: {
+                    type: "cutaway_refuse",
+                    id: "refuse",
+                    inputs: {
+                      MESSAGE: {
+                        block: {
+                          type: "text",
+                          id: "message",
+                          fields: { TEXT: "Sorry, no liquorice." },
+                        },
+                      },
+                    },
+                  },
+                },
+              },
+              next: {
+                block: {
+                  type: "cutaway_save",
+                  id: "save",
+                  fields: { TABLE: "flavours" },
+                  extraState: { columns: ["name"] },
+                  inputs: {
+                    COLUMN_name: { block: input("name-value", "name") },
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+    ],
+  },
+};
+
 type HarnessProps = {
   workspace: SerializedWorkspace;
   onShowBlock?: (nodeId: string) => void;
+  onDatabaseChange?: (database: Database) => void;
 };
 
-function Harness({ workspace, onShowBlock = vi.fn() }: HarnessProps) {
+function Harness({
+  workspace,
+  onShowBlock = vi.fn(),
+  onDatabaseChange = vi.fn(),
+}: HarnessProps) {
   const [result, setResult] = useState<RunResult>();
 
   return (
     <RunPanel
       compiled={compileWorkspace(workspace)}
+      database={shop}
+      onDatabaseChange={onDatabaseChange}
+      queries={cakeShopQueries}
       onResult={setResult}
       onShowBlock={onShowBlock}
       result={result}
@@ -116,6 +195,41 @@ describe("RunPanel", () => {
     expect(onShowBlock).toHaveBeenCalledWith("maths");
   });
 
+  it("saves rows to the database and lists them", async () => {
+    const onDatabaseChange = vi.fn();
+    const user = userEvent.setup();
+
+    render(
+      <Harness onDatabaseChange={onDatabaseChange} workspace={addFlavour} />,
+    );
+
+    await user.type(screen.getByRole("textbox", { name: /^name/ }), "mango");
+    await user.click(screen.getByRole("button", { name: "Run" }));
+
+    expect(screen.getByText("Added flavours row 8.")).toBeInTheDocument();
+    expect(onDatabaseChange).toHaveBeenCalledOnce();
+  });
+
+  it("shows refusals apart from errors, saving nothing", async () => {
+    const onDatabaseChange = vi.fn();
+    const user = userEvent.setup();
+
+    render(
+      <Harness onDatabaseChange={onDatabaseChange} workspace={addFlavour} />,
+    );
+
+    await user.type(
+      screen.getByRole("textbox", { name: /^name/ }),
+      "liquorice",
+    );
+
+    await user.click(screen.getByRole("button", { name: "Run" }));
+
+    expect(screen.getByText("Refused")).toBeInTheDocument();
+    expect(screen.getByText("Sorry, no liquorice.")).toBeInTheDocument();
+    expect(onDatabaseChange).not.toHaveBeenCalled();
+  });
+
   it("lists compile problems", () => {
     render(
       <RunPanel
@@ -123,8 +237,11 @@ describe("RunPanel", () => {
           program: { procedures: [] },
           problems: [{ nodeId: "x", message: 'The "value" slot is empty.' }],
         }}
+        database={shop}
+        onDatabaseChange={vi.fn()}
         onResult={vi.fn()}
         onShowBlock={vi.fn()}
+        queries={[]}
         result={undefined}
       />,
     );

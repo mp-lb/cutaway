@@ -15,7 +15,8 @@ export const buildMarkers = (
     markers.set(nodeId, existing ? `${existing}\n${message}` : message);
   }
 
-  if (result && !result.ok && result.error.nodeId) {
+  // Refusing is the program working as intended, so it isn't marked.
+  if (result && !result.ok && !result.error.refused && result.error.nodeId) {
     markers.set(result.error.nodeId, result.error.message);
   }
 

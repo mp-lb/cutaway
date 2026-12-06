@@ -2,6 +2,8 @@ import type { ConditionalBranch, Statement } from "../dsl/Statement";
 import type { CompileTools } from "./CompileTools";
 import type { SerializedBlock } from "./SerializedWorkspace";
 import { allDefined } from "./allDefined";
+import { compileNamedValues } from "./compileNamedValues";
+import { extraStateNames } from "./extraStateNames";
 import { fieldText } from "./fieldText";
 
 type StatementCompiler = (
@@ -98,5 +100,20 @@ export const statementCompilers: Record<string, StatementCompiler> = {
   cutaway_return: (block, tools) => {
     const value = tools.value("VALUE", "value");
     return value && { id: block.id, kind: "return", value };
+  },
+  cutaway_save: (block, tools) => ({
+    id: block.id,
+    kind: "save",
+    table: fieldText(block, "TABLE"),
+    values:
+      compileNamedValues(tools, {
+        names: extraStateNames(block, "columns"),
+        prefix: "COLUMN_",
+        required: false,
+      }) ?? [],
+  }),
+  cutaway_refuse: (block, tools) => {
+    const message = tools.value("MESSAGE", "message");
+    return message && { id: block.id, kind: "refuse", message };
   },
 };

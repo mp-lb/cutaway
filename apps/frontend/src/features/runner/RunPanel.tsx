@@ -1,7 +1,9 @@
 import {
   runProcedure,
   type CompileResult,
+  type Database,
   type RunResult,
+  type SavedQuery,
 } from "@mp-lb/cutaway-core";
 import { PlayIcon } from "lucide-react";
 import { useState } from "react";
@@ -16,6 +18,11 @@ import { parseFormValues } from "./parseFormValues";
 
 type RunPanelProps = {
   compiled: CompileResult;
+  /** The database procedures read and save to. */
+  database: Database;
+  queries: readonly SavedQuery[];
+  /** Keeps the database a successful call left behind. */
+  onDatabaseChange: (database: Database) => void;
   result: RunResult | undefined;
   onResult: (result: RunResult) => void;
   onShowBlock: (nodeId: string) => void;
@@ -26,6 +33,9 @@ type FieldValues = Record<string, Record<string, string>>;
 /** Calls a procedure with values typed into a form, like a client would. */
 export function RunPanel({
   compiled,
+  database,
+  queries,
+  onDatabaseChange,
   result,
   onResult,
   onShowBlock,
@@ -51,7 +61,15 @@ export function RunPanel({
       [procedure.name]: parsed.ok ? {} : parsed.errors,
     }));
 
-    if (parsed.ok) onResult(runProcedure(program, procedure.name, parsed.args));
+    if (!parsed.ok) return;
+
+    const outcome = runProcedure(program, procedure.name, parsed.args, {
+      database,
+      queries,
+    });
+
+    if (outcome.ok && outcome.database) onDatabaseChange(outcome.database);
+    onResult(outcome);
   };
 
   return (

@@ -2,6 +2,8 @@ import type { BinaryOperator, Expression, RoundMode } from "../dsl/Expression";
 import type { CompileTools } from "./CompileTools";
 import type { SerializedBlock } from "./SerializedWorkspace";
 import { allDefined } from "./allDefined";
+import { compileNamedValues } from "./compileNamedValues";
+import { extraStateNames } from "./extraStateNames";
 import { fieldText } from "./fieldText";
 
 type ExpressionCompiler = (
@@ -130,6 +132,46 @@ export const expressionCompilers: Record<string, ExpressionCompiler> = {
   text_length: length,
   lists_length: length,
   lists_create_empty: (block) => ({ id: block.id, kind: "empty_list" }),
+  cutaway_empty: (block) => ({ id: block.id, kind: "literal", value: null }),
+  cutaway_run_query: (block, tools) => {
+    const inputs = compileNamedValues(tools, {
+      names: extraStateNames(block, "inputs"),
+      prefix: "INPUT_",
+      required: true,
+    });
+
+    return (
+      inputs && {
+        id: block.id,
+        kind: "run_query",
+        query: fieldText(block, "QUERY"),
+        inputs,
+      }
+    );
+  },
+  cutaway_column: (block, tools) => {
+    const row = tools.value("ROW", "row");
+
+    return (
+      row && {
+        id: block.id,
+        kind: "column",
+        row,
+        column: fieldText(block, "COLUMN").trim(),
+      }
+    );
+  },
+  cutaway_save_row: (block, tools) => ({
+    id: block.id,
+    kind: "save",
+    table: fieldText(block, "TABLE"),
+    values:
+      compileNamedValues(tools, {
+        names: extraStateNames(block, "columns"),
+        prefix: "COLUMN_",
+        required: false,
+      }) ?? [],
+  }),
   cutaway_list_item: (block, tools) => {
     const operands = [
       tools.value("INDEX", "position"),

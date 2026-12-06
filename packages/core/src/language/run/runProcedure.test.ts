@@ -84,6 +84,7 @@ describe("runProcedure", () => {
       expect(runProcedure(programOf({ body: [] }), "test", {})).toEqual({
         ok: true,
         value: null,
+        changes: [],
         logs: [],
         steps: 0,
       });

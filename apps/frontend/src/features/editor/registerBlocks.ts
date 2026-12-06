@@ -1,5 +1,6 @@
 import * as Blockly from "blockly";
 import { cutawayBlockDefinitions } from "@mp-lb/cutaway-core";
+import { defineDatabaseBlocks } from "./defineDatabaseBlocks";
 import { restyleIfBlock } from "./restyleIfBlock";
 
 /**
@@ -13,6 +14,8 @@ export const registerBlocks = () => {
   );
 
   if (missing.length > 0) Blockly.common.defineBlocksWithJsonArray(missing);
+
+  defineDatabaseBlocks();
 
   restyleIfBlock();
 

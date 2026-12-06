@@ -20,5 +20,11 @@ export const childExpressions = (expression: Expression): Expression[] => {
       return [expression.from, expression.to];
     case "list_item":
       return [expression.list, expression.index];
+    case "run_query":
+      return expression.inputs.map(({ value }) => value);
+    case "column":
+      return [expression.row];
+    case "save":
+      return expression.values.map(({ value }) => value);
   }
 };

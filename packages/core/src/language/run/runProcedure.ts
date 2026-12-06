@@ -11,6 +11,9 @@ import { executeStatements } from "./executeStatements";
 /**
  * Calls one procedure of a DSL program. Inputs are checked against their
  * declared types first. Never throws: problems come back as a failed result.
+ *
+ * A call is all or nothing: the changed database comes back only when the
+ * call finishes. If it refuses or fails, the caller's database is untouched.
  */
 export const runProcedure = (
   program: Program,
@@ -41,6 +44,8 @@ export const runProcedure = (
     return {
       ok: true,
       value: signal ? signal.value : null,
+      ...(context.database ? { database: context.database } : {}),
+      changes: context.changes,
       logs: context.logs,
       steps: context.steps,
     };

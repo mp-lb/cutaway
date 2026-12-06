@@ -1,4 +1,4 @@
-import type { Expression } from "./Expression";
+import type { Expression, NamedExpression } from "./Expression";
 
 export type ConditionalBranch = {
   condition: Expression;
@@ -21,4 +21,11 @@ export type Statement = { id?: string } & (
   | { kind: "add_to_list"; name: string; item: Expression }
   | { kind: "log"; value: Expression }
   | { kind: "return"; value: Expression }
+  /**
+   * Saves a row to a table: with an `id` value it changes that row, and
+   * without one it adds a new row. Columns left out keep their value.
+   */
+  | { kind: "save"; table: string; values: NamedExpression[] }
+  /** Stops the call, telling the caller why. Nothing it saved is kept. */
+  | { kind: "refuse"; message: Expression }
 );

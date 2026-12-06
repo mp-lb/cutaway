@@ -6,6 +6,8 @@ import { addToList } from "./addToList";
 import { countStep } from "./countStep";
 import { evaluateExpression } from "./evaluateExpression";
 import { executeLoop } from "./executeLoop";
+import { Refusal } from "./Refusal";
+import { saveRow } from "./saveRow";
 import { readVariable } from "./readVariable";
 import { requireBoolean } from "./requireBoolean";
 import { requireNumber } from "./requireNumber";
@@ -70,5 +72,10 @@ export const executeStatement = (
       return undefined;
     case "return":
       return { kind: "return", value: evaluate(statement.value) };
+    case "save":
+      saveRow(statement, context, evaluate);
+      return undefined;
+    case "refuse":
+      throw new Refusal(formatValue(evaluate(statement.message)), nodeId);
   }
 };

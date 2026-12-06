@@ -20,6 +20,11 @@ export const toolbox = {
         { kind: "block", type: "cutaway_procedure" },
         { kind: "block", type: "cutaway_input" },
         { kind: "block", type: "cutaway_return" },
+        {
+          kind: "block",
+          type: "cutaway_refuse",
+          inputs: { MESSAGE: text("Sorry, ") },
+        },
       ],
     },
     {
@@ -69,6 +74,7 @@ export const toolbox = {
         { kind: "block", type: "math_number" },
         { kind: "block", type: "text" },
         { kind: "block", type: "logic_boolean" },
+        { kind: "block", type: "cutaway_empty" },
         {
           kind: "block",
           type: "text_join",
@@ -98,6 +104,13 @@ export const toolbox = {
         { kind: "block", type: "lists_length" },
         { kind: "block", type: "controls_forEach" },
       ],
+    },
+    {
+      kind: "category",
+      name: "Database",
+      colour: blockColours.database,
+      // Filled by the editor with a block for each saved query and table.
+      custom: "CUTAWAY_DATABASE",
     },
     {
       kind: "category",

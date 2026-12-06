@@ -1,6 +1,6 @@
 # Visual database design
 
-The database section has two views, kept separate from the logic page:
+The database section has two views. The logic page reads and saves to the same database, so procedure calls show up here:
 
 - **Design** (`/database/design`): tables on a canvas, linked by their link columns, with an editor for the selected table.
 - **Query** (`/database/query`): pick a table to see and edit all its rows, or build saved queries that filter and join tables.
@@ -24,14 +24,14 @@ The model is deliberately small and literal, like DDL without the syntax:
 
 ## Architecture
 
-| Part | Where | What it does |
-| --- | --- | --- |
-| Schema | `packages/core/src/database/schema/` | Types, a zod schema and `parseSchema`, which also checks names and links. |
-| Data engine | `packages/core/src/database/data/` | `insertRow`, `updateRow` and `deleteRow`. Each returns either a new database or a reason it can't. |
-| Schema edits | `packages/core/src/database/edit/` | Add, rename and remove tables and columns. Changing a column's type converts existing values where it can. |
-| Sample data | `packages/core/src/database/sample/` | `generateSampleData` makes plausible rows from column names, using a seeded random generator, so results repeat. |
-| Queries | `packages/core/src/database/query/` | `runQuery`, `checkQuery`, `queryToSql`, and edits that keep queries in step with renames. |
-| Views | `apps/frontend/src/features/database/` | Design view (canvas, table editor) and query view (rows panel, query editor). State lives in `useDatabaseEditor`, is shared by both views, and is saved to local storage. |
+| Part         | Where                                  | What it does                                                                                                                                                                                         |
+| ------------ | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Schema       | `packages/core/src/database/schema/`   | Types, a zod schema and `parseSchema`, which also checks names and links.                                                                                                                            |
+| Data engine  | `packages/core/src/database/data/`     | `insertRow`, `updateRow`, `upsertRow` and `deleteRow`. Each returns either a new database or a reason it can't.                                                                                      |
+| Schema edits | `packages/core/src/database/edit/`     | Add, rename and remove tables and columns. Changing a column's type converts existing values where it can.                                                                                           |
+| Sample data  | `packages/core/src/database/sample/`   | `generateSampleData` makes plausible rows from column names, using a seeded random generator, so results repeat.                                                                                     |
+| Queries      | `packages/core/src/database/query/`    | `runQuery`, `checkQuery`, `queryToSql`, and edits that keep queries in step with renames.                                                                                                            |
+| Views        | `apps/frontend/src/features/database/` | Design view (canvas, table editor) and query view (rows panel, query editor). State lives in `useDatabaseEditor`, held by the `WithDatabase` route around every page, and is saved to local storage. |
 
 ### The key rule: data always obeys the schema
 
@@ -54,8 +54,20 @@ A query is JSON, like a block program. It starts from one table, joins others, a
 ```json
 {
   "from": "cakes",
-  "joins": [{ "table": "cake_items", "via": { "table": "cake_items", "column": "cake" } }],
-  "filters": [{ "table": "cake_items", "column": "id", "operator": "empty", "value": null }]
+  "joins": [
+    {
+      "table": "cake_items",
+      "via": { "table": "cake_items", "column": "cake" }
+    }
+  ],
+  "filters": [
+    {
+      "table": "cake_items",
+      "column": "id",
+      "operator": "empty",
+      "value": null
+    }
+  ]
 }
 ```
 
@@ -65,11 +77,13 @@ A query is JSON, like a block program. It starts from one table, joins others, a
 - Each table appears once in a query, so a table can't be joined to itself yet.
 - Results stop at 1,000 rows.
 
-Queries are saved by name, like prepared statements, so the logic side can call them later. Renaming a table or column updates saved queries. Removing one leaves the query showing what's wrong. The query view also shows each query as SQL, to teach what a database would run.
+- **Inputs.** A filter can compare with a named input instead of a fixed value, written `{ "input": "flavour" }`. Its type comes from the column; ids and links take a number. The SQL shows it as `:flavour`, and the query view has a "Try with" box to fill inputs in.
+
+Queries are saved by name, like prepared statements, and logic blocks run them by name. Renaming a table or column updates saved queries. Removing one leaves the query showing what's wrong. The query view also shows each query as SQL, to teach what a database would run.
 
 ## Not built yet
 
 - AI-generated example data. The sample generator is rule-based for now.
-- Logic blocks that run saved queries or write to tables.
-- Query inputs ("orders for this customer"), sorting, and joining a table to itself.
+- Logic blocks that delete rows.
+- Sorting, and joining a table to itself.
 - Indexes, and many-to-many helpers. A join table works today.

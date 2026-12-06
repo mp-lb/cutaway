@@ -1,8 +1,13 @@
+import { Refusal } from "./Refusal";
 import type { RunFailure } from "./RunResult";
 import { RuntimeError } from "./RuntimeError";
 
 /** Turns anything thrown while running into a failure to show the caller. */
 export const describeFailure = (error: unknown): RunFailure => {
+  if (error instanceof Refusal) {
+    return { message: error.message, nodeId: error.nodeId, refused: true };
+  }
+
   if (error instanceof RuntimeError) {
     return { message: error.message, nodeId: error.nodeId };
   }

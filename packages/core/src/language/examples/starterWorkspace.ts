@@ -1,251 +1,347 @@
 import type { SerializedWorkspace } from "../compile/SerializedWorkspace";
+import {
+  addTo,
+  column,
+  compare,
+  emptyList,
+  forEach,
+  get,
+  ifElse,
+  input,
+  item,
+  join,
+  length,
+  logic,
+  math,
+  number,
+  procedure,
+  refuse,
+  returns,
+  runQuery,
+  save,
+  saveRow,
+  set,
+  change,
+  boolean,
+  text,
+  workspace,
+} from "./blockBuilders";
 
-/** The example program new visitors start with. */
-export const starterWorkspace: SerializedWorkspace = {
-  blocks: {
-    languageVersion: 0,
-    blocks: [
-      {
-        type: "cutaway_procedure",
-        id: "starter-order-total",
-        fields: {
-          NAME: "orderTotal",
-          INPUTS: "price: number, quantity: number",
-        },
-        inputs: {
-          BODY: {
-            block: {
-              type: "variables_set",
-              id: "starter-set-total",
-              fields: { VAR: { id: "var-total" } },
-              inputs: {
-                VALUE: {
-                  block: {
-                    type: "math_arithmetic",
-                    id: "starter-multiply",
-                    fields: { OP: "MULTIPLY" },
-                    inputs: {
-                      A: {
-                        block: {
-                          type: "cutaway_input",
-                          id: "starter-price",
-                          fields: { NAME: "price" },
-                        },
-                      },
-                      B: {
-                        block: {
-                          type: "cutaway_input",
-                          id: "starter-quantity",
-                          fields: { NAME: "quantity" },
-                        },
-                      },
-                    },
-                  },
-                },
-              },
-              next: {
-                block: {
-                  type: "controls_if",
-                  id: "starter-if-big",
-                  inputs: {
-                    IF0: {
-                      block: {
-                        type: "logic_compare",
-                        id: "starter-compare",
-                        fields: { OP: "GT" },
-                        inputs: {
-                          A: {
-                            block: {
-                              type: "variables_get",
-                              id: "starter-get-total-1",
-                              fields: { VAR: { id: "var-total" } },
-                            },
-                          },
-                          B: {
-                            block: {
-                              type: "math_number",
-                              id: "starter-100",
-                              fields: { NUM: 100 },
-                            },
-                          },
-                        },
-                      },
-                    },
-                    DO0: {
-                      block: {
-                        type: "cutaway_log",
-                        id: "starter-log",
-                        inputs: {
-                          VALUE: {
-                            block: {
-                              type: "text",
-                              id: "starter-log-text",
-                              fields: { TEXT: "Big order, 10% off" },
-                            },
-                          },
-                        },
-                        next: {
-                          block: {
-                            type: "variables_set",
-                            id: "starter-discount",
-                            fields: { VAR: { id: "var-total" } },
-                            inputs: {
-                              VALUE: {
-                                block: {
-                                  type: "math_arithmetic",
-                                  id: "starter-discount-multiply",
-                                  fields: { OP: "MULTIPLY" },
-                                  inputs: {
-                                    A: {
-                                      block: {
-                                        type: "variables_get",
-                                        id: "starter-get-total-2",
-                                        fields: { VAR: { id: "var-total" } },
-                                      },
-                                    },
-                                    B: {
-                                      block: {
-                                        type: "math_number",
-                                        id: "starter-0.9",
-                                        fields: { NUM: 0.9 },
-                                      },
-                                    },
-                                  },
-                                },
-                              },
-                            },
-                          },
-                        },
-                      },
-                    },
-                  },
-                  next: {
-                    block: {
-                      type: "cutaway_return",
-                      id: "starter-return-total",
-                      inputs: {
-                        VALUE: {
-                          block: {
-                            type: "variables_get",
-                            id: "starter-get-total-3",
-                            fields: { VAR: { id: "var-total" } },
-                          },
-                        },
-                      },
-                    },
-                  },
-                },
-              },
-            },
-          },
-        },
-        x: 40,
-        y: 40,
-      },
-      {
-        type: "cutaway_procedure",
-        id: "starter-count-to",
-        fields: { NAME: "countTo", INPUTS: "n: number" },
-        inputs: {
-          BODY: {
-            block: {
-              type: "variables_set",
-              id: "starter-set-numbers",
-              fields: { VAR: { id: "var-numbers" } },
-              inputs: {
-                VALUE: {
-                  block: { type: "lists_create_empty", id: "starter-empty" },
-                },
-              },
-              next: {
-                block: {
-                  type: "variables_set",
-                  id: "starter-set-i",
-                  fields: { VAR: { id: "var-i" } },
-                  inputs: {
-                    VALUE: {
-                      block: {
-                        type: "math_number",
-                        id: "starter-1",
-                        fields: { NUM: 1 },
-                      },
-                    },
-                  },
-                  next: {
-                    block: {
-                      type: "controls_repeat_ext",
-                      id: "starter-repeat",
-                      inputs: {
-                        TIMES: {
-                          block: {
-                            type: "cutaway_input",
-                            id: "starter-n",
-                            fields: { NAME: "n" },
-                          },
-                        },
-                        DO: {
-                          block: {
-                            type: "cutaway_list_add",
-                            id: "starter-add",
-                            fields: { VAR: { id: "var-numbers" } },
-                            inputs: {
-                              ITEM: {
-                                block: {
-                                  type: "variables_get",
-                                  id: "starter-get-i",
-                                  fields: { VAR: { id: "var-i" } },
-                                },
-                              },
-                            },
-                            next: {
-                              block: {
-                                type: "math_change",
-                                id: "starter-change-i",
-                                fields: { VAR: { id: "var-i" } },
-                                inputs: {
-                                  DELTA: {
-                                    block: {
-                                      type: "math_number",
-                                      id: "starter-step",
-                                      fields: { NUM: 1 },
-                                    },
-                                  },
-                                },
-                              },
-                            },
-                          },
-                        },
-                      },
-                      next: {
-                        block: {
-                          type: "cutaway_return",
-                          id: "starter-return-numbers",
-                          inputs: {
-                            VALUE: {
-                              block: {
-                                type: "variables_get",
-                                id: "starter-get-numbers",
-                                fields: { VAR: { id: "var-numbers" } },
-                              },
-                            },
-                          },
-                        },
-                      },
-                    },
-                  },
-                },
-              },
-            },
-          },
-        },
-        x: 640,
-        y: 40,
-      },
+/*
+ * Crumbs, the example cake shop, built with blocks. See
+ * docs/internals/cake-shop.md for the API these procedures implement.
+ */
+
+const first = (list: ReturnType<typeof get>) => item(number(1), list);
+
+/** Refuses unless the order exists and is still a basket. Leaves it in `order`. */
+const requireBasket = () => [
+  set("orders", runQuery("order_by_id", { order: input("order") })),
+  ifElse([
+    [
+      compare(length(get("orders")), "=", number(0)),
+      [refuse(join(text("There's no order "), input("order"), text(".")))],
     ],
-  },
-  variables: [
-    { name: "total", id: "var-total" },
-    { name: "numbers", id: "var-numbers" },
-    { name: "i", id: "var-i" },
-  ],
-};
+  ]),
+  set("order", first(get("orders"))),
+  ifElse([
+    [
+      compare(column("status", get("order")), "!=", text("basket")),
+      [
+        refuse(
+          join(
+            text("Order "),
+            input("order"),
+            text(" has already been placed."),
+          ),
+        ),
+      ],
+    ],
+  ]),
+];
+
+/** Refuses unless the cake exists. Leaves it in `cake`. */
+const requireCake = () => [
+  set("cakes", runQuery("cake_by_id", { cake: input("cake") })),
+  ifElse([
+    [
+      compare(length(get("cakes")), "=", number(0)),
+      [refuse(join(text("There's no cake "), input("cake"), text(".")))],
+    ],
+  ]),
+  set("cake", first(get("cakes"))),
+];
+
+const listCakes = procedure(
+  "list_cakes",
+  "",
+  returns(runQuery("available_cakes")),
+);
+
+const findCakes = procedure(
+  "find_cakes",
+  "flavour: text",
+  returns(runQuery("cakes_by_flavour", { flavour: input("flavour") })),
+);
+
+const startOrder = procedure(
+  "start_order",
+  "name: text, email: text",
+  set("customers", runQuery("customer_by_email", { email: input("email") })),
+  ifElse(
+    [
+      [
+        compare(length(get("customers")), "=", number(0)),
+        [
+          set(
+            "customer",
+            saveRow("customers", {
+              name: input("name"),
+              email: input("email"),
+            }),
+          ),
+        ],
+      ],
+    ],
+    [set("customer", first(get("customers")))],
+  ),
+  set(
+    "order",
+    saveRow("orders", {
+      customer: column("id", get("customer")),
+      status: text("basket"),
+    }),
+  ),
+  returns(column("id", get("order"))),
+);
+
+const addSlices = procedure(
+  "add_slices",
+  "order: number, cake: number, slices: number",
+  ...requireBasket(),
+  ...requireCake(),
+  ifElse([
+    [
+      compare(input("slices"), "<", number(1)),
+      [refuse(text("Choose at least 1 slice."))],
+    ],
+    [
+      compare(input("slices"), ">", column("slices_left", get("cake"))),
+      [
+        refuse(
+          join(
+            text("Sorry, only "),
+            column("slices_left", get("cake")),
+            text(" slices of "),
+            column("name", get("cake")),
+            text(" are left."),
+          ),
+        ),
+      ],
+    ],
+  ]),
+  save("cake_items", {
+    order: input("order"),
+    cake: input("cake"),
+    whole: boolean(false),
+    slices: input("slices"),
+    price: math(input("slices"), "*", column("slice_price", get("cake"))),
+  }),
+  returns(
+    join(
+      text("Added "),
+      input("slices"),
+      text(" slices of "),
+      column("name", get("cake")),
+      text("."),
+    ),
+  ),
+);
+
+const addWholeCake = procedure(
+  "add_whole_cake",
+  "order: number, cake: number",
+  ...requireBasket(),
+  ...requireCake(),
+  ifElse([
+    [
+      compare(
+        column("slices_left", get("cake")),
+        "!=",
+        column("slices", get("cake")),
+      ),
+      [
+        refuse(
+          join(
+            text("Sorry, "),
+            column("name", get("cake")),
+            text(" has been cut, so it's only sold by the slice."),
+          ),
+        ),
+      ],
+    ],
+  ]),
+  save("cake_items", {
+    order: input("order"),
+    cake: input("cake"),
+    whole: boolean(true),
+    slices: column("slices", get("cake")),
+    price: column("whole_price", get("cake")),
+  }),
+  returns(join(text("Added a whole "), column("name", get("cake")), text("."))),
+);
+
+const viewOrder = procedure(
+  "view_order",
+  "order: number",
+  set("orders", runQuery("order_by_id", { order: input("order") })),
+  ifElse([
+    [
+      compare(length(get("orders")), "=", number(0)),
+      [refuse(join(text("There's no order "), input("order"), text(".")))],
+    ],
+  ]),
+  set("lines", emptyList()),
+  set("total", number(0)),
+  forEach(
+    "item",
+    runQuery("order_items", { order: input("order") }),
+    ifElse(
+      [
+        [
+          column("whole", get("item")),
+          [
+            addTo(
+              "lines",
+              join(
+                text("A whole "),
+                column("cakes.name", get("item")),
+                text(": "),
+                column("price", get("item")),
+              ),
+            ),
+          ],
+        ],
+      ],
+      [
+        addTo(
+          "lines",
+          join(
+            column("slices", get("item")),
+            text(" slices of "),
+            column("cakes.name", get("item")),
+            text(": "),
+            column("price", get("item")),
+          ),
+        ),
+      ],
+    ),
+    change("total", column("price", get("item"))),
+  ),
+  addTo("lines", join(text("Total: "), get("total"))),
+  addTo(
+    "lines",
+    join(text("Status: "), column("status", first(get("orders")))),
+  ),
+  returns(get("lines")),
+);
+
+const checkout = procedure(
+  "checkout",
+  "order: number",
+  ...requireBasket(),
+  set("items", runQuery("order_items", { order: input("order") })),
+  ifElse([
+    [
+      compare(length(get("items")), "=", number(0)),
+      [refuse(text("The basket is empty."))],
+    ],
+  ]),
+  set("total", number(0)),
+  // Stock is checked again here, because someone else may have bought it
+  // since it went in the basket. If any cake is short, the whole checkout is
+  // refused and nothing is saved.
+  forEach(
+    "item",
+    get("items"),
+    set(
+      "cake",
+      first(runQuery("cake_by_id", { cake: column("cake", get("item")) })),
+    ),
+    ifElse([
+      [
+        logic(
+          compare(
+            column("slices", get("item")),
+            ">",
+            column("slices_left", get("cake")),
+          ),
+          "OR",
+          logic(
+            column("whole", get("item")),
+            "AND",
+            compare(
+              column("slices_left", get("cake")),
+              "!=",
+              column("slices", get("cake")),
+            ),
+          ),
+        ),
+        [
+          refuse(
+            join(
+              text("Sorry, "),
+              column("name", get("cake")),
+              text(" has sold out since it went in the basket."),
+            ),
+          ),
+        ],
+      ],
+    ]),
+    save("cakes", {
+      id: column("id", get("cake")),
+      slices_left: math(
+        column("slices_left", get("cake")),
+        "-",
+        column("slices", get("item")),
+      ),
+    }),
+    change("total", column("price", get("item"))),
+  ),
+  save("orders", { id: input("order"), status: text("placed") }),
+  returns(
+    join(
+      text("Order "),
+      input("order"),
+      text(" is placed. Total: "),
+      get("total"),
+    ),
+  ),
+);
+
+const procedures = [
+  listCakes,
+  findCakes,
+  startOrder,
+  addSlices,
+  addWholeCake,
+  viewOrder,
+  checkout,
+];
+
+/**
+ * The example program new visitors start with: the Crumbs cake shop. The
+ * editor stacks the procedures once it knows how tall they render.
+ */
+export const starterWorkspace: SerializedWorkspace = workspace(procedures, [
+  "cake",
+  "cakes",
+  "customer",
+  "customers",
+  "item",
+  "items",
+  "lines",
+  "order",
+  "orders",
+  "total",
+]);

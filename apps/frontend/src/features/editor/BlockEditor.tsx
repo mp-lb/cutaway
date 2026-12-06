@@ -2,8 +2,11 @@ import * as Blockly from "blockly";
 import { toolbox, type SerializedWorkspace } from "@mp-lb/cutaway-core";
 import { useEffect, useImperativeHandle, useRef, type Ref } from "react";
 import type { BlockEditorHandle } from "./BlockEditorHandle";
+import type { DatabaseCatalog } from "./DatabaseCatalog";
 import { applyMarkers } from "./applyMarkers";
 import { blocklyTheme } from "./blocklyTheme";
+import { currentCatalog } from "./currentCatalog";
+import { databaseFlyout } from "./databaseFlyout";
 import { loadWorkspace } from "./loadWorkspace";
 import { registerBlocks } from "./registerBlocks";
 
@@ -11,6 +14,8 @@ type BlockEditorProps = {
   initialState: object | undefined;
   onChange: (state: SerializedWorkspace) => void;
   markers: ReadonlyMap<string, string>;
+  /** The saved queries and tables the database blocks offer. */
+  catalog: DatabaseCatalog;
   ref?: Ref<BlockEditorHandle>;
 };
 
@@ -19,12 +24,14 @@ export function BlockEditor({
   initialState,
   onChange,
   markers,
+  catalog,
   ref,
 }: BlockEditorProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const workspaceRef = useRef<Blockly.WorkspaceSvg>(null);
   const onChangeRef = useRef(onChange);
   const initialRef = useRef(initialState);
+  const catalogRef = useRef(catalog);
 
   useEffect(() => {
     onChangeRef.current = onChange;
@@ -36,6 +43,7 @@ export function BlockEditor({
     if (!container) return;
 
     registerBlocks();
+    currentCatalog.set(catalogRef.current);
 
     const workspace = Blockly.inject(container, {
       toolbox,
@@ -48,6 +56,10 @@ export function BlockEditor({
     });
 
     workspaceRef.current = workspace;
+    workspace.registerToolboxCategoryCallback("CUTAWAY_DATABASE", () =>
+      databaseFlyout(currentCatalog.get()),
+    );
+
     loadWorkspace(workspace, initialRef.current);
     workspace.addChangeListener(Blockly.Events.disableOrphans);
 
@@ -80,6 +92,12 @@ export function BlockEditor({
       workspaceRef.current = null;
     };
   }, []);
+
+  useEffect(() => {
+    catalogRef.current = catalog;
+    currentCatalog.set(catalog);
+    workspaceRef.current?.refreshToolboxSelection();
+  }, [catalog]);
 
   useEffect(() => {
     if (workspaceRef.current) applyMarkers(workspaceRef.current, markers);

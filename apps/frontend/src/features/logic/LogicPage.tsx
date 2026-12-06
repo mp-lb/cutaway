@@ -8,8 +8,10 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import { AppShell } from "@/components/app-shell/AppShell";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { useEditor } from "@/features/database/state/useEditor";
 import { BlockEditor } from "@/features/editor/BlockEditor";
 import type { BlockEditorHandle } from "@/features/editor/BlockEditorHandle";
+import { buildDatabaseCatalog } from "@/features/editor/buildDatabaseCatalog";
 import { readStoredWorkspace } from "@/features/editor/readStoredWorkspace";
 import { writeStoredWorkspace } from "@/features/editor/writeStoredWorkspace";
 import { RunPanel } from "@/features/runner/RunPanel";
@@ -18,11 +20,17 @@ import { buildMarkers } from "./buildMarkers";
 /** The logic page: the block editor beside a panel for calling its procedures. */
 export function LogicPage() {
   const editorRef = useRef<BlockEditorHandle>(null);
+  const database = useEditor();
   const [initialState, setInitialState] = useState(readStoredWorkspace);
   const [editorKey, setEditorKey] = useState(0);
   const [workspace, setWorkspace] = useState<SerializedWorkspace>({});
   const [result, setResult] = useState<RunResult>();
   const compiled = useMemo(() => compileWorkspace(workspace), [workspace]);
+
+  const catalog = useMemo(
+    () => buildDatabaseCatalog(database.database, database.queries),
+    [database.database, database.queries],
+  );
 
   const markers = useMemo(
     () => buildMarkers(compiled, result),
@@ -55,6 +63,7 @@ export function LogicPage() {
       <div className="flex min-h-0 flex-1 flex-col md:flex-row">
         <main className="min-h-[60dvh] flex-1 md:min-h-0">
           <BlockEditor
+            catalog={catalog}
             initialState={initialState}
             key={editorKey}
             markers={markers}
@@ -65,6 +74,9 @@ export function LogicPage() {
         <aside className="min-h-0 min-w-0 border-t md:w-96 md:flex-none md:border-t-0 md:border-l">
           <ScrollArea className="h-full">
             <RunPanel
+              database={database.database}
+              onDatabaseChange={database.applyDatabase}
+              queries={database.queries}
               onResult={setResult}
               onShowBlock={showBlock}
               compiled={compiled}

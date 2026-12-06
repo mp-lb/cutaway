@@ -18,6 +18,9 @@ export type BinaryOperator =
 
 export type RoundMode = "round" | "round_up" | "round_down";
 
+/** A value for a named slot: a query's input, or a column when saving. */
+export type NamedExpression = { name: string; value: Expression };
+
 /** Something that produces a value. `id` links a node back to its block. */
 export type Expression = { id?: string } & (
   | { kind: "literal"; value: Value }
@@ -36,4 +39,10 @@ export type Expression = { id?: string } & (
   | { kind: "random"; from: Expression; to: Expression }
   | { kind: "empty_list" }
   | { kind: "list_item"; list: Expression; index: Expression }
+  /** Runs a saved query. Gives a list of rows. */
+  | { kind: "run_query"; query: string; inputs: NamedExpression[] }
+  /** One column's value from a row. */
+  | { kind: "column"; row: Expression; column: string }
+  /** Saves a row (see the `save` statement) and gives the saved row. */
+  | { kind: "save"; table: string; values: NamedExpression[] }
 );

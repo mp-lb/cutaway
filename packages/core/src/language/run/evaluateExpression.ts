@@ -7,13 +7,17 @@ import { RuntimeError } from "./RuntimeError";
 import { applyBinary } from "./applyBinary";
 import { countStep } from "./countStep";
 import { randomInteger } from "./randomInteger";
+import { readColumn } from "./readColumn";
 import { readListItem } from "./readListItem";
 import { readVariable } from "./readVariable";
 import { requireBoolean } from "./requireBoolean";
 import { requireList } from "./requireList";
 import { requireNumber } from "./requireNumber";
+import { requireRow } from "./requireRow";
 import { requireTextLength } from "./requireTextLength";
 import { roundNumber } from "./roundNumber";
+import { runSavedQuery } from "./runSavedQuery";
+import { saveRow } from "./saveRow";
 
 /** Works out the value of an expression. */
 export const evaluateExpression = (
@@ -79,5 +83,19 @@ export const evaluateExpression = (
         requireNumber(evaluate(expression.index), nodeId, '"item of"'),
         nodeId,
       );
+    case "run_query":
+      return runSavedQuery(expression, context, evaluate);
+    case "column":
+      return readColumn(
+        requireRow(
+          evaluate(expression.row),
+          nodeId,
+          `"${expression.column} of"`,
+        ),
+        expression.column,
+        nodeId,
+      );
+    case "save":
+      return saveRow(expression, context, evaluate);
   }
 };

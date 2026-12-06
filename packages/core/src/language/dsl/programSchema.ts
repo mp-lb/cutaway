@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { valueSchema } from "../values/valueSchema";
+import { plainValueSchema } from "../values/plainValueSchema";
 import type { Procedure } from "./Procedure";
 import type { Expression } from "./Expression";
 import { inputTypes } from "./InputType";
@@ -33,7 +33,7 @@ const binaryOperator = z.enum([
 
 export const expressionSchema: z.ZodType<Expression> = z.lazy(() =>
   z.discriminatedUnion("kind", [
-    node({ kind: z.literal("literal"), value: valueSchema }),
+    node({ kind: z.literal("literal"), value: plainValueSchema }),
     node({ kind: z.literal("variable"), name: z.string() }),
     node({ kind: z.literal("input"), name: z.string() }),
     node({
@@ -61,7 +61,18 @@ export const expressionSchema: z.ZodType<Expression> = z.lazy(() =>
       list: expressionSchema,
       index: expressionSchema,
     }),
+    node({ kind: z.literal("run_query"), query: z.string(), inputs: named }),
+    node({
+      kind: z.literal("column"),
+      row: expressionSchema,
+      column: z.string(),
+    }),
+    node({ kind: z.literal("save"), table: z.string(), values: named }),
   ]),
+);
+
+const named = z.lazy(() =>
+  z.array(z.strictObject({ name: z.string(), value: expressionSchema })),
 );
 
 const body = z.lazy(() => z.array(statementSchema));
@@ -97,6 +108,8 @@ export const statementSchema: z.ZodType<Statement> = z.lazy(() =>
     }),
     node({ kind: z.literal("log"), value: expressionSchema }),
     node({ kind: z.literal("return"), value: expressionSchema }),
+    node({ kind: z.literal("save"), table: z.string(), values: named }),
+    node({ kind: z.literal("refuse"), message: expressionSchema }),
   ]),
 );
 

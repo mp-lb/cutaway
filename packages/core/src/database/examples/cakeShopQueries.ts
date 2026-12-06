@@ -58,6 +58,36 @@ export const cakeShopQueries: SavedQuery[] = [
     },
   },
   {
+    name: "cake_by_id",
+    query: {
+      from: "cakes",
+      joins: [],
+      filters: [
+        {
+          table: "cakes",
+          column: "id",
+          operator: "equals",
+          value: { input: "cake" },
+        },
+      ],
+    },
+  },
+  {
+    name: "order_by_id",
+    query: {
+      from: "orders",
+      joins: [],
+      filters: [
+        {
+          table: "orders",
+          column: "id",
+          operator: "equals",
+          value: { input: "order" },
+        },
+      ],
+    },
+  },
+  {
     name: "order_items",
     query: {
       from: "cake_items",

@@ -1,6 +1,6 @@
 import type { InputType } from "../dsl/InputType";
 import type { Value } from "./Value";
-import { valueSchema } from "./valueSchema";
+import { plainValueSchema } from "./plainValueSchema";
 
 export type InputCheck =
   | { ok: true; value: Value }
@@ -35,7 +35,7 @@ export const checkInputValue = (
   value: unknown,
   type: InputType,
 ): InputCheck => {
-  const parsed = valueSchema.safeParse(value);
+  const parsed = plainValueSchema.safeParse(value);
 
   if (parsed.success && matches(parsed.data, type)) {
     return { ok: true, value: parsed.data };

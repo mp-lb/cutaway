@@ -12,7 +12,7 @@ import {
   set,
   text,
   workspace,
-} from "../testing/testBlocks";
+} from "../examples/blockBuilders";
 import { compileWorkspace } from "./compileWorkspace";
 
 const messages = (result: ReturnType<typeof compileWorkspace>) =>

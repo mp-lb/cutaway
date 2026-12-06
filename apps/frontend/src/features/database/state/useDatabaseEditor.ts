@@ -252,6 +252,9 @@ export const useDatabaseEditor = () => {
         ...current,
         layout: layoutSchema(current.database.schema),
       })),
+    /** Keeps the database a procedure call left behind. */
+    applyDatabase: (next: core.Database) =>
+      setState((current) => ({ ...current, database: next })),
     reset: () => replace(createExampleState()),
   };
 };

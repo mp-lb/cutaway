@@ -19,6 +19,7 @@ const blockStyles = {
   variable_blocks: style(blockColours.variables),
   variable_dynamic_blocks: style(blockColours.variables),
   list_blocks: style(blockColours.lists),
+  database_blocks: style(blockColours.database),
 };
 
 /** The Blockly theme, matching the app's colours. */

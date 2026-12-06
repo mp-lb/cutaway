@@ -6,4 +6,5 @@ export const blockColours = {
   variables: "#ff8c1a",
   lists: "#ff661a",
   output: "#9966ff",
+  database: "#5cb1d6",
 } as const;
