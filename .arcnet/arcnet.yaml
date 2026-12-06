@@ -7,6 +7,14 @@ variables:
   paths:
     - /admin/standard-variables.json
     - /projects/cutaway/variables.json
+vercel:
+  dnsZone: mp-lb.dev
+  sites:
+    frontend:
+      mode: new
+      projectName: arcnet.cutaway.frontend
+      root: apps/frontend
+      domain: cutaway.mp-lb.dev
 secrets:
   sources:
     - key: ARCNET_STANDARD_SECRETS_KEY
@@ -15,4 +23,7 @@ secrets:
     - key: ARCNET_PROJECT_SECRETS_KEY
       store: mp-lb/mp-lb
       path: /projects/cutaway/secrets.json.enc
-  consumers: {}
+  consumers:
+    deploy:
+      CLOUDFLARE_API_TOKEN: CLOUDFLARE_API_TOKEN
+      VERCEL_TOKEN: VERCEL_API_TOKEN
