@@ -1,14 +1,14 @@
 import { Navigate, Route, Routes } from "react-router";
 import { DesignView } from "@/features/database/DesignView";
 import { QueryView } from "@/features/database/QueryView";
-import { WithDatabase } from "@/features/database/WithDatabase";
-import { LogicPage } from "@/features/logic/LogicPage";
+import { AppLayout } from "./AppLayout";
 
 export function App() {
   return (
     <Routes>
-      <Route element={<WithDatabase />}>
-        <Route element={<LogicPage />} path="/" />
+      <Route element={<AppLayout />}>
+        {/* AppLayout renders the logic page itself, so it can stay mounted. */}
+        <Route element={null} path="/" />
         <Route path="/database">
           <Route element={<Navigate replace to="design" />} index />
           <Route element={<DesignView />} path="design" />

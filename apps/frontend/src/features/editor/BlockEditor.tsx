@@ -11,6 +11,8 @@ import { loadWorkspace } from "./loadWorkspace";
 import { registerBlocks } from "./registerBlocks";
 
 type BlockEditorProps = {
+  /** False while hidden: open menus close, and it resizes when shown again. */
+  active: boolean;
   initialState: object | undefined;
   onChange: (state: SerializedWorkspace) => void;
   markers: ReadonlyMap<string, string>;
@@ -21,6 +23,7 @@ type BlockEditorProps = {
 
 /** The Blockly canvas where people drag blocks to build their program. */
 export function BlockEditor({
+  active,
   initialState,
   onChange,
   markers,
@@ -92,6 +95,14 @@ export function BlockEditor({
       workspaceRef.current = null;
     };
   }, []);
+
+  useEffect(() => {
+    const workspace = workspaceRef.current;
+
+    if (!workspace) return;
+    if (active) Blockly.svgResize(workspace);
+    else workspace.hideChaff();
+  }, [active]);
 
   useEffect(() => {
     catalogRef.current = catalog;

@@ -17,8 +17,13 @@ import { writeStoredWorkspace } from "@/features/editor/writeStoredWorkspace";
 import { RunPanel } from "@/features/runner/RunPanel";
 import { buildMarkers } from "./buildMarkers";
 
+type LogicPageProps = {
+  /** False while the page is hidden behind another page. */
+  active: boolean;
+};
+
 /** The logic page: the block editor beside a panel for calling its procedures. */
-export function LogicPage() {
+export function LogicPage({ active }: LogicPageProps) {
   const editorRef = useRef<BlockEditorHandle>(null);
   const database = useEditor();
   const [initialState, setInitialState] = useState(readStoredWorkspace);
@@ -65,6 +70,7 @@ export function LogicPage() {
       <div className="flex min-h-0 flex-1 flex-col md:flex-row">
         <main className="min-h-[60dvh] flex-1 md:min-h-0">
           <BlockEditor
+            active={active}
             catalog={catalog}
             initialState={initialState}
             key={editorKey}

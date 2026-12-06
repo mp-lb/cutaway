@@ -24,14 +24,14 @@ The model is deliberately small and literal, like DDL without the syntax:
 
 ## Architecture
 
-| Part         | Where                                  | What it does                                                                                                                                                                                         |
-| ------------ | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Schema       | `packages/core/src/database/schema/`   | Types, a zod schema and `parseSchema`, which also checks names and links.                                                                                                                            |
-| Data engine  | `packages/core/src/database/data/`     | `insertRow`, `updateRow`, `upsertRow` and `deleteRow`. Each returns either a new database or a reason it can't.                                                                                      |
-| Schema edits | `packages/core/src/database/edit/`     | Add, rename and remove tables and columns. Changing a column's type converts existing values where it can.                                                                                           |
-| Sample data  | `packages/core/src/database/sample/`   | `generateSampleData` makes plausible rows from column names, using a seeded random generator, so results repeat.                                                                                     |
-| Queries      | `packages/core/src/database/query/`    | `runQuery`, `checkQuery`, `queryToSql`, and edits that keep queries in step with renames.                                                                                                            |
-| Views        | `apps/frontend/src/features/database/` | Design view (canvas, table editor) and query view (rows panel, query editor). State lives in `useDatabaseEditor`, held by the `WithDatabase` route around every page, and is saved to local storage. |
+| Part         | Where                                  | What it does                                                                                                                                                                                                      |
+| ------------ | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Schema       | `packages/core/src/database/schema/`   | Types, a zod schema and `parseSchema`, which also checks names and links.                                                                                                                                         |
+| Data engine  | `packages/core/src/database/data/`     | `insertRow`, `updateRow`, `upsertRow` and `deleteRow`. Each returns either a new database or a reason it can't.                                                                                                   |
+| Schema edits | `packages/core/src/database/edit/`     | Add, rename and remove tables and columns. Changing a column's type converts existing values where it can.                                                                                                        |
+| Sample data  | `packages/core/src/database/sample/`   | `generateSampleData` makes plausible rows from column names, using a seeded random generator, so results repeat.                                                                                                  |
+| Queries      | `packages/core/src/database/query/`    | `runQuery`, `checkQuery`, `queryToSql`, and edits that keep queries in step with renames.                                                                                                                         |
+| Views        | `apps/frontend/src/features/database/` | Design view (canvas, table editor) and query view (rows panel, query editor). State lives in `useDatabaseEditor`, held by `AppLayout` (around every page, in `apps/frontend/src`), and is saved to local storage. |
 
 ### The key rule: data always obeys the schema
 
