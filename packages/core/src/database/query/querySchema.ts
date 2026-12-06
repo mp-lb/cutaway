@@ -13,7 +13,13 @@ export const querySchema: z.ZodType<Query> = z.strictObject({
     z.strictObject({
       ...columnRef,
       operator: z.enum(filterOperators),
-      value: z.union([z.number(), z.string(), z.boolean(), z.null()]),
+      value: z.union([
+        z.number(),
+        z.string(),
+        z.boolean(),
+        z.null(),
+        z.strictObject({ input: z.string() }),
+      ]),
     }),
   ),
 });

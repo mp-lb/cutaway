@@ -3,6 +3,8 @@ import { findTable } from "../schema/findTable";
 import type { Query } from "./Query";
 import type { QueryProblem } from "./QueryProblem";
 import { checkFilter } from "./checkFilter";
+import { findInputClash } from "./findInputClash";
+import { queryInputs } from "./queryInputs";
 import { resolveJoin } from "./resolveJoin";
 
 /** Everything wrong with a query, checked against a schema. */
@@ -21,8 +23,12 @@ export const checkQuery = (schema: Schema, query: Query): QueryProblem[] => {
     else problems.push({ message: resolved.message, join: index });
   });
 
+  const inputs = queryInputs(schema, query);
+
   query.filters.forEach((filter, index) => {
-    const message = checkFilter(schema, included, filter);
+    const message =
+      checkFilter(schema, included, filter) ??
+      findInputClash(schema, inputs, filter);
 
     if (message) problems.push({ message, filter: index });
   });

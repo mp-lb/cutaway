@@ -1,8 +1,10 @@
 import type { Schema } from "../schema/Schema";
+import { isValidIdentifier } from "../schema/isValidIdentifier";
 import type { QueryFilter } from "./Query";
 import { filterOperatorsFor } from "./filterOperatorsFor";
 import { filterTakesValue } from "./filterTakesValue";
 import { filterValueFits } from "./filterValueFits";
+import { isQueryInputRef } from "./isQueryInputRef";
 import { findColumnType } from "./findColumnType";
 
 const valueDescriptions = {
@@ -36,6 +38,12 @@ export const checkFilter = (
     return filter.value === null
       ? undefined
       : `"${filter.operator}" doesn't take a value.`;
+  }
+
+  if (isQueryInputRef(filter.value)) {
+    return isValidIdentifier(filter.value.input)
+      ? undefined
+      : `"${filter.value.input}" isn't a valid input name. Use lowercase letters, numbers and underscores, starting with a letter.`;
   }
 
   return filterValueFits(type, filter.value)

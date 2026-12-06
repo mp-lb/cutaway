@@ -1,4 +1,5 @@
 import type { QueryFilter } from "./Query";
+import { isQueryInputRef } from "./isQueryInputRef";
 import { sqlIdentifier } from "./sqlIdentifier";
 import { sqlLiteral } from "./sqlLiteral";
 
@@ -21,8 +22,14 @@ export const sqlCondition = (filter: QueryFilter): string => {
     case "not_empty":
       return `${column} IS NOT NULL`;
     case "contains":
-      return `${column} LIKE ${sqlLiteral(`%${String(filter.value)}%`)}`;
+      return isQueryInputRef(filter.value)
+        ? `${column} LIKE '%' || :${filter.value.input} || '%'`
+        : `${column} LIKE ${sqlLiteral(`%${String(filter.value)}%`)}`;
     default:
-      return `${column} ${comparisons[filter.operator]} ${sqlLiteral(filter.value)}`;
+      return `${column} ${comparisons[filter.operator]} ${
+        isQueryInputRef(filter.value)
+          ? `:${filter.value.input}`
+          : sqlLiteral(filter.value)
+      }`;
   }
 };

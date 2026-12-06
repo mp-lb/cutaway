@@ -1,5 +1,5 @@
 import type { CellValue } from "../data/Data";
-import type { QueryFilter } from "./Query";
+import type { FilterOperator } from "./Query";
 
 /**
  * Whether a cell passes a filter. Like SQL, comparisons never match an empty
@@ -7,7 +7,8 @@ import type { QueryFilter } from "./Query";
  */
 export const matchesFilter = (
   cell: CellValue,
-  { operator, value }: QueryFilter,
+  operator: FilterOperator,
+  value: CellValue,
 ): boolean => {
   if (operator === "empty") return cell === null;
   if (operator === "not_empty") return cell !== null;

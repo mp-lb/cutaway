@@ -32,16 +32,23 @@ export type ColumnRef = { table: string; column: string };
  */
 export type QueryJoin = { table: string; via: ColumnRef };
 
+/** Stands for a value given each time the query runs, like `:flavour` in SQL. */
+export type QueryInputRef = { input: string };
+
+/** What a filter compares with: a fixed value, or one of the query's inputs. */
+export type FilterValue = CellValue | QueryInputRef;
+
 /** Keeps only rows where a column compares with a value. */
 export type QueryFilter = ColumnRef & {
   operator: FilterOperator;
   /** Null for `empty` and `not_empty`. */
-  value: CellValue;
+  value: FilterValue;
 };
 
 /**
  * A question to ask the data: start from one table, join others in, and keep
- * the rows that pass every filter. Each table can appear once.
+ * the rows that pass every filter. Each table can appear once. Filters can
+ * compare with inputs, so one saved query can answer for any value.
  */
 export type Query = {
   from: string;

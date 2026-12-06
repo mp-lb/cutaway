@@ -34,13 +34,15 @@ describe("QueryEditor", () => {
   it("drops filters on a table when its join is removed", async () => {
     const user = userEvent.setup();
 
-    render(<Harness name="chocolate_cakes" />);
+    render(<Harness name="cakes_by_flavour" />);
+    expect(screen.getByText("Try with")).toBeInTheDocument();
     await user.click(screen.getByLabelText("Remove join flavours"));
 
-    expect(screen.queryByLabelText("Remove filter")).not.toBeInTheDocument();
-    expect(screen.getByText("10 rows")).toBeInTheDocument();
+    expect(screen.getAllByLabelText("Remove filter")).toHaveLength(1);
+    expect(screen.queryByText("Try with")).not.toBeInTheDocument();
+    expect(screen.getByText("9 rows")).toBeInTheDocument();
     expect(screen.getByText(/SELECT \*/)).toHaveTextContent(
-      "SELECT * FROM cakes;",
+      "SELECT * FROM cakes WHERE cakes.slices_left > 0;",
     );
   });
 

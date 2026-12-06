@@ -2,6 +2,7 @@ import {
   filterOperatorsFor,
   filterTakesValue,
   findColumnType,
+  isQueryInputRef,
   type ColumnRef,
   type FilterOperator,
   type QueryFilter,
@@ -10,6 +11,7 @@ import {
 import { XIcon } from "lucide-react";
 import { OptionSelect } from "@/components/OptionSelect";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { FilterValueInput } from "./FilterValueInput";
 import { columnKey } from "./columnKey";
 import { defaultFilterValue } from "./defaultFilterValue";
@@ -25,7 +27,15 @@ type FilterRowProps = {
   onRemove: () => void;
 };
 
-/** One filter: a column, how to compare it, and what to compare it with. */
+const sourceOptions = [
+  { value: "value", label: "a value" },
+  { value: "input", label: "an input" },
+];
+
+/**
+ * One filter: a column, how to compare it, and what to compare it with:
+ * a fixed value, or an input given each time the query runs.
+ */
 export function FilterRow({
   schema,
   filter,
@@ -36,6 +46,23 @@ export function FilterRow({
 }: FilterRowProps) {
   const type = findColumnType(schema, filter);
   const operators = type ? filterOperatorsFor(type) : [];
+
+  const usesInput = isQueryInputRef(filter.value);
+
+  const changeSource = (source: string) => {
+    if (!type) return;
+
+    onChange({
+      ...filter,
+      value:
+        source === "input"
+          ? {
+              input:
+                filter.column === "id" ? `${filter.table}_id` : filter.column,
+            }
+          : defaultFilterValue(type),
+    });
+  };
 
   const changeOperator = (operator: FilterOperator) =>
     onChange({
@@ -79,14 +106,38 @@ export function FilterRow({
           />
         </div>
         {type && filterTakesValue(filter.operator) ? (
-          <div className="w-48">
-            <FilterValueInput
-              key={columnKey(filter)}
-              onChange={(value) => onChange({ ...filter, value })}
-              type={type}
-              value={filter.value}
-            />
-          </div>
+          <>
+            <div className="w-28">
+              <OptionSelect
+                label="Compare with"
+                onChange={changeSource}
+                options={sourceOptions}
+                value={usesInput ? "input" : "value"}
+              />
+            </div>
+            <div className="w-48">
+              {isQueryInputRef(filter.value) ? (
+                <Input
+                  aria-label="Input name"
+                  className="h-8 font-mono"
+                  onChange={(event) =>
+                    onChange({
+                      ...filter,
+                      value: { input: event.target.value.trim() },
+                    })
+                  }
+                  value={filter.value.input}
+                />
+              ) : (
+                <FilterValueInput
+                  key={columnKey(filter)}
+                  onChange={(value) => onChange({ ...filter, value })}
+                  type={type}
+                  value={filter.value}
+                />
+              )}
+            </div>
+          </>
         ) : null}
         <Button
           aria-label="Remove filter"

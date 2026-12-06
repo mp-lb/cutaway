@@ -5,7 +5,9 @@ import type { ColumnRef, Query } from "./Query";
 import type { QueryProblem } from "./QueryProblem";
 import type { QueryResult } from "./QueryResult";
 import type { CombinedRow } from "./CombinedRow";
+import { bindQueryInputs } from "./bindQueryInputs";
 import { checkQuery } from "./checkQuery";
+import { isQueryInputRef } from "./isQueryInputRef";
 import { joinRows } from "./joinRows";
 import { matchesFilter } from "./matchesFilter";
 import { resolveJoin } from "./resolveJoin";
@@ -18,12 +20,23 @@ export type RunQueryResult =
   | { ok: true; result: QueryResult }
   | { ok: false; problems: QueryProblem[] };
 
-/** Runs a query against a database. Invalid queries return their problems. */
-export const runQuery = (database: Database, query: Query): RunQueryResult => {
+/**
+ * Runs a query against a database, with a value for each of its inputs.
+ * Invalid queries, and missing or mistyped inputs, return their problems.
+ */
+export const runQuery = (
+  database: Database,
+  query: Query,
+  args: Readonly<Record<string, unknown>> = {},
+): RunQueryResult => {
   const { schema, data } = database;
   const problems = checkQuery(schema, query);
 
   if (problems.length > 0) return { ok: false, problems };
+
+  const inputs = bindQueryInputs(schema, query, args);
+
+  if (!inputs.ok) return inputs;
 
   let rows: CombinedRow[] = tableRows(data, query.from).map((row) => ({
     [query.from]: row,
@@ -45,9 +58,16 @@ export const runQuery = (database: Database, query: Query): RunQueryResult => {
     }
   }
 
+  const filters = query.filters.map((filter) => ({
+    ...filter,
+    value: isQueryInputRef(filter.value)
+      ? (inputs.values.get(filter.value.input) ?? null)
+      : filter.value,
+  }));
+
   const matching = rows.filter((row) =>
-    query.filters.every((filter) =>
-      matchesFilter(row[filter.table]?.[filter.column] ?? null, filter),
+    filters.every(({ table, column, operator, value }) =>
+      matchesFilter(row[table]?.[column] ?? null, operator, value),
     ),
   );
 

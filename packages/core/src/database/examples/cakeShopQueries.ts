@@ -1,6 +1,6 @@
 import type { SavedQuery } from "../query/SavedQuery";
 
-/** Example queries for the cake shop. */
+/** Example queries for the cake shop, including the ones its procedures use. */
 export const cakeShopQueries: SavedQuery[] = [
   {
     name: "available_cakes",
@@ -20,7 +20,7 @@ export const cakeShopQueries: SavedQuery[] = [
     },
   },
   {
-    name: "chocolate_cakes",
+    name: "cakes_by_flavour",
     query: {
       from: "cakes",
       joins: [
@@ -31,7 +31,43 @@ export const cakeShopQueries: SavedQuery[] = [
           table: "flavours",
           column: "name",
           operator: "equals",
-          value: "chocolate",
+          value: { input: "flavour" },
+        },
+        {
+          table: "cakes",
+          column: "slices_left",
+          operator: "greater",
+          value: 0,
+        },
+      ],
+    },
+  },
+  {
+    name: "customer_by_email",
+    query: {
+      from: "customers",
+      joins: [],
+      filters: [
+        {
+          table: "customers",
+          column: "email",
+          operator: "equals",
+          value: { input: "email" },
+        },
+      ],
+    },
+  },
+  {
+    name: "order_items",
+    query: {
+      from: "cake_items",
+      joins: [{ table: "cakes", via: { table: "cake_items", column: "cake" } }],
+      filters: [
+        {
+          table: "cake_items",
+          column: "order",
+          operator: "equals",
+          value: { input: "order" },
         },
       ],
     },

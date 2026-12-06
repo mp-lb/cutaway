@@ -9,12 +9,12 @@ import { cakeShopDatabase } from "./cakeShopDatabase";
 import { cakeShopQueries } from "./cakeShopQueries";
 import { cakeShopSchema } from "./cakeShopSchema";
 
-const rowCount = (name: string) => {
+const rowCount = (name: string, args: Record<string, unknown> = {}) => {
   const query = cakeShopQueries.find((saved) => saved.name === name)?.query;
 
   if (!query) throw new Error(`No query ${name}`);
 
-  const outcome = runQuery(cakeShopDatabase(), query);
+  const outcome = runQuery(cakeShopDatabase(), query, args);
 
   if (!outcome.ok) throw new Error(outcome.problems[0]?.message);
 
@@ -68,7 +68,10 @@ describe("the cake shop example", () => {
     }
 
     expect(rowCount("available_cakes")).toBe(9);
-    expect(rowCount("chocolate_cakes")).toBe(2);
+    expect(rowCount("cakes_by_flavour", { flavour: "chocolate" })).toBe(2);
+    expect(rowCount("cakes_by_flavour", { flavour: "coffee" })).toBe(0);
+    expect(rowCount("customer_by_email", { email: "tom@example.com" })).toBe(1);
+    expect(rowCount("order_items", { order: 1 })).toBe(2);
     expect(rowCount("running_low")).toBe(2);
     expect(rowCount("cake_sales")).toBe(4);
   });

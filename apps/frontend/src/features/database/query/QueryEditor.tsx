@@ -1,13 +1,16 @@
 import {
   availableJoins,
   checkQuery,
+  queryInputs,
   queryToSql,
   removeQueryJoin,
   runQuery,
+  type CellValue,
   type Query,
   type SavedQuery,
 } from "@mp-lb/cutaway-core";
 import { PlusIcon, Trash2Icon } from "lucide-react";
+import { useState } from "react";
 import { OptionSelect } from "@/components/OptionSelect";
 import { Button } from "@/components/ui/button";
 import { NameField } from "../panel/NameField";
@@ -15,8 +18,10 @@ import type { DatabaseEditor } from "../state/useDatabaseEditor";
 import { AddJoinSelect } from "./AddJoinSelect";
 import { FilterRow } from "./FilterRow";
 import { JoinItem } from "./JoinItem";
+import { QueryInputsPanel } from "./QueryInputsPanel";
 import { ResultTable } from "./ResultTable";
 import { SqlView } from "./SqlView";
+import { defaultFilterValue } from "./defaultFilterValue";
 import { newFilter } from "./newFilter";
 import { queryColumns } from "./queryColumns";
 
@@ -30,7 +35,17 @@ export function QueryEditor({ saved, editor }: QueryEditorProps) {
   const { schema } = editor.database;
   const { query } = saved;
   const problems = checkQuery(schema, query);
-  const outcome = runQuery(editor.database, query);
+  const inputs = queryInputs(schema, query);
+  const [tried, setTried] = useState<Record<string, CellValue>>({});
+
+  const tryValues = Object.fromEntries(
+    inputs.map(({ name, type }) => [
+      name,
+      tried[name] ?? defaultFilterValue(type),
+    ]),
+  );
+
+  const outcome = runQuery(editor.database, query, tryValues);
   const columns = queryColumns(schema, query);
   const joins = availableJoins(schema, query);
   const update = (next: Query) => editor.updateQuery(saved.name, next);
@@ -167,6 +182,15 @@ export function QueryEditor({ saved, editor }: QueryEditorProps) {
           Add filter
         </Button>
       </section>
+      {inputs.length > 0 && problems.length === 0 ? (
+        <QueryInputsPanel
+          inputs={inputs}
+          onChange={(name, value) =>
+            setTried((current) => ({ ...current, [name]: value }))
+          }
+          values={tryValues}
+        />
+      ) : null}
       <section className="grid gap-2">
         {outcome.ok ? (
           <>
@@ -184,10 +208,16 @@ export function QueryEditor({ saved, editor }: QueryEditorProps) {
               </p>
             )}
           </>
-        ) : (
+        ) : problems.length > 0 ? (
           <p className="text-sm text-muted-foreground">
             Fix the problems above to see the results.
           </p>
+        ) : (
+          outcome.problems.map(({ message }) => (
+            <p className="text-sm text-destructive" key={message}>
+              {message}
+            </p>
+          ))
         )}
       </section>
     </div>
