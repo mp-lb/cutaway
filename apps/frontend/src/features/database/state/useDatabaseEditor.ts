@@ -111,7 +111,7 @@ export const useDatabaseEditor = () => {
         layout: { ...current.layout, [name]: position },
       })),
     addTable: () => {
-      const name = nextName("new_table", tableNames);
+      const name = nextName("new table", tableNames);
 
       const error = commit(core.addTable(database, name), (layout) => ({
         ...layout,
@@ -154,7 +154,7 @@ export const useDatabaseEditor = () => {
 
       return commit(
         core.addColumn(database, table, {
-          name: nextName("new_column", taken),
+          name: nextName("new column", taken),
           type: "text",
           required: false,
           unique: false,
@@ -199,7 +199,7 @@ export const useDatabaseEditor = () => {
       setOutcome(undefined);
     },
     addQuery: (from: string) => {
-      const name = nextName(`${from}_query`, queryNames);
+      const name = nextName(`${from} query`, queryNames);
 
       setState((current) => ({
         ...current,

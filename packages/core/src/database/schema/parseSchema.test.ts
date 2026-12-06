@@ -82,7 +82,7 @@ describe("parseSchema", () => {
     expect(
       messages({
         tables: [
-          { name: "Customers", columns: [] },
+          { name: "Customers!", columns: [] },
           {
             name: "dupes",
             columns: [text("a"), text("a"), text("id"), text("2nd")],
@@ -112,7 +112,7 @@ describe("parseSchema", () => {
         ],
       }),
     ).toEqual([
-      expect.stringContaining('"Customers" isn\'t a valid table name'),
+      expect.stringContaining('"Customers!" isn\'t a valid table name'),
       'There\'s already a column called "a".',
       'Every table already has an "id" column.',
       expect.stringContaining('"2nd" isn\'t a valid column name'),

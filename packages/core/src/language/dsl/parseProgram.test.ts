@@ -151,11 +151,11 @@ describe("parseProgram", () => {
   it("rejects invalid and duplicate names", () => {
     expect(
       messages({
-        procedures: [add, add, { ...add, name: "bad name", inputs: [] }],
+        procedures: [add, add, { ...add, name: "bad-name", inputs: [] }],
       }),
     ).toEqual([
       'Another procedure is already called "add".',
-      expect.stringContaining('"bad name" isn\'t a valid procedure name'),
+      expect.stringContaining('"bad-name" isn\'t a valid procedure name'),
       'This procedure has no input called "a".',
       'This procedure has no input called "b".',
     ]);

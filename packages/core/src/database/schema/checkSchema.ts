@@ -1,7 +1,8 @@
 import type { Schema } from "./Schema";
 import type { SchemaProblem } from "./SchemaProblem";
 import { checkTable } from "./checkTable";
-import { isValidIdentifier } from "./isValidIdentifier";
+import { isValidName } from "../../names/isValidName";
+import { nameRule } from "../../names/nameRule";
 
 /** Checks the rules the JSON shape can't express. */
 export const checkSchema = (schema: Schema): SchemaProblem[] => {
@@ -9,10 +10,10 @@ export const checkSchema = (schema: Schema): SchemaProblem[] => {
   const seen = new Set<string>();
 
   for (const table of schema.tables) {
-    if (!isValidIdentifier(table.name)) {
+    if (!isValidName(table.name)) {
       problems.push({
         table: table.name,
-        message: `"${table.name}" isn't a valid table name. Use lowercase letters, numbers and underscores, starting with a letter.`,
+        message: `"${table.name}" isn't a valid table name. ${nameRule}`,
       });
     }
 

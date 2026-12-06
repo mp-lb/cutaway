@@ -24,7 +24,7 @@ export function QueryInputsPanel({
       </div>
       {inputs.map(({ name, type }) => (
         <label className="flex items-center gap-2 text-sm" key={name}>
-          <span className="w-32 truncate font-mono">{name}</span>
+          <span className="w-32 truncate">{name}</span>
           <span className="w-48">
             <FilterValueInput
               key={type}

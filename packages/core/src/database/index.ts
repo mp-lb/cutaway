@@ -38,7 +38,8 @@ export { deleteRules, valueColumnTypes } from "./schema/Schema";
 export type { SchemaProblem } from "./schema/SchemaProblem";
 export { checkSchema } from "./schema/checkSchema";
 export { findTable } from "./schema/findTable";
-export { isValidIdentifier } from "./schema/isValidIdentifier";
+export { isValidName } from "../names/isValidName";
+export { nameRule } from "../names/nameRule";
 export { linksTo } from "./schema/linksTo";
 export { parseSchema } from "./schema/parseSchema";
 export type {

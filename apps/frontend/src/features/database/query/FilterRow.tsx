@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { FilterValueInput } from "./FilterValueInput";
 import { columnKey } from "./columnKey";
+import { columnLabel } from "./columnLabel";
 import { defaultFilterValue } from "./defaultFilterValue";
 import { newFilter } from "./newFilter";
 import { operatorLabels } from "./operatorLabels";
@@ -89,7 +90,7 @@ export function FilterRow({
             }}
             options={columns.map((column) => ({
               value: columnKey(column),
-              label: columnKey(column),
+              label: columnLabel(column),
             }))}
             value={columnKey(filter)}
           />
@@ -119,11 +120,11 @@ export function FilterRow({
               {isQueryInputRef(filter.value) ? (
                 <Input
                   aria-label="Input name"
-                  className="h-8 font-mono"
+                  className="h-8"
                   onChange={(event) =>
                     onChange({
                       ...filter,
-                      value: { input: event.target.value.trim() },
+                      value: { input: event.target.value },
                     })
                   }
                   value={filter.value.input}

@@ -44,7 +44,6 @@ export function NameField({
       <Input
         aria-invalid={Boolean(error)}
         aria-label={label}
-        className="font-mono"
         id={id}
         onBlur={commit}
         onChange={(event) => setDraft(event.target.value)}

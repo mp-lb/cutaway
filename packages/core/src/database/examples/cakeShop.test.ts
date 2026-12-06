@@ -33,11 +33,13 @@ describe("the cake shop example", () => {
     expect(cakes).toHaveLength(10);
 
     for (const cake of cakes) {
-      expect(Number(cake.whole_price)).toBeLessThan(
-        Number(cake.slices) * Number(cake.slice_price),
+      expect(Number(cake["whole price"])).toBeLessThan(
+        Number(cake.slices) * Number(cake["slice price"]),
       );
 
-      expect(Number(cake.slices_left)).toBeLessThanOrEqual(Number(cake.slices));
+      expect(Number(cake["slices left"])).toBeLessThanOrEqual(
+        Number(cake.slices),
+      );
     }
   });
 
@@ -52,13 +54,13 @@ describe("the cake shop example", () => {
     );
 
     for (const cake of cakes) {
-      const sold = tableRows(data, "cake_items")
+      const sold = tableRows(data, "cake items")
         .filter(
           (item) => item.cake === cake.id && placed.has(Number(item.order)),
         )
         .reduce((total, item) => total + Number(item.slices), 0);
 
-      expect(Number(cake.slices_left)).toBe(Number(cake.slices) - sold);
+      expect(Number(cake["slices left"])).toBe(Number(cake.slices) - sold);
     }
   });
 
@@ -67,13 +69,13 @@ describe("the cake shop example", () => {
       expect(checkQuery(cakeShopSchema, query)).toEqual([]);
     }
 
-    expect(rowCount("available_cakes")).toBe(9);
-    expect(rowCount("cakes_by_flavour", { flavour: "chocolate" })).toBe(2);
-    expect(rowCount("cakes_by_flavour", { flavour: "coffee" })).toBe(0);
-    expect(rowCount("customer_by_email", { email: "tom@example.com" })).toBe(1);
-    expect(rowCount("order_items", { order: 1 })).toBe(2);
-    expect(rowCount("running_low")).toBe(2);
-    expect(rowCount("cake_sales")).toBe(4);
+    expect(rowCount("available cakes")).toBe(9);
+    expect(rowCount("cakes by flavour", { flavour: "chocolate" })).toBe(2);
+    expect(rowCount("cakes by flavour", { flavour: "coffee" })).toBe(0);
+    expect(rowCount("customer by email", { email: "tom@example.com" })).toBe(1);
+    expect(rowCount("order items", { order: 1 })).toBe(2);
+    expect(rowCount("running low")).toBe(2);
+    expect(rowCount("cake sales")).toBe(4);
   });
 
   it("protects ordered cakes and cascades a customer's orders", () => {

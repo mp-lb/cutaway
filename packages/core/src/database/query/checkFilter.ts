@@ -1,5 +1,6 @@
 import type { Schema } from "../schema/Schema";
-import { isValidIdentifier } from "../schema/isValidIdentifier";
+import { isValidName } from "../../names/isValidName";
+import { nameRule } from "../../names/nameRule";
 import type { QueryFilter } from "./Query";
 import { filterOperatorsFor } from "./filterOperatorsFor";
 import { filterTakesValue } from "./filterTakesValue";
@@ -41,9 +42,9 @@ export const checkFilter = (
   }
 
   if (isQueryInputRef(filter.value)) {
-    return isValidIdentifier(filter.value.input)
+    return isValidName(filter.value.input)
       ? undefined
-      : `"${filter.value.input}" isn't a valid input name. Use lowercase letters, numbers and underscores, starting with a letter.`;
+      : `"${filter.value.input}" isn't a valid input name. ${nameRule}`;
   }
 
   return filterValueFits(type, filter.value)

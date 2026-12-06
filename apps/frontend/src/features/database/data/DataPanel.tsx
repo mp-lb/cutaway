@@ -41,7 +41,7 @@ export function DataPanel({ table, editor }: DataPanelProps) {
       <div className="sticky top-0 z-10 grid gap-3 bg-background pt-4 pb-1">
         <div className="flex items-center gap-2">
           <h2 className="font-heading text-base font-medium">
-            Rows in <span className="font-mono">{table.name}</span>
+            Rows in <span className="font-semibold">{table.name}</span>
           </h2>
           <span className="text-sm text-muted-foreground">{rows.length}</span>
           <Button

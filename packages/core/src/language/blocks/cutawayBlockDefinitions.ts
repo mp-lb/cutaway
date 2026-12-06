@@ -16,7 +16,7 @@ export const cutawayBlockDefinitions = [
   {
     type: "cutaway_procedure",
     message0: "when %1 is called",
-    args0: [{ type: "field_input", name: "NAME", text: "myProcedure" }],
+    args0: [{ type: "field_input", name: "NAME", text: "my procedure" }],
     message1: "with inputs %1",
     args1: [{ type: "field_input", name: "INPUTS", text: "" }],
     message2: "%1",

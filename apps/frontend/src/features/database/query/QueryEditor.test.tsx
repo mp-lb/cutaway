@@ -25,7 +25,7 @@ describe("QueryEditor", () => {
   it("runs a saved query and shows it as SQL", async () => {
     const user = userEvent.setup();
 
-    render(<Harness name="available_cakes" />);
+    render(<Harness name="available cakes" />);
 
     expect(screen.getByText("9 rows")).toBeInTheDocument();
     await user.click(screen.getByLabelText("Show as SQL"));
@@ -37,7 +37,7 @@ describe("QueryEditor", () => {
   it("drops filters on a table when its join is removed", async () => {
     const user = userEvent.setup();
 
-    render(<Harness name="cakes_by_flavour" />);
+    render(<Harness name="cakes by flavour" />);
     expect(screen.getByText("Try with")).toBeInTheDocument();
     await user.click(screen.getByLabelText("Remove join flavours"));
 
@@ -53,12 +53,12 @@ describe("QueryEditor", () => {
   it("refuses an invalid query name", async () => {
     const user = userEvent.setup();
 
-    render(<Harness name="available_cakes" />);
+    render(<Harness name="available cakes" />);
 
     const name = screen.getByLabelText("Query name");
 
     await user.clear(name);
-    await user.type(name, "Bad Name{Enter}");
+    await user.type(name, "Bad-name{Enter}");
 
     expect(screen.getByText(/isn't a valid query name/)).toBeInTheDocument();
   });

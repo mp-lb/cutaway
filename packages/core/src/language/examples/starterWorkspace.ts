@@ -36,7 +36,7 @@ const first = (list: ReturnType<typeof get>) => item(number(1), list);
 
 /** Refuses unless the order exists and is still a basket. Leaves it in `order`. */
 const requireBasket = () => [
-  set("orders", runQuery("order_by_id", { order: input("order") })),
+  set("orders", runQuery("order by id", { order: input("order") })),
   ifElse([
     [
       compare(length(get("orders")), "=", number(0)),
@@ -62,7 +62,7 @@ const requireBasket = () => [
 
 /** Refuses unless the cake exists. Leaves it in `cake`. */
 const requireCake = () => [
-  set("cakes", runQuery("cake_by_id", { cake: input("cake") })),
+  set("cakes", runQuery("cake by id", { cake: input("cake") })),
   ifElse([
     [
       compare(length(get("cakes")), "=", number(0)),
@@ -73,21 +73,21 @@ const requireCake = () => [
 ];
 
 const listCakes = procedure(
-  "list_cakes",
+  "list cakes",
   "",
-  returns(runQuery("available_cakes")),
+  returns(runQuery("available cakes")),
 );
 
 const findCakes = procedure(
-  "find_cakes",
+  "find cakes",
   "flavour: text",
-  returns(runQuery("cakes_by_flavour", { flavour: input("flavour") })),
+  returns(runQuery("cakes by flavour", { flavour: input("flavour") })),
 );
 
 const startOrder = procedure(
-  "start_order",
+  "start order",
   "name: text, email: text",
-  set("customers", runQuery("customer_by_email", { email: input("email") })),
+  set("customers", runQuery("customer by email", { email: input("email") })),
   ifElse(
     [
       [
@@ -116,7 +116,7 @@ const startOrder = procedure(
 );
 
 const addSlices = procedure(
-  "add_slices",
+  "add slices",
   "order: number, cake: number, slices: number",
   ...requireBasket(),
   ...requireCake(),
@@ -126,12 +126,12 @@ const addSlices = procedure(
       [refuse(text("Choose at least 1 slice."))],
     ],
     [
-      compare(input("slices"), ">", column("slices_left", get("cake"))),
+      compare(input("slices"), ">", column("slices left", get("cake"))),
       [
         refuse(
           join(
             text("Sorry, only "),
-            column("slices_left", get("cake")),
+            column("slices left", get("cake")),
             text(" slices of "),
             column("name", get("cake")),
             text(" are left."),
@@ -140,12 +140,12 @@ const addSlices = procedure(
       ],
     ],
   ]),
-  save("cake_items", {
+  save("cake items", {
     order: input("order"),
     cake: input("cake"),
     whole: boolean(false),
     slices: input("slices"),
-    price: math(input("slices"), "*", column("slice_price", get("cake"))),
+    price: math(input("slices"), "*", column("slice price", get("cake"))),
   }),
   returns(
     join(
@@ -159,14 +159,14 @@ const addSlices = procedure(
 );
 
 const addWholeCake = procedure(
-  "add_whole_cake",
+  "add whole cake",
   "order: number, cake: number",
   ...requireBasket(),
   ...requireCake(),
   ifElse([
     [
       compare(
-        column("slices_left", get("cake")),
+        column("slices left", get("cake")),
         "!=",
         column("slices", get("cake")),
       ),
@@ -181,20 +181,20 @@ const addWholeCake = procedure(
       ],
     ],
   ]),
-  save("cake_items", {
+  save("cake items", {
     order: input("order"),
     cake: input("cake"),
     whole: boolean(true),
     slices: column("slices", get("cake")),
-    price: column("whole_price", get("cake")),
+    price: column("whole price", get("cake")),
   }),
   returns(join(text("Added a whole "), column("name", get("cake")), text("."))),
 );
 
 const viewOrder = procedure(
-  "view_order",
+  "view order",
   "order: number",
-  set("orders", runQuery("order_by_id", { order: input("order") })),
+  set("orders", runQuery("order by id", { order: input("order") })),
   ifElse([
     [
       compare(length(get("orders")), "=", number(0)),
@@ -205,7 +205,7 @@ const viewOrder = procedure(
   set("total", number(0)),
   forEach(
     "item",
-    runQuery("order_items", { order: input("order") }),
+    runQuery("order items", { order: input("order") }),
     ifElse(
       [
         [
@@ -250,7 +250,7 @@ const checkout = procedure(
   "checkout",
   "order: number",
   ...requireBasket(),
-  set("items", runQuery("order_items", { order: input("order") })),
+  set("items", runQuery("order items", { order: input("order") })),
   ifElse([
     [
       compare(length(get("items")), "=", number(0)),
@@ -266,7 +266,7 @@ const checkout = procedure(
     get("items"),
     set(
       "cake",
-      first(runQuery("cake_by_id", { cake: column("cake", get("item")) })),
+      first(runQuery("cake by id", { cake: column("cake", get("item")) })),
     ),
     ifElse([
       [
@@ -274,14 +274,14 @@ const checkout = procedure(
           compare(
             column("slices", get("item")),
             ">",
-            column("slices_left", get("cake")),
+            column("slices left", get("cake")),
           ),
           "OR",
           logic(
             column("whole", get("item")),
             "AND",
             compare(
-              column("slices_left", get("cake")),
+              column("slices left", get("cake")),
               "!=",
               column("slices", get("cake")),
             ),
@@ -300,8 +300,8 @@ const checkout = procedure(
     ]),
     save("cakes", {
       id: column("id", get("cake")),
-      slices_left: math(
-        column("slices_left", get("cake")),
+      "slices left": math(
+        column("slices left", get("cake")),
         "-",
         column("slices", get("item")),
       ),

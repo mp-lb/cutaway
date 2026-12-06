@@ -37,7 +37,7 @@ describe("DataPanel", () => {
     );
 
     expect(summary).toHaveTextContent(
-      'Also deleted cake_items row 2, because its "order" linked to orders row 1.',
+      'Also deleted cake items row 2, because its "order" linked to orders row 1.',
     );
 
     expect(screen.queryByLabelText("Delete row 1")).not.toBeInTheDocument();
@@ -54,7 +54,7 @@ describe("DataPanel", () => {
     );
 
     expect(
-      screen.getByRole("button", { name: "cake_items row 1" }),
+      screen.getByRole("button", { name: "cake items row 1" }),
     ).toBeInTheDocument();
 
     expect(screen.getByLabelText("Delete row 2")).toBeInTheDocument();

@@ -1,6 +1,6 @@
 import type { QueryJoin } from "@mp-lb/cutaway-core";
 import { OptionSelect } from "@/components/OptionSelect";
-import { columnKey } from "./columnKey";
+import { columnLabel } from "./columnLabel";
 
 type AddJoinSelectProps = {
   joins: QueryJoin[];
@@ -20,7 +20,7 @@ export function AddJoinSelect({ joins, onAdd }: AddJoinSelectProps) {
         }}
         options={joins.map((join, index) => ({
           value: String(index),
-          label: `${join.table} through ${columnKey(join.via)}`,
+          label: `${join.table} through ${columnLabel(join.via)}`,
         }))}
         placeholder="Join a linked table…"
         value={undefined}

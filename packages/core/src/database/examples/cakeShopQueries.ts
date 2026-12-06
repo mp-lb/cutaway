@@ -3,7 +3,7 @@ import type { SavedQuery } from "../query/SavedQuery";
 /** Example queries for the cake shop, including the ones its procedures use. */
 export const cakeShopQueries: SavedQuery[] = [
   {
-    name: "available_cakes",
+    name: "available cakes",
     query: {
       from: "cakes",
       joins: [
@@ -12,7 +12,7 @@ export const cakeShopQueries: SavedQuery[] = [
       filters: [
         {
           table: "cakes",
-          column: "slices_left",
+          column: "slices left",
           operator: "greater",
           value: 0,
         },
@@ -20,7 +20,7 @@ export const cakeShopQueries: SavedQuery[] = [
     },
   },
   {
-    name: "cakes_by_flavour",
+    name: "cakes by flavour",
     query: {
       from: "cakes",
       joins: [
@@ -35,7 +35,7 @@ export const cakeShopQueries: SavedQuery[] = [
         },
         {
           table: "cakes",
-          column: "slices_left",
+          column: "slices left",
           operator: "greater",
           value: 0,
         },
@@ -43,7 +43,7 @@ export const cakeShopQueries: SavedQuery[] = [
     },
   },
   {
-    name: "customer_by_email",
+    name: "customer by email",
     query: {
       from: "customers",
       joins: [],
@@ -58,7 +58,7 @@ export const cakeShopQueries: SavedQuery[] = [
     },
   },
   {
-    name: "cake_by_id",
+    name: "cake by id",
     query: {
       from: "cakes",
       joins: [],
@@ -73,7 +73,7 @@ export const cakeShopQueries: SavedQuery[] = [
     },
   },
   {
-    name: "order_by_id",
+    name: "order by id",
     query: {
       from: "orders",
       joins: [],
@@ -88,13 +88,13 @@ export const cakeShopQueries: SavedQuery[] = [
     },
   },
   {
-    name: "order_items",
+    name: "order items",
     query: {
-      from: "cake_items",
-      joins: [{ table: "cakes", via: { table: "cake_items", column: "cake" } }],
+      from: "cake items",
+      joins: [{ table: "cakes", via: { table: "cake items", column: "cake" } }],
       filters: [
         {
-          table: "cake_items",
+          table: "cake items",
           column: "order",
           operator: "equals",
           value: { input: "order" },
@@ -103,14 +103,14 @@ export const cakeShopQueries: SavedQuery[] = [
     },
   },
   {
-    name: "running_low",
+    name: "running low",
     query: {
       from: "cakes",
       joins: [],
       filters: [
         {
           table: "cakes",
-          column: "slices_left",
+          column: "slices left",
           operator: "at_most",
           value: 3,
         },
@@ -118,12 +118,12 @@ export const cakeShopQueries: SavedQuery[] = [
     },
   },
   {
-    name: "cake_sales",
+    name: "cake sales",
     query: {
-      from: "cake_items",
+      from: "cake items",
       joins: [
-        { table: "cakes", via: { table: "cake_items", column: "cake" } },
-        { table: "orders", via: { table: "cake_items", column: "order" } },
+        { table: "cakes", via: { table: "cake items", column: "cake" } },
+        { table: "orders", via: { table: "cake items", column: "order" } },
         { table: "customers", via: { table: "orders", column: "customer" } },
       ],
       filters: [

@@ -39,14 +39,14 @@ The schema lives in `packages/core/src/language/dsl/programSchema.ts`. `parsePro
 ### Database nodes
 
 ```json
-{ "kind": "run_query", "query": "cakes_by_flavour", "inputs": [{ "name": "flavour", "value": { "kind": "input", "name": "flavour" } }] }
-{ "kind": "column", "row": { "kind": "variable", "name": "cake" }, "column": "slices_left" }
-{ "kind": "save", "table": "cake_items", "values": [{ "name": "order", "value": … }, { "name": "slices", "value": … }] }
+{ "kind": "run_query", "query": "cakes by flavour", "inputs": [{ "name": "flavour", "value": { "kind": "input", "name": "flavour" } }] }
+{ "kind": "column", "row": { "kind": "variable", "name": "cake" }, "column": "slices left" }
+{ "kind": "save", "table": "cake items", "values": [{ "name": "order", "value": … }, { "name": "slices", "value": … }] }
 { "kind": "refuse", "message": { "kind": "literal", "value": "Sorry, that cake is sold out." } }
 ```
 
 - **`run_query`** runs a saved query by name and gives a list of rows. Each input the query declares must be given.
-- **Rows** use the query's column names: columns of the `from` table are plain (`slices_left`), and columns of joined tables are prefixed (`flavours.name`).
+- **Rows** use the query's column names: columns of the `from` table are plain (`slices left`), and columns of joined tables are prefixed (`flavours.name`).
 - **`save`** is an upsert. With an `id`, it changes that row; columns left out keep their value. Without an `id` (or with an empty one), it adds a row. As a statement it just saves; as an expression it gives back the saved row. The database also has separate insert and update functions, but only upsert is exposed, so there's one block to learn.
 - **`refuse`** stops the call with a message for the caller. It's the program saying no on purpose, so the editor shows it apart from errors.
 - **`id`** is optional on every node. The compiler sets it to the block id, so errors can point at a block. Hand-written programs can leave it out.

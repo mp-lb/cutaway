@@ -44,7 +44,7 @@ describe("schema edits", () => {
     });
 
     it("refuses invalid or taken names", () => {
-      expect(failure(addTable(shopDatabase(), "My table"))).toContain(
+      expect(failure(addTable(shopDatabase(), "my-table"))).toContain(
         "isn't a valid table name",
       );
 

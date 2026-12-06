@@ -1,3 +1,4 @@
+import { cakeShopSchema } from "../examples/cakeShopSchema";
 import { describe, expect, it } from "vitest";
 import { shopSchema } from "../testing/shopSchema";
 import { queryToSql } from "./queryToSql";
@@ -69,5 +70,22 @@ describe("queryToSql", () => {
         "  AND customers.id <= 3;",
       ].join("\n"),
     );
+  });
+
+  it("writes plain names in code style", () => {
+    expect(
+      queryToSql(cakeShopSchema, {
+        from: "cake items",
+        joins: [],
+        filters: [
+          {
+            table: "cake items",
+            column: "price",
+            operator: "at_least",
+            value: { input: "min price" },
+          },
+        ],
+      }),
+    ).toBe("SELECT *\nFROM cake_items\nWHERE cake_items.price >= :min_price;");
   });
 });

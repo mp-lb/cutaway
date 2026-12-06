@@ -73,7 +73,7 @@ describe("query inputs", () => {
           table: "orders",
           column: "status",
           operator: "equals",
-          value: { input: "Bad name" },
+          value: { input: "bad-name" },
         },
       ],
     };
@@ -86,7 +86,7 @@ describe("query inputs", () => {
       {
         filter: 3,
         message: expect.stringContaining(
-          `"Bad name" isn't a valid input name.`,
+          `"bad-name" isn't a valid input name.`,
         ),
       },
     ]);

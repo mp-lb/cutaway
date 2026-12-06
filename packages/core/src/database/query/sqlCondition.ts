@@ -1,6 +1,7 @@
 import type { QueryFilter } from "./Query";
 import { isQueryInputRef } from "./isQueryInputRef";
 import { sqlIdentifier } from "./sqlIdentifier";
+import { snakeCase } from "./snakeCase";
 import { sqlLiteral } from "./sqlLiteral";
 
 const comparisons = {
@@ -23,12 +24,12 @@ export const sqlCondition = (filter: QueryFilter): string => {
       return `${column} IS NOT NULL`;
     case "contains":
       return isQueryInputRef(filter.value)
-        ? `${column} LIKE '%' || :${filter.value.input} || '%'`
+        ? `${column} LIKE '%' || :${snakeCase(filter.value.input)} || '%'`
         : `${column} LIKE ${sqlLiteral(`%${String(filter.value)}%`)}`;
     default:
       return `${column} ${comparisons[filter.operator]} ${
         isQueryInputRef(filter.value)
-          ? `:${filter.value.input}`
+          ? `:${snakeCase(filter.value.input)}`
           : sqlLiteral(filter.value)
       }`;
   }

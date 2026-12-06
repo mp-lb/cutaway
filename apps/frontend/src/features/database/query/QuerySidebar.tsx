@@ -32,7 +32,7 @@ export function QuerySidebar({ editor, active }: QuerySidebarProps) {
               className="size-2.5 shrink-0 rounded-full"
               style={{ background: tableColour(index) }}
             />
-            <span className="truncate font-mono">{table.name}</span>
+            <span className="truncate">{table.name}</span>
             <span className="ml-auto text-xs text-muted-foreground">
               {tableRows(data, table.name).length}
             </span>
@@ -68,7 +68,7 @@ export function QuerySidebar({ editor, active }: QuerySidebarProps) {
             onClick={() => editor.browse({ kind: "query", name })}
           >
             <FilterIcon className="size-3.5 shrink-0 text-muted-foreground" />
-            <span className="truncate font-mono">{name}</span>
+            <span className="truncate">{name}</span>
             {checkQuery(schema, query).length > 0 ? (
               <CircleAlertIcon
                 aria-label="Has problems"

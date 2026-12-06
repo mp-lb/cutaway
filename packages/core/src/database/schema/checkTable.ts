@@ -1,9 +1,7 @@
 import type { Schema, Table } from "./Schema";
 import type { SchemaProblem } from "./SchemaProblem";
-import { isValidIdentifier } from "./isValidIdentifier";
-
-const nameRule =
-  "Use lowercase letters, numbers and underscores, starting with a letter.";
+import { isValidName } from "../../names/isValidName";
+import { nameRule } from "../../names/nameRule";
 
 /** Checks one table's columns: names, duplicates and links. */
 export const checkTable = (table: Table, schema: Schema): SchemaProblem[] => {
@@ -17,7 +15,7 @@ export const checkTable = (table: Table, schema: Schema): SchemaProblem[] => {
   for (const column of table.columns) {
     if (column.name === "id") {
       at(column.name, 'Every table already has an "id" column.');
-    } else if (!isValidIdentifier(column.name)) {
+    } else if (!isValidName(column.name)) {
       at(
         column.name,
         `"${column.name}" isn't a valid column name. ${nameRule}`,

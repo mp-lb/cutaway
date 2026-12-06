@@ -45,7 +45,7 @@ const call = (
   });
 
 const firstCake = (flavour: string) =>
-  item(number(1), runQuery("cakes_by_flavour", { flavour: text(flavour) }));
+  item(number(1), runQuery("cakes by flavour", { flavour: text(flavour) }));
 
 describe("database blocks", () => {
   it("run saved queries with inputs and read columns from rows", () => {
@@ -57,7 +57,7 @@ describe("database blocks", () => {
           "cake",
           item(
             number(1),
-            runQuery("cakes_by_flavour", { flavour: input("flavour") }),
+            runQuery("cakes by flavour", { flavour: input("flavour") }),
           ),
         ),
         returns(
@@ -95,7 +95,7 @@ describe("database blocks", () => {
     const missing = compile(procedure("test", "", returns(runQuery("nope"))));
 
     const noInput = compile(
-      procedure("test", "", returns(runQuery("cakes_by_flavour"))),
+      procedure("test", "", returns(runQuery("cakes by flavour"))),
     );
 
     expect(call(missing)).toMatchObject({
@@ -108,7 +108,7 @@ describe("database blocks", () => {
     expect(call(noInput)).toMatchObject({
       ok: false,
       error: {
-        message: `Query "cakes_by_flavour": Give a value for input "flavour".`,
+        message: `Query "cakes by flavour": Give a value for input "flavour".`,
       },
     });
   });
@@ -143,9 +143,9 @@ describe("database blocks", () => {
       procedure(
         "test",
         "",
-        save("cakes", { id: number(1), slices_left: number(10) }),
+        save("cakes", { id: number(1), "slices left": number(10) }),
         returns(
-          column("slices_left", item(number(1), runQuery("available_cakes"))),
+          column("slices left", item(number(1), runQuery("available cakes"))),
         ),
       ),
     );
@@ -155,7 +155,7 @@ describe("database blocks", () => {
     expect(result).toMatchObject({ ok: true, value: 10 });
     expect(
       result.ok && tableRows(result.database?.data ?? {}, "cakes")[0],
-    ).toMatchObject({ name: "Midnight fudge", slices: 12, slices_left: 10 });
+    ).toMatchObject({ name: "Midnight fudge", slices: 12, "slices left": 10 });
   });
 
   it("stop with the database's message when a save breaks a rule", () => {
@@ -174,7 +174,7 @@ describe("database blocks", () => {
       procedure(
         "test",
         "",
-        save("cakes", { id: number(1), slices_left: number(0) }),
+        save("cakes", { id: number(1), "slices left": number(0) }),
         refuse(text("Changed my mind")),
       ),
     );
@@ -196,7 +196,7 @@ describe("database blocks", () => {
         "",
         save("cakes", { id: number(1), topping: empty() }),
         returns(
-          column("topping", item(number(1), runQuery("available_cakes"))),
+          column("topping", item(number(1), runQuery("available cakes"))),
         ),
       ),
     );
@@ -206,7 +206,7 @@ describe("database blocks", () => {
 
   it("need a database to use database blocks", () => {
     const program = compile(
-      procedure("test", "", returns(runQuery("available_cakes"))),
+      procedure("test", "", returns(runQuery("available cakes"))),
     );
 
     expect(runProcedure(program, "test", {})).toMatchObject({
@@ -220,7 +220,7 @@ describe("database blocks", () => {
       procedure(
         "test",
         "",
-        save("cakes", { id: number(1), name: runQuery("available_cakes") }),
+        save("cakes", { id: number(1), name: runQuery("available cakes") }),
       ),
     );
 

@@ -34,9 +34,9 @@ export const cakeShopSchema: Schema = {
         value("style", "text"),
         value("topping", "text", { required: false }),
         value("slices", "number"),
-        value("slices_left", "number"),
-        value("whole_price", "number"),
-        value("slice_price", "number"),
+        value("slices left", "number"),
+        value("whole price", "number"),
+        value("slice price", "number"),
       ],
     },
     {
@@ -54,7 +54,7 @@ export const cakeShopSchema: Schema = {
       ],
     },
     {
-      name: "cake_items",
+      name: "cake items",
       columns: [
         link("order", "orders", "cascade"),
         link("cake", "cakes", "block"),

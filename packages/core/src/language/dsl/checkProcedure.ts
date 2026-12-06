@@ -1,10 +1,8 @@
 import { allExpressions } from "./allExpressions";
 import type { Procedure } from "./Procedure";
-import { isValidName } from "./isValidName";
+import { isValidName } from "../../names/isValidName";
+import { nameRule } from "../../names/nameRule";
 import type { Problem } from "./Problem";
-
-const nameRule =
-  "Use letters, numbers and underscores, starting with a letter.";
 
 /**
  * Checks the parts of a procedure the schema can't: valid and unique names,

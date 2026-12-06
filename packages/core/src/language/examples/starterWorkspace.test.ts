@@ -43,20 +43,20 @@ describe("the starter workspace", () => {
   it("compiles every procedure without problems", () => {
     expect(problems).toEqual([]);
     expect(program.procedures.map(({ name }) => name)).toEqual([
-      "list_cakes",
-      "find_cakes",
-      "start_order",
-      "add_slices",
-      "add_whole_cake",
-      "view_order",
+      "list cakes",
+      "find cakes",
+      "start order",
+      "add slices",
+      "add whole cake",
+      "view order",
       "checkout",
     ]);
   });
 
   it("lists available cakes and finds them by flavour", () => {
     const shop = openShop();
-    const all = shop.call("list_cakes");
-    const chocolate = shop.call("find_cakes", { flavour: "chocolate" });
+    const all = shop.call("list cakes");
+    const chocolate = shop.call("find cakes", { flavour: "chocolate" });
 
     expect(all.ok && Array.isArray(all.value) && all.value.length).toBe(9);
     expect(chocolate).toMatchObject({
@@ -69,11 +69,11 @@ describe("the starter workspace", () => {
     const shop = openShop();
 
     expect(
-      shop.call("start_order", { name: "Sam", email: "sam@example.com" }),
+      shop.call("start order", { name: "Sam", email: "sam@example.com" }),
     ).toMatchObject({ ok: true, value: 4 });
 
     expect(
-      shop.call("start_order", { name: "Tom", email: "tom@example.com" }),
+      shop.call("start order", { name: "Tom", email: "tom@example.com" }),
     ).toMatchObject({ ok: true, value: 5 });
 
     expect(shop.rows("customers")).toHaveLength(4);
@@ -86,24 +86,24 @@ describe("the starter workspace", () => {
   it("runs the demo: slices and a whole cake, then checkout", () => {
     const shop = openShop();
 
-    shop.call("start_order", { name: "Sam", email: "sam@example.com" });
+    shop.call("start order", { name: "Sam", email: "sam@example.com" });
 
-    expect(shop.call("add_slices", { order: 4, cake: 1, slices: 2 })).toEqual(
+    expect(shop.call("add slices", { order: 4, cake: 1, slices: 2 })).toEqual(
       expect.objectContaining({
         ok: true,
         value: "Added 2 slices of Midnight fudge.",
       }),
     );
 
-    expect(shop.call("add_whole_cake", { order: 4, cake: 9 })).toMatchObject({
+    expect(shop.call("add whole cake", { order: 4, cake: 9 })).toMatchObject({
       ok: true,
       value: "Added a whole Lemon meringue tart.",
     });
 
     // Nothing comes out of stock until checkout.
-    expect(shop.rows("cakes")[0]?.slices_left).toBe(12);
+    expect(shop.rows("cakes")[0]?.["slices left"]).toBe(12);
 
-    expect(shop.call("view_order", { order: 4 })).toMatchObject({
+    expect(shop.call("view order", { order: 4 })).toMatchObject({
       ok: true,
       value: [
         "2 slices of Midnight fudge: 12",
@@ -118,38 +118,38 @@ describe("the starter workspace", () => {
       value: "Order 4 is placed. Total: 50",
     });
 
-    expect(shop.rows("cakes")[0]?.slices_left).toBe(10);
-    expect(shop.rows("cakes")[8]?.slices_left).toBe(0);
+    expect(shop.rows("cakes")[0]?.["slices left"]).toBe(10);
+    expect(shop.rows("cakes")[8]?.["slices left"]).toBe(0);
     expect(shop.rows("orders")[3]?.status).toBe("placed");
   });
 
   it("refuses what the shop can't do", () => {
     const shop = openShop();
 
-    shop.call("start_order", { name: "Sam", email: "sam@example.com" });
+    shop.call("start order", { name: "Sam", email: "sam@example.com" });
 
     expect(
-      shop.call("add_slices", { order: 4, cake: 4, slices: 5 }),
+      shop.call("add slices", { order: 4, cake: 4, slices: 5 }),
     ).toMatchObject(
       refusal("Sorry, only 3 slices of Carrot and walnut are left."),
     );
 
     expect(
-      shop.call("add_slices", { order: 4, cake: 1, slices: 0 }),
+      shop.call("add slices", { order: 4, cake: 1, slices: 0 }),
     ).toMatchObject(refusal("Choose at least 1 slice."));
 
-    expect(shop.call("add_whole_cake", { order: 4, cake: 2 })).toMatchObject(
+    expect(shop.call("add whole cake", { order: 4, cake: 2 })).toMatchObject(
       refusal(
         "Sorry, Lemon drizzle has been cut, so it's only sold by the slice.",
       ),
     );
 
     expect(
-      shop.call("add_slices", { order: 1, cake: 1, slices: 1 }),
+      shop.call("add slices", { order: 1, cake: 1, slices: 1 }),
     ).toMatchObject(refusal("Order 1 has already been placed."));
 
     expect(
-      shop.call("add_slices", { order: 4, cake: 99, slices: 1 }),
+      shop.call("add slices", { order: 4, cake: 99, slices: 1 }),
     ).toMatchObject(refusal("There's no cake 99."));
 
     expect(shop.call("checkout", { order: 4 })).toMatchObject(
@@ -160,11 +160,11 @@ describe("the starter workspace", () => {
   it("refuses a checkout when someone else bought the cake first, saving nothing", () => {
     const shop = openShop();
 
-    shop.call("start_order", { name: "Sam", email: "sam@example.com" });
-    shop.call("start_order", { name: "Ada", email: "ada@example.com" });
-    shop.call("add_slices", { order: 4, cake: 2, slices: 1 });
-    shop.call("add_slices", { order: 4, cake: 4, slices: 3 });
-    shop.call("add_slices", { order: 5, cake: 4, slices: 2 });
+    shop.call("start order", { name: "Sam", email: "sam@example.com" });
+    shop.call("start order", { name: "Ada", email: "ada@example.com" });
+    shop.call("add slices", { order: 4, cake: 2, slices: 1 });
+    shop.call("add slices", { order: 4, cake: 4, slices: 3 });
+    shop.call("add slices", { order: 5, cake: 4, slices: 2 });
 
     expect(shop.call("checkout", { order: 5 })).toMatchObject({ ok: true });
 

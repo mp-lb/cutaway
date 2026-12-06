@@ -117,14 +117,14 @@ describe("compileWorkspace", () => {
   it("reports invalid and duplicate names", () => {
     const result = compileWorkspace(
       workspace([
-        procedure("my procedure", "x: text, x: text, 2y: text"),
+        procedure("my-procedure", "x: text, x: text, 2y: text"),
         procedure("same", ""),
         procedure("same", ""),
       ]),
     );
 
     expect(messages(result)).toEqual([
-      expect.stringContaining('"my procedure" isn\'t a valid procedure name'),
+      expect.stringContaining('"my-procedure" isn\'t a valid procedure name'),
       expect.stringContaining('"2y" isn\'t a valid input name'),
       "Two inputs have the same name.",
       'Another procedure is already called "same".',

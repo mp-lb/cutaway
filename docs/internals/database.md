@@ -13,7 +13,7 @@ The example database is a cake shop. See [Cake shop example](cake-shop.md).
 
 The model is deliberately small and literal, like DDL without the syntax:
 
-- **Tables** have a name and columns. Names are lowercase identifiers (`cake_items`).
+- **Tables** have a name and columns. Names are plain words, like `cake items`: letters and numbers with single spaces, starting with a letter. The same rule covers columns, saved queries, procedures and inputs (`isValidName`). The SQL view writes them in code style (`cake_items`).
 - **Every table gets an automatic `id`**: a number starting at 1. Ids are never reused, even after a delete.
 - **Columns** are `number`, `text`, `boolean` (shown as true/false) or a **link** to another table. A link is a foreign key: it holds the id of a row in that table.
 - Each column can be **required** (no empty values) and **unique**.
@@ -56,13 +56,13 @@ A query is JSON, like a block program. It starts from one table, joins others, a
   "from": "cakes",
   "joins": [
     {
-      "table": "cake_items",
-      "via": { "table": "cake_items", "column": "cake" }
+      "table": "cake items",
+      "via": { "table": "cake items", "column": "cake" }
     }
   ],
   "filters": [
     {
-      "table": "cake_items",
+      "table": "cake items",
       "column": "id",
       "operator": "empty",
       "value": null

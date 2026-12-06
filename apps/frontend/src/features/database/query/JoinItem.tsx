@@ -2,7 +2,7 @@ import type { QueryJoin, Schema } from "@mp-lb/cutaway-core";
 import { XIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { tableColourFor } from "../canvas/tableColourFor";
-import { columnKey } from "./columnKey";
+import { columnLabel } from "./columnLabel";
 
 type JoinItemProps = {
   schema: Schema;
@@ -21,9 +21,9 @@ export function JoinItem({ schema, join, problem, onRemove }: JoinItemProps) {
           className="size-2.5 shrink-0 rounded-full"
           style={{ background: tableColourFor(schema, join.table) }}
         />
-        <span className="font-mono font-medium">{join.table}</span>
+        <span className="font-medium">{join.table}</span>
         <span className="text-muted-foreground">through</span>
-        <span className="font-mono">{columnKey(join.via)}</span>
+        <span>{columnLabel(join.via)}</span>
         <Button
           aria-label={`Remove join ${join.table}`}
           className="ml-auto"

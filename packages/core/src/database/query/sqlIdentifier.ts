@@ -1,3 +1,5 @@
+import { snakeCase } from "./snakeCase";
+
 const reserved = new Set([
   "all",
   "and",
@@ -37,6 +39,12 @@ const reserved = new Set([
   "where",
 ]);
 
-/** A table or column name for SQL, quoted when it's a reserved word. */
-export const sqlIdentifier = (name: string): string =>
-  reserved.has(name) ? `"${name}"` : name;
+/**
+ * A table or column name for SQL, in code style ("cake items" → cake_items),
+ * quoted when it's a reserved word.
+ */
+export const sqlIdentifier = (name: string): string => {
+  const code = snakeCase(name);
+
+  return reserved.has(code) ? `"${code}"` : code;
+};
