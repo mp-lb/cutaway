@@ -1,23 +1,30 @@
-import * as Blockly from "blockly";
-import { starterWorkspace } from "@mp-lb/cutaway-core";
-import { stackTopBlocks } from "./stackTopBlocks";
+import type * as Blockly from "blockly";
+import {
+  starterWorkspace,
+  type SerializedWorkspace,
+} from "@mp-lb/cutaway-core";
+import { appendGradually } from "./appendGradually";
 
-const loadStarter = (workspace: Blockly.WorkspaceSvg) => {
-  workspace.clear();
-  Blockly.serialization.workspaces.load(starterWorkspace, workspace);
-  stackTopBlocks(workspace);
-};
-
-/** Loads saved blocks, falling back to the example if they can't be read. */
-export const loadWorkspace = (
+/**
+ * Loads saved blocks, falling back to the example if they can't be read.
+ * Blocks appear gradually; resolves to false if `cancelled` cut it short.
+ */
+export const loadWorkspace = async (
   workspace: Blockly.WorkspaceSvg,
   state: object | undefined,
-) => {
-  if (!state) return loadStarter(workspace);
+  cancelled: () => boolean,
+): Promise<boolean> => {
+  const loadStarter = () =>
+    appendGradually(workspace, starterWorkspace, { stack: true, cancelled });
+
+  if (!state) return loadStarter();
 
   try {
-    Blockly.serialization.workspaces.load(state, workspace);
+    return await appendGradually(workspace, state as SerializedWorkspace, {
+      stack: false,
+      cancelled,
+    });
   } catch {
-    loadStarter(workspace);
+    return loadStarter();
   }
 };

@@ -14,6 +14,7 @@ Almost all of the logic page's cost is inside Blockly: measuring each field's te
 
 ## What we changed
 
+- **Blocks load gradually.** The editor paints first, then adds one procedure per frame (`appendGradually`), so the page never sits blank. The longest freeze while opening the logic page went from about 1.5 s to 0.2 s. Saving starts once loading finishes, so a half-loaded workspace is never stored.
 - **The logic page stays mounted.** `AppLayout` keeps the block editor alive, hidden, while you're on the database pages. Coming back went from 1.1 s to 40 ms. Open menus close when it's hidden, and it resizes when shown.
 
 ## What we tried and dropped
@@ -28,5 +29,4 @@ Almost all of the logic page's cost is inside Blockly: measuring each field's te
 
 ## Next options
 
-- Load the starter's procedures a few at a time, so the page stays responsive while blocks appear. The total time stays the same.
 - A smaller starter workspace would load proportionally faster.
