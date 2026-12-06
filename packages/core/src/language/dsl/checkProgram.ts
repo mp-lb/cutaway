@@ -1,29 +1,29 @@
-import { checkEndpoint } from "./checkEndpoint";
-import type { Endpoint } from "./Endpoint";
+import { checkProcedure } from "./checkProcedure";
+import type { Procedure } from "./Procedure";
 import type { Problem } from "./Problem";
 import type { Program } from "./Program";
 
-export type EndpointCheck = {
-  endpoint: Endpoint;
+export type ProcedureCheck = {
+  procedure: Procedure;
   problems: Problem[];
 };
 
-/** Checks every endpoint, including that no two share a name. */
-export const checkProgram = (program: Program): EndpointCheck[] => {
+/** Checks every procedure, including that no two share a name. */
+export const checkProgram = (program: Program): ProcedureCheck[] => {
   const seen = new Set<string>();
 
-  return program.endpoints.map((endpoint) => {
-    const problems = checkEndpoint(endpoint);
+  return program.procedures.map((procedure) => {
+    const problems = checkProcedure(procedure);
 
-    if (seen.has(endpoint.name)) {
+    if (seen.has(procedure.name)) {
       problems.push({
-        nodeId: endpoint.id,
-        message: `Another endpoint is already called "${endpoint.name}".`,
+        nodeId: procedure.id,
+        message: `Another procedure is already called "${procedure.name}".`,
       });
     }
 
-    seen.add(endpoint.name);
+    seen.add(procedure.name);
 
-    return { endpoint, problems };
+    return { procedure, problems };
   });
 };

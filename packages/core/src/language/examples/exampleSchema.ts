@@ -2,7 +2,7 @@ import { z } from "zod";
 import { valueSchema } from "../values/valueSchema";
 
 const expectedCall = z.strictObject({
-  endpoint: z.string(),
+  procedure: z.string(),
   input: z.record(z.string(), z.unknown()),
   /** The value the call should return. */
   returns: valueSchema.optional(),

@@ -1,7 +1,7 @@
 {
   "description": "Equality never converts types, and compares lists item by item.",
   "program": {
-    "endpoints": [
+    "procedures": [
       {
         "name": "numberEqualsText",
         "inputs": [],
@@ -87,12 +87,12 @@
   },
   "calls": [
     {
-      "endpoint": "numberEqualsText",
+      "procedure": "numberEqualsText",
       "input": {},
       "returns": false
     },
     {
-      "endpoint": "listsEqual",
+      "procedure": "listsEqual",
       "input": {
         "a": [1, [2, "x"]],
         "b": [1, [2, "x"]]
@@ -100,7 +100,7 @@
       "returns": true
     },
     {
-      "endpoint": "listsEqual",
+      "procedure": "listsEqual",
       "input": {
         "a": [1, 2],
         "b": [2, 1]
@@ -108,7 +108,7 @@
       "returns": false
     },
     {
-      "endpoint": "listsEqual",
+      "procedure": "listsEqual",
       "input": {
         "a": [1],
         "b": [1, 1]
@@ -116,7 +116,7 @@
       "returns": false
     },
     {
-      "endpoint": "listsEqual",
+      "procedure": "listsEqual",
       "input": {
         "a": [],
         "b": []
@@ -124,7 +124,7 @@
       "returns": true
     },
     {
-      "endpoint": "booleansEqual",
+      "procedure": "booleansEqual",
       "input": {
         "a": true,
         "b": true
@@ -132,7 +132,7 @@
       "returns": true
     },
     {
-      "endpoint": "booleansEqual",
+      "procedure": "booleansEqual",
       "input": {
         "a": true,
         "b": false

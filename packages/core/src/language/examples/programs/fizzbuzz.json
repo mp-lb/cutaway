@@ -1,7 +1,7 @@
 {
   "description": "Else-if chains, for one number and for a whole list.",
   "program": {
-    "endpoints": [
+    "procedures": [
       {
         "name": "fizzbuzz",
         "inputs": [
@@ -295,42 +295,42 @@
   },
   "calls": [
     {
-      "endpoint": "fizzbuzz",
+      "procedure": "fizzbuzz",
       "input": {
         "n": 15
       },
       "returns": "FizzBuzz"
     },
     {
-      "endpoint": "fizzbuzz",
+      "procedure": "fizzbuzz",
       "input": {
         "n": 9
       },
       "returns": "Fizz"
     },
     {
-      "endpoint": "fizzbuzz",
+      "procedure": "fizzbuzz",
       "input": {
         "n": 10
       },
       "returns": "Buzz"
     },
     {
-      "endpoint": "fizzbuzz",
+      "procedure": "fizzbuzz",
       "input": {
         "n": 7
       },
       "returns": "7"
     },
     {
-      "endpoint": "fizzbuzzList",
+      "procedure": "fizzbuzzList",
       "input": {
         "n": 5
       },
       "returns": ["1", "2", "Fizz", "4", "Buzz"]
     },
     {
-      "endpoint": "fizzbuzzList",
+      "procedure": "fizzbuzzList",
       "input": {
         "n": 15
       },

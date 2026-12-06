@@ -1,7 +1,7 @@
 {
   "description": "Every input type, passed straight through.",
   "program": {
-    "endpoints": [
+    "procedures": [
       {
         "name": "echoNumber",
         "inputs": [
@@ -91,49 +91,49 @@
   },
   "calls": [
     {
-      "endpoint": "echoNumber",
+      "procedure": "echoNumber",
       "input": {
         "value": -0.5
       },
       "returns": -0.5
     },
     {
-      "endpoint": "echoText",
+      "procedure": "echoText",
       "input": {
         "value": "with \"quotes\""
       },
       "returns": "with \"quotes\""
     },
     {
-      "endpoint": "echoBoolean",
+      "procedure": "echoBoolean",
       "input": {
         "value": false
       },
       "returns": false
     },
     {
-      "endpoint": "echoList",
+      "procedure": "echoList",
       "input": {
         "value": [null, [true, "x", 1]]
       },
       "returns": [null, [true, "x", 1]]
     },
     {
-      "endpoint": "echoList",
+      "procedure": "echoList",
       "input": {
         "value": "[1]"
       },
       "error": "Input \"value\" must be a list."
     },
     {
-      "endpoint": "echoBoolean",
+      "procedure": "echoBoolean",
       "input": {
         "value": 0
       },
       "error": "Input \"value\" must be true or false."
     },
     {
-      "endpoint": "noInputs",
+      "procedure": "noInputs",
       "input": {
         "ignored": 1
       },

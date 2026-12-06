@@ -1,7 +1,7 @@
 {
   "description": "The program new visitors see. The starter test checks the default blocks compile to exactly this.",
   "program": {
-    "endpoints": [
+    "procedures": [
       {
         "name": "orderTotal",
         "inputs": [
@@ -147,7 +147,7 @@
   },
   "calls": [
     {
-      "endpoint": "orderTotal",
+      "procedure": "orderTotal",
       "input": {
         "price": 30,
         "quantity": 5
@@ -156,7 +156,7 @@
       "logs": ["Big order, 10% off"]
     },
     {
-      "endpoint": "orderTotal",
+      "procedure": "orderTotal",
       "input": {
         "price": 10,
         "quantity": 2
@@ -165,7 +165,7 @@
       "logs": []
     },
     {
-      "endpoint": "orderTotal",
+      "procedure": "orderTotal",
       "input": {
         "price": 50,
         "quantity": 2
@@ -174,7 +174,7 @@
       "logs": []
     },
     {
-      "endpoint": "orderTotal",
+      "procedure": "orderTotal",
       "input": {
         "price": "30",
         "quantity": 5
@@ -182,35 +182,35 @@
       "error": "Input \"price\" must be a number."
     },
     {
-      "endpoint": "orderTotal",
+      "procedure": "orderTotal",
       "input": {
         "price": 30
       },
       "error": "Input \"quantity\" must be a number."
     },
     {
-      "endpoint": "countTo",
+      "procedure": "countTo",
       "input": {
         "n": 5
       },
       "returns": [1, 2, 3, 4, 5]
     },
     {
-      "endpoint": "countTo",
+      "procedure": "countTo",
       "input": {
         "n": 0
       },
       "returns": []
     },
     {
-      "endpoint": "countTo",
+      "procedure": "countTo",
       "input": {
         "n": -3
       },
       "returns": []
     },
     {
-      "endpoint": "countTo",
+      "procedure": "countTo",
       "input": {
         "n": 2.7
       },

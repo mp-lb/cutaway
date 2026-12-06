@@ -1,7 +1,7 @@
 {
   "description": "Lists inside lists, looped over with nested for-each.",
   "program": {
-    "endpoints": [
+    "procedures": [
       {
         "name": "gridSum",
         "inputs": [
@@ -100,7 +100,7 @@
   },
   "calls": [
     {
-      "endpoint": "gridSum",
+      "procedure": "gridSum",
       "input": {
         "grid": [
           [1, 2],
@@ -110,28 +110,28 @@
       "returns": 10
     },
     {
-      "endpoint": "gridSum",
+      "procedure": "gridSum",
       "input": {
         "grid": []
       },
       "returns": 0
     },
     {
-      "endpoint": "gridSum",
+      "procedure": "gridSum",
       "input": {
         "grid": [[1], [2, [3]]]
       },
       "error": "\"change by\" needs a number, but got a list."
     },
     {
-      "endpoint": "gridSum",
+      "procedure": "gridSum",
       "input": {
         "grid": [1]
       },
       "error": "\"for each\" needs a list, but got a number."
     },
     {
-      "endpoint": "cell",
+      "procedure": "cell",
       "input": {
         "grid": [
           [1, 2],

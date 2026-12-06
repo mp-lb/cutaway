@@ -1,7 +1,7 @@
 {
   "description": "Rounding to whole numbers.",
   "program": {
-    "endpoints": [
+    "procedures": [
       {
         "name": "roundIt",
         "inputs": [
@@ -72,49 +72,49 @@
   },
   "calls": [
     {
-      "endpoint": "roundIt",
+      "procedure": "roundIt",
       "input": {
         "n": 2.5
       },
       "returns": 3
     },
     {
-      "endpoint": "roundIt",
+      "procedure": "roundIt",
       "input": {
         "n": 2.4
       },
       "returns": 2
     },
     {
-      "endpoint": "roundIt",
+      "procedure": "roundIt",
       "input": {
         "n": -2.5
       },
       "returns": -2
     },
     {
-      "endpoint": "roundUp",
+      "procedure": "roundUp",
       "input": {
         "n": 2.1
       },
       "returns": 3
     },
     {
-      "endpoint": "roundUp",
+      "procedure": "roundUp",
       "input": {
         "n": -2.1
       },
       "returns": -2
     },
     {
-      "endpoint": "roundDown",
+      "procedure": "roundDown",
       "input": {
         "n": 2.9
       },
       "returns": 2
     },
     {
-      "endpoint": "roundDown",
+      "procedure": "roundDown",
       "input": {
         "n": -2.1
       },

@@ -1,7 +1,7 @@
 {
   "description": "Keeping two running values.",
   "program": {
-    "endpoints": [
+    "procedures": [
       {
         "name": "fibonacci",
         "inputs": [
@@ -81,35 +81,35 @@
   },
   "calls": [
     {
-      "endpoint": "fibonacci",
+      "procedure": "fibonacci",
       "input": {
         "n": 0
       },
       "returns": 0
     },
     {
-      "endpoint": "fibonacci",
+      "procedure": "fibonacci",
       "input": {
         "n": 1
       },
       "returns": 1
     },
     {
-      "endpoint": "fibonacci",
+      "procedure": "fibonacci",
       "input": {
         "n": 2
       },
       "returns": 1
     },
     {
-      "endpoint": "fibonacci",
+      "procedure": "fibonacci",
       "input": {
         "n": 10
       },
       "returns": 55
     },
     {
-      "endpoint": "fibonacci",
+      "procedure": "fibonacci",
       "input": {
         "n": 30
       },

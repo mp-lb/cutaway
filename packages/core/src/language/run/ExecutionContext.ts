@@ -2,7 +2,7 @@ import type { Value } from "../values/Value";
 import type { LogEntry } from "./LogEntry";
 import type { RunLimits } from "./RunLimits";
 
-/** Everything one call of an endpoint reads and changes while it runs. */
+/** Everything one call of a procedure reads and changes while it runs. */
 export type ExecutionContext = {
   inputs: Map<string, Value>;
   /** Variables start empty for every call. Use the database to keep data. */

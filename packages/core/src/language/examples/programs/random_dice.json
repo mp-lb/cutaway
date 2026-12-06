@@ -1,7 +1,7 @@
 {
   "description": "Random whole numbers, made repeatable by fixing the random source.",
   "program": {
-    "endpoints": [
+    "procedures": [
       {
         "name": "roll",
         "inputs": [],
@@ -75,31 +75,31 @@
   },
   "calls": [
     {
-      "endpoint": "roll",
+      "procedure": "roll",
       "input": {},
       "returns": 1,
       "random": 0
     },
     {
-      "endpoint": "roll",
+      "procedure": "roll",
       "input": {},
       "returns": 4,
       "random": 0.5
     },
     {
-      "endpoint": "roll",
+      "procedure": "roll",
       "input": {},
       "returns": 6,
       "random": 0.999
     },
     {
-      "endpoint": "backwards",
+      "procedure": "backwards",
       "input": {},
       "returns": 1,
       "random": 0
     },
     {
-      "endpoint": "between",
+      "procedure": "between",
       "input": {
         "low": 1.5,
         "high": 3.5
@@ -108,7 +108,7 @@
       "random": 0
     },
     {
-      "endpoint": "between",
+      "procedure": "between",
       "input": {
         "low": 1.5,
         "high": 3.5

@@ -1,10 +1,10 @@
 import { checkProgram } from "../dsl/checkProgram";
 import type { CompileResult } from "./CompileResult";
 import type { SerializedWorkspace } from "./SerializedWorkspace";
-import { compileEndpoint } from "./compileEndpoint";
+import { compileProcedure } from "./compileProcedure";
 
 /**
- * Compiles a Blockly workspace into a DSL program. Only endpoint blocks and
+ * Compiles a Blockly workspace into a DSL program. Only procedure blocks and
  * the blocks inside them count; loose blocks elsewhere on the canvas are
  * ignored.
  */
@@ -16,19 +16,19 @@ export const compileWorkspace = (
   );
 
   const compiled = (workspace.blocks?.blocks ?? [])
-    .filter((block) => block.type === "cutaway_endpoint")
-    .map((block) => compileEndpoint(block, variableNames));
+    .filter((block) => block.type === "cutaway_procedure")
+    .map((block) => compileProcedure(block, variableNames));
 
   const checks = checkProgram({
-    endpoints: compiled.map(({ endpoint }) => endpoint),
+    procedures: compiled.map(({ procedure }) => procedure),
   });
 
-  const result: CompileResult = { program: { endpoints: [] }, problems: [] };
+  const result: CompileResult = { program: { procedures: [] }, problems: [] };
 
-  checks.forEach(({ endpoint, problems }, index) => {
+  checks.forEach(({ procedure, problems }, index) => {
     const allProblems = [...(compiled[index]?.problems ?? []), ...problems];
 
-    if (allProblems.length === 0) result.program.endpoints.push(endpoint);
+    if (allProblems.length === 0) result.program.procedures.push(procedure);
     result.problems.push(...allProblems);
   });
 

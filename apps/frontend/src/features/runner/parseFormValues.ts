@@ -1,4 +1,8 @@
-import { parseFormValue, type Endpoint, type Value } from "@mp-lb/cutaway-core";
+import {
+  parseFormValue,
+  type Procedure,
+  type Value,
+} from "@mp-lb/cutaway-core";
 
 type ParsedForm =
   | { ok: true; args: Record<string, Value> }
@@ -6,13 +10,13 @@ type ParsedForm =
 
 /** Converts every form field to its input's type, collecting any errors. */
 export const parseFormValues = (
-  endpoint: Endpoint,
+  procedure: Procedure,
   values: Record<string, string>,
 ): ParsedForm => {
   const args: Record<string, Value> = {};
   const errors: Record<string, string> = {};
 
-  for (const { name, type } of endpoint.inputs) {
+  for (const { name, type } of procedure.inputs) {
     const parsed = parseFormValue(name, values[name] ?? "", type);
 
     if (parsed.ok) args[name] = parsed.value;

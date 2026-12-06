@@ -1,7 +1,7 @@
 {
   "description": "Mixing types is an error with a hint, never a silent conversion.",
   "program": {
-    "endpoints": [
+    "procedures": [
       {
         "name": "addTextToNumber",
         "inputs": [],
@@ -172,42 +172,42 @@
   },
   "calls": [
     {
-      "endpoint": "addTextToNumber",
+      "procedure": "addTextToNumber",
       "input": {},
       "error": "Can't add text and a number. To combine text, use the \"join\" block."
     },
     {
-      "endpoint": "ifNumber",
+      "procedure": "ifNumber",
       "input": {},
       "error": "\"if\" needs true or false, but got a number."
     },
     {
-      "endpoint": "whileText",
+      "procedure": "whileText",
       "input": {},
       "error": "\"repeat while\" needs true or false, but got text."
     },
     {
-      "endpoint": "repeatText",
+      "procedure": "repeatText",
       "input": {},
       "error": "\"repeat\" needs a number, but got text."
     },
     {
-      "endpoint": "changeText",
+      "procedure": "changeText",
       "input": {},
       "error": "Changing \"x\" needs a number, but got text."
     },
     {
-      "endpoint": "roundText",
+      "procedure": "roundText",
       "input": {},
       "error": "Rounding needs a number, but got text."
     },
     {
-      "endpoint": "andNumber",
+      "procedure": "andNumber",
       "input": {},
       "error": "\"and\" needs true or false, but got a number."
     },
     {
-      "endpoint": "multiplyList",
+      "procedure": "multiplyList",
       "input": {},
       "error": "This calculation needs a number, but got a list."
     }

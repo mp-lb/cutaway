@@ -1,7 +1,7 @@
 {
   "description": "Counting and keeping the items that match a condition.",
   "program": {
-    "endpoints": [
+    "procedures": [
       {
         "name": "countEvens",
         "inputs": [
@@ -153,28 +153,28 @@
   },
   "calls": [
     {
-      "endpoint": "countEvens",
+      "procedure": "countEvens",
       "input": {
         "numbers": [1, 2, 3, 4, 6]
       },
       "returns": 3
     },
     {
-      "endpoint": "countEvens",
+      "procedure": "countEvens",
       "input": {
         "numbers": []
       },
       "returns": 0
     },
     {
-      "endpoint": "keepEvens",
+      "procedure": "keepEvens",
       "input": {
         "numbers": [1, 2, 3, 4]
       },
       "returns": [2, 4]
     },
     {
-      "endpoint": "keepEvens",
+      "procedure": "keepEvens",
       "input": {
         "numbers": [1, 3]
       },

@@ -1,5 +1,5 @@
 import {
-  runEndpoint,
+  runProcedure,
   type CompileResult,
   type RunResult,
 } from "@mp-lb/cutaway-core";
@@ -7,8 +7,8 @@ import { PlayIcon } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { EndpointInputs } from "./EndpointInputs";
-import { EndpointPicker } from "./EndpointPicker";
+import { ProcedureInputs } from "./ProcedureInputs";
+import { ProcedurePicker } from "./ProcedurePicker";
 import { ProblemList } from "./ProblemList";
 import { ProgramJson } from "./ProgramJson";
 import { RunResultView } from "./RunResultView";
@@ -23,7 +23,7 @@ type RunPanelProps = {
 
 type FieldValues = Record<string, Record<string, string>>;
 
-/** Calls an endpoint with values typed into a form, like a client would. */
+/** Calls a procedure with values typed into a form, like a client would. */
 export function RunPanel({
   compiled,
   result,
@@ -35,23 +35,23 @@ export function RunPanel({
   const [values, setValues] = useState<FieldValues>({});
   const [errors, setErrors] = useState<FieldValues>({});
 
-  const endpoint =
-    program.endpoints.find(({ name }) => name === selected) ??
-    program.endpoints[0];
+  const procedure =
+    program.procedures.find(({ name }) => name === selected) ??
+    program.procedures[0];
 
-  const endpointValues = endpoint ? (values[endpoint.name] ?? {}) : {};
+  const procedureValues = procedure ? (values[procedure.name] ?? {}) : {};
 
   const run = () => {
-    if (!endpoint) return;
+    if (!procedure) return;
 
-    const parsed = parseFormValues(endpoint, endpointValues);
+    const parsed = parseFormValues(procedure, procedureValues);
 
     setErrors((current) => ({
       ...current,
-      [endpoint.name]: parsed.ok ? {} : parsed.errors,
+      [procedure.name]: parsed.ok ? {} : parsed.errors,
     }));
 
-    if (parsed.ok) onResult(runEndpoint(program, endpoint.name, parsed.args));
+    if (parsed.ok) onResult(runProcedure(program, procedure.name, parsed.args));
   };
 
   return (
@@ -59,11 +59,11 @@ export function RunPanel({
       <div className="grid gap-1">
         <h2 className="font-heading text-base font-medium">Try it</h2>
         <p className="text-sm text-muted-foreground">
-          Call an endpoint the way a client would.
+          Call a procedure the way a client would.
         </p>
       </div>
       <ProblemList onShowBlock={onShowBlock} problems={problems} />
-      {endpoint ? (
+      {procedure ? (
         <form
           className="grid gap-4"
           onSubmit={(event) => {
@@ -71,21 +71,24 @@ export function RunPanel({
             run();
           }}
         >
-          <EndpointPicker
-            endpoints={program.endpoints}
+          <ProcedurePicker
+            procedures={program.procedures}
             onSelect={setSelected}
-            selected={endpoint.name}
+            selected={procedure.name}
           />
-          <EndpointInputs
-            errors={errors[endpoint.name] ?? {}}
-            inputs={endpoint.inputs}
+          <ProcedureInputs
+            errors={errors[procedure.name] ?? {}}
+            inputs={procedure.inputs}
             onChange={(input, value) =>
               setValues((current) => ({
                 ...current,
-                [endpoint.name]: { ...current[endpoint.name], [input]: value },
+                [procedure.name]: {
+                  ...current[procedure.name],
+                  [input]: value,
+                },
               }))
             }
-            values={endpointValues}
+            values={procedureValues}
           />
           <Button className="justify-self-start" type="submit">
             <PlayIcon />
@@ -94,7 +97,7 @@ export function RunPanel({
         </form>
       ) : (
         <p className="text-sm text-muted-foreground">
-          Drag a “when … is called” block from Endpoints to make something to
+          Drag a “when … is called” block from Procedures to make something to
           call.
         </p>
       )}

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { parseProgram } from "../dsl/parseProgram";
 import {
   boolean,
-  endpoint,
+  procedure,
   ifElse,
   input,
   log,
@@ -19,15 +19,15 @@ const messages = (result: ReturnType<typeof compileWorkspace>) =>
   result.problems.map(({ message }) => message);
 
 describe("compileWorkspace", () => {
-  it("turns an endpoint block into DSL, keeping block ids on nodes", () => {
+  it("turns a procedure block into DSL, keeping block ids on nodes", () => {
     const sum = math(input("a"), "+", input("b"));
 
     const result = compileWorkspace(
-      workspace([endpoint("add", "a: number, b: number", returns(sum, "r"))]),
+      workspace([procedure("add", "a: number, b: number", returns(sum, "r"))]),
     );
 
     expect(result.problems).toEqual([]);
-    expect(result.program.endpoints).toEqual([
+    expect(result.program.procedures).toEqual([
       {
         id: expect.any(String),
         name: "add",
@@ -52,21 +52,21 @@ describe("compileWorkspace", () => {
     ]);
   });
 
-  it("ignores loose blocks outside endpoints", () => {
+  it("ignores loose blocks outside procedures", () => {
     const result = compileWorkspace(
-      workspace([log(text("loose")), endpoint("ping", "")]),
+      workspace([log(text("loose")), procedure("ping", "")]),
     );
 
     expect(result.problems).toEqual([]);
-    expect(result.program.endpoints.map(({ name }) => name)).toEqual(["ping"]);
+    expect(result.program.procedures.map(({ name }) => name)).toEqual(["ping"]);
   });
 
   it("reports an empty slot on the block that has it", () => {
     const result = compileWorkspace(
-      workspace([endpoint("broken", "", returns(undefined, "the-return"))]),
+      workspace([procedure("broken", "", returns(undefined, "the-return"))]),
     );
 
-    expect(result.program.endpoints).toEqual([]);
+    expect(result.program.procedures).toEqual([]);
     expect(result.problems).toEqual([
       { nodeId: "the-return", message: 'The "value" slot is empty.' },
     ]);
@@ -74,7 +74,7 @@ describe("compileWorkspace", () => {
 
   it("requires every input to have a known type", () => {
     const result = compileWorkspace(
-      workspace([endpoint("e", "price, note: words")]),
+      workspace([procedure("e", "price, note: words")]),
     );
 
     expect(messages(result)).toEqual([
@@ -84,28 +84,31 @@ describe("compileWorkspace", () => {
   });
 
   it("accepts input types in any case", () => {
-    const result = compileWorkspace(workspace([endpoint("e", "n: Number")]));
+    const result = compileWorkspace(workspace([procedure("e", "n: Number")]));
 
-    expect(result.program.endpoints[0]?.inputs).toEqual([
+    expect(result.program.procedures[0]?.inputs).toEqual([
       { name: "n", type: "number" },
     ]);
   });
 
-  it("reports inputs the endpoint doesn't declare, on the input block", () => {
+  it("reports inputs the procedure doesn't declare, on the input block", () => {
     const typo = input("nmae");
 
     const result = compileWorkspace(
-      workspace([endpoint("greet", "name: text", returns(typo))]),
+      workspace([procedure("greet", "name: text", returns(typo))]),
     );
 
     expect(result.problems).toEqual([
-      { nodeId: typo.id, message: 'This endpoint has no input called "nmae".' },
+      {
+        nodeId: typo.id,
+        message: 'This procedure has no input called "nmae".',
+      },
     ]);
   });
 
   it("reports a variable block with no variable chosen", () => {
     const result = compileWorkspace(
-      workspace([endpoint("e", "", set("missing", number(1)))]),
+      workspace([procedure("e", "", set("missing", number(1)))]),
     );
 
     expect(messages(result)).toEqual(["Choose a variable for this block."]);
@@ -114,38 +117,38 @@ describe("compileWorkspace", () => {
   it("reports invalid and duplicate names", () => {
     const result = compileWorkspace(
       workspace([
-        endpoint("my endpoint", "x: text, x: text, 2y: text"),
-        endpoint("same", ""),
-        endpoint("same", ""),
+        procedure("my procedure", "x: text, x: text, 2y: text"),
+        procedure("same", ""),
+        procedure("same", ""),
       ]),
     );
 
     expect(messages(result)).toEqual([
-      expect.stringContaining('"my endpoint" isn\'t a valid endpoint name'),
+      expect.stringContaining('"my procedure" isn\'t a valid procedure name'),
       expect.stringContaining('"2y" isn\'t a valid input name'),
       "Two inputs have the same name.",
-      'Another endpoint is already called "same".',
+      'Another procedure is already called "same".',
     ]);
 
-    expect(result.program.endpoints.map(({ name }) => name)).toEqual(["same"]);
+    expect(result.program.procedures.map(({ name }) => name)).toEqual(["same"]);
   });
 
-  it("keeps working endpoints when another has problems", () => {
+  it("keeps working procedures when another has problems", () => {
     const result = compileWorkspace(
       workspace([
-        endpoint("good", "", returns(number(1))),
-        endpoint("bad", "", returns()),
+        procedure("good", "", returns(number(1))),
+        procedure("bad", "", returns()),
       ]),
     );
 
-    expect(result.program.endpoints.map(({ name }) => name)).toEqual(["good"]);
+    expect(result.program.procedures.map(({ name }) => name)).toEqual(["good"]);
     expect(result.problems).toHaveLength(1);
   });
 
   it("compiles else-if and else branches", () => {
     const result = compileWorkspace(
       workspace([
-        endpoint(
+        procedure(
           "pick",
           "",
           ifElse(
@@ -159,7 +162,7 @@ describe("compileWorkspace", () => {
       ]),
     );
 
-    expect(result.program.endpoints[0]?.body[0]).toMatchObject({
+    expect(result.program.procedures[0]?.body[0]).toMatchObject({
       kind: "if",
       branches: [
         { condition: { kind: "literal", value: false } },
@@ -171,7 +174,7 @@ describe("compileWorkspace", () => {
 
   it("reports blocks Cutaway doesn't know", () => {
     const result = compileWorkspace(
-      workspace([endpoint("e", "", { type: "mystery_block", id: "m" })]),
+      workspace([procedure("e", "", { type: "mystery_block", id: "m" })]),
     );
 
     expect(result.problems).toEqual([
@@ -181,7 +184,7 @@ describe("compileWorkspace", () => {
 
   it("produces a program that passes DSL validation", () => {
     const result = compileWorkspace(
-      workspace([endpoint("add", "a: number", returns(input("a")))]),
+      workspace([procedure("add", "a: number", returns(input("a")))]),
     );
 
     expect(parseProgram(JSON.parse(JSON.stringify(result.program)))).toEqual({

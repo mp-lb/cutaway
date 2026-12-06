@@ -15,7 +15,7 @@ import { writeStoredWorkspace } from "@/features/editor/writeStoredWorkspace";
 import { RunPanel } from "@/features/runner/RunPanel";
 import { buildMarkers } from "./buildMarkers";
 
-/** The logic page: the block editor beside a panel for calling its endpoints. */
+/** The logic page: the block editor beside a panel for calling its procedures. */
 export function LogicPage() {
   const editorRef = useRef<BlockEditorHandle>(null);
   const [initialState, setInitialState] = useState(readStoredWorkspace);

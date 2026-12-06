@@ -1,7 +1,7 @@
 {
   "description": "List positions start at 1 and must be whole numbers inside the list.",
   "program": {
-    "endpoints": [
+    "procedures": [
       {
         "name": "itemAt",
         "inputs": [
@@ -55,7 +55,7 @@
   },
   "calls": [
     {
-      "endpoint": "itemAt",
+      "procedure": "itemAt",
       "input": {
         "items": ["a", "b"],
         "position": 1
@@ -63,7 +63,7 @@
       "returns": "a"
     },
     {
-      "endpoint": "itemAt",
+      "procedure": "itemAt",
       "input": {
         "items": ["a", "b"],
         "position": 2
@@ -71,7 +71,7 @@
       "returns": "b"
     },
     {
-      "endpoint": "itemAt",
+      "procedure": "itemAt",
       "input": {
         "items": ["a", "b"],
         "position": 0
@@ -79,7 +79,7 @@
       "error": "There's no item 0 in a list of 2 items. The first item is item 1."
     },
     {
-      "endpoint": "itemAt",
+      "procedure": "itemAt",
       "input": {
         "items": ["a", "b"],
         "position": 3
@@ -87,7 +87,7 @@
       "error": "There's no item 3 in a list of 2 items."
     },
     {
-      "endpoint": "itemAt",
+      "procedure": "itemAt",
       "input": {
         "items": ["a", "b"],
         "position": 1.5
@@ -95,7 +95,7 @@
       "error": "There's no item 1.5"
     },
     {
-      "endpoint": "itemAt",
+      "procedure": "itemAt",
       "input": {
         "items": [],
         "position": 1
@@ -103,7 +103,7 @@
       "error": "There's no item 1 in a list of 0 items."
     },
     {
-      "endpoint": "itemOfText",
+      "procedure": "itemOfText",
       "input": {},
       "error": "\"item of\" needs a list, but got text."
     }

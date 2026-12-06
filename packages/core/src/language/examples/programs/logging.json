@@ -1,7 +1,7 @@
 {
   "description": "What each kind of value looks like in the log.",
   "program": {
-    "endpoints": [
+    "procedures": [
       {
         "name": "logEverything",
         "inputs": [],
@@ -61,7 +61,7 @@
   },
   "calls": [
     {
-      "endpoint": "logEverything",
+      "procedure": "logEverything",
       "input": {},
       "returns": null,
       "logs": ["1", "2.5", "hi", "true", "null", "[1,\"a\",[false]]", ""]

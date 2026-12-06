@@ -162,8 +162,8 @@ export const forEach = (name: string, list: Block, ...body: Block[]) =>
     inputs: inputs({ LIST: list, DO: stack(...body) }),
   });
 
-export const endpoint = (name: string, inputNames: string, ...body: Block[]) =>
-  block("cutaway_endpoint", {
+export const procedure = (name: string, inputNames: string, ...body: Block[]) =>
+  block("cutaway_procedure", {
     fields: { NAME: name, INPUTS: inputNames },
     inputs: inputs({ BODY: stack(...body) }),
   });

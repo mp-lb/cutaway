@@ -1,7 +1,7 @@
 {
   "description": "Repeat while, counting down from an input.",
   "program": {
-    "endpoints": [
+    "procedures": [
       {
         "name": "countdown",
         "inputs": [
@@ -81,14 +81,14 @@
   },
   "calls": [
     {
-      "endpoint": "countdown",
+      "procedure": "countdown",
       "input": {
         "from": 3
       },
       "returns": [3, 2, 1, "liftoff"]
     },
     {
-      "endpoint": "countdown",
+      "procedure": "countdown",
       "input": {
         "from": 0
       },

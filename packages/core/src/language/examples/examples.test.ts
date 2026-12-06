@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { parseProgram } from "../dsl/parseProgram";
 import type { Program } from "../dsl/Program";
-import { runEndpoint } from "../run/runEndpoint";
+import { runProcedure } from "../run/runProcedure";
 import { describeCall } from "./describeCall";
 import { loadExamples } from "./loadExamples";
 
@@ -28,11 +28,11 @@ describe("examples", () => {
   describe.each(examples)("%s", (_name, example) => {
     const program = parseExampleProgram(example.program);
 
-    it("calls every endpoint at least once", () => {
-      const called = new Set(example.calls.map(({ endpoint }) => endpoint));
+    it("calls every procedure at least once", () => {
+      const called = new Set(example.calls.map(({ procedure }) => procedure));
 
       expect(
-        program.endpoints
+        program.procedures
           .map(({ name }) => name)
           .filter((name) => !called.has(name)),
       ).toEqual([]);
@@ -43,7 +43,7 @@ describe("examples", () => {
       (_label, call) => {
         const random = call.random;
 
-        const result = runEndpoint(program, call.endpoint, call.input, {
+        const result = runProcedure(program, call.procedure, call.input, {
           ...(random === undefined ? {} : { random: () => random }),
         });
 

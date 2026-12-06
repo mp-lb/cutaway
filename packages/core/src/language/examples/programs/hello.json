@@ -1,7 +1,7 @@
 {
   "description": "Joining text with an input.",
   "program": {
-    "endpoints": [
+    "procedures": [
       {
         "name": "greet",
         "inputs": [
@@ -37,21 +37,21 @@
   },
   "calls": [
     {
-      "endpoint": "greet",
+      "procedure": "greet",
       "input": {
         "name": "Ada"
       },
       "returns": "Hello, Ada!"
     },
     {
-      "endpoint": "greet",
+      "procedure": "greet",
       "input": {
         "name": ""
       },
       "returns": "Hello, !"
     },
     {
-      "endpoint": "greet",
+      "procedure": "greet",
       "input": {
         "name": 5
       },

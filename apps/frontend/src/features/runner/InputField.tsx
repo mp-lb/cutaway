@@ -1,4 +1,4 @@
-import type { EndpointInput } from "@mp-lb/cutaway-core";
+import type { ProcedureInput } from "@mp-lb/cutaway-core";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/select";
 
 type InputFieldProps = {
-  input: EndpointInput;
+  input: ProcedureInput;
   value: string;
   error: string | undefined;
   onChange: (value: string) => void;

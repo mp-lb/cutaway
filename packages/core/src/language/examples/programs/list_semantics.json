@@ -1,7 +1,7 @@
 {
   "description": "How lists behave when shared, nested or changed while looping.",
   "program": {
-    "endpoints": [
+    "procedures": [
       {
         "name": "sharedList",
         "inputs": [],
@@ -154,22 +154,22 @@
   },
   "calls": [
     {
-      "endpoint": "sharedList",
+      "procedure": "sharedList",
       "input": {},
       "returns": [1]
     },
     {
-      "endpoint": "addListToItself",
+      "procedure": "addListToItself",
       "input": {},
       "returns": [[], [[]]]
     },
     {
-      "endpoint": "growWhileLooping",
+      "procedure": "growWhileLooping",
       "input": {},
       "returns": [1, 2, 1, 2]
     },
     {
-      "endpoint": "addToNonList",
+      "procedure": "addToNonList",
       "input": {},
       "error": "Adding to \"n\" needs a list, but got a number."
     }

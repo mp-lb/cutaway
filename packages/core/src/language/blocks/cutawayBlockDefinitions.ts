@@ -6,31 +6,31 @@
  */
 export const cutawayBlockDefinitions = [
   {
-    type: "cutaway_endpoint",
+    type: "cutaway_procedure",
     message0: "when %1 is called",
-    args0: [{ type: "field_input", name: "NAME", text: "myEndpoint" }],
+    args0: [{ type: "field_input", name: "NAME", text: "myProcedure" }],
     message1: "with inputs %1",
     args1: [{ type: "field_input", name: "INPUTS", text: "" }],
     message2: "%1",
     args2: [{ type: "input_statement", name: "BODY" }],
-    style: "endpoint_blocks",
+    style: "procedure_blocks",
     tooltip:
-      "An endpoint is a function a client can call by name. List its inputs, separated by commas.",
+      "A procedure is a function a client can call by name. List its inputs, separated by commas.",
   },
   {
     type: "cutaway_input",
     message0: "input %1",
     args0: [{ type: "field_input", name: "NAME", text: "name" }],
     output: null,
-    style: "endpoint_blocks",
-    tooltip: "The value the caller sent for one of this endpoint's inputs.",
+    style: "procedure_blocks",
+    tooltip: "The value the caller sent for one of this procedure's inputs.",
   },
   {
     type: "cutaway_return",
     message0: "return %1",
     args0: [{ type: "input_value", name: "VALUE" }],
     previousStatement: null,
-    style: "endpoint_blocks",
+    style: "procedure_blocks",
     tooltip: "Stop here and send this value back to the caller.",
   },
   {

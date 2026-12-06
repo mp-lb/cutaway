@@ -1,7 +1,7 @@
 {
-  "description": "A return inside nested loops stops the whole endpoint.",
+  "description": "A return inside nested loops stops the whole procedure.",
   "program": {
-    "endpoints": [
+    "procedures": [
       {
         "name": "firstPair",
         "inputs": [
@@ -98,7 +98,7 @@
   },
   "calls": [
     {
-      "endpoint": "firstPair",
+      "procedure": "firstPair",
       "input": {
         "numbers": [1, 2, 3],
         "target": 5
@@ -107,7 +107,7 @@
       "logs": []
     },
     {
-      "endpoint": "firstPair",
+      "procedure": "firstPair",
       "input": {
         "numbers": [1, 2, 3],
         "target": 100

@@ -24,8 +24,8 @@ const calculator = (op: "ADD" | "DIVIDE"): SerializedWorkspace => ({
   blocks: {
     blocks: [
       {
-        type: "cutaway_endpoint",
-        id: "endpoint",
+        type: "cutaway_procedure",
+        id: "procedure",
         fields: { NAME: "calculate", INPUTS: "a: number, b: number" },
         inputs: {
           BODY: {
@@ -120,7 +120,7 @@ describe("RunPanel", () => {
     render(
       <RunPanel
         compiled={{
-          program: { endpoints: [] },
+          program: { procedures: [] },
           problems: [{ nodeId: "x", message: 'The "value" slot is empty.' }],
         }}
         onResult={vi.fn()}

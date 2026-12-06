@@ -1,4 +1,4 @@
-import type { Endpoint } from "@mp-lb/cutaway-core";
+import type { Procedure } from "@mp-lb/cutaway-core";
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -8,32 +8,32 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-type EndpointPickerProps = {
-  endpoints: Endpoint[];
+type ProcedurePickerProps = {
+  procedures: Procedure[];
   selected: string | undefined;
   onSelect: (name: string) => void;
 };
 
-/** Chooses which endpoint to call. */
-export function EndpointPicker({
-  endpoints,
+/** Chooses which procedure to call. */
+export function ProcedurePicker({
+  procedures,
   selected,
   onSelect,
-}: EndpointPickerProps) {
+}: ProcedurePickerProps) {
   return (
     <div className="grid gap-2">
-      <Label htmlFor="endpoint-picker">Endpoint</Label>
+      <Label htmlFor="procedure-picker">Procedure</Label>
       <Select
         onValueChange={(value) => {
           if (typeof value === "string") onSelect(value);
         }}
         value={selected ?? null}
       >
-        <SelectTrigger className="w-full" id="endpoint-picker">
-          <SelectValue placeholder="Choose an endpoint" />
+        <SelectTrigger className="w-full" id="procedure-picker">
+          <SelectValue placeholder="Choose a procedure" />
         </SelectTrigger>
         <SelectContent>
-          {endpoints.map(({ name }) => (
+          {procedures.map(({ name }) => (
             <SelectItem key={name} value={name}>
               {name}
             </SelectItem>

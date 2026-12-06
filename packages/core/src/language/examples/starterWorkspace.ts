@@ -6,7 +6,7 @@ export const starterWorkspace: SerializedWorkspace = {
     languageVersion: 0,
     blocks: [
       {
-        type: "cutaway_endpoint",
+        type: "cutaway_procedure",
         id: "starter-order-total",
         fields: {
           NAME: "orderTotal",
@@ -143,7 +143,7 @@ export const starterWorkspace: SerializedWorkspace = {
         y: 40,
       },
       {
-        type: "cutaway_endpoint",
+        type: "cutaway_procedure",
         id: "starter-count-to",
         fields: { NAME: "countTo", INPUTS: "n: number" },
         inputs: {

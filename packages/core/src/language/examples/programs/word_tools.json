@@ -1,7 +1,7 @@
 {
   "description": "Text helpers built from join and lists.",
   "program": {
-    "endpoints": [
+    "procedures": [
       {
         "name": "initials",
         "inputs": [
@@ -170,7 +170,7 @@
   },
   "calls": [
     {
-      "endpoint": "initials",
+      "procedure": "initials",
       "input": {
         "first": "Ada",
         "last": "Lovelace"
@@ -178,21 +178,21 @@
       "returns": "Ada Lovelace"
     },
     {
-      "endpoint": "shout",
+      "procedure": "shout",
       "input": {
         "words": ["hey", "you"]
       },
       "returns": "hey! you! "
     },
     {
-      "endpoint": "longest",
+      "procedure": "longest",
       "input": {
         "words": ["a", "abc", "ab", "xyz"]
       },
       "returns": "abc"
     },
     {
-      "endpoint": "longest",
+      "procedure": "longest",
       "input": {
         "words": []
       },

@@ -2,13 +2,13 @@
 
 A Cutaway program is a JSON document. The block editor is one way to write it: blocks compile to this JSON, and the interpreter only ever runs the JSON. Anything else that produces valid JSON, such as tests, AI or a future text editor, can produce programs too.
 
-The schema lives in `packages/core/src/language/dsl/programSchema.ts`. `parseProgram(json)` validates untrusted JSON. It checks the shape first, then the rules the shape can't express: valid and unique names, and that every input an endpoint reads is one it declares.
+The schema lives in `packages/core/src/language/dsl/programSchema.ts`. `parseProgram(json)` validates untrusted JSON. It checks the shape first, then the rules the shape can't express: valid and unique names, and that every input a procedure reads is one it declares.
 
 ## Shape
 
 ```json
 {
-  "endpoints": [
+  "procedures": [
     {
       "name": "add",
       "inputs": [
@@ -31,7 +31,7 @@ The schema lives in `packages/core/src/language/dsl/programSchema.ts`. `parsePro
 }
 ```
 
-- **Endpoints** have a name, typed inputs (`number`, `text`, `boolean` or `list`) and a body of statements.
+- **Procedures** have a name, typed inputs (`number`, `text`, `boolean` or `list`) and a body of statements.
 - **Statements** (`kind`): `set`, `change`, `if` (branches plus `otherwise`), `repeat`, `repeat_while` (mode `while` or `until`), `for_each`, `add_to_list`, `log` and `return`.
 - **Expressions** (`kind`): `literal`, `variable`, `input`, `binary` (maths, comparison, `and`/`or`), `not`, `join`, `length`, `round`, `random`, `empty_list` and `list_item`.
 - **Values** are finite numbers, text, true/false, `null` or lists of values.
@@ -39,9 +39,9 @@ The schema lives in `packages/core/src/language/dsl/programSchema.ts`. `parsePro
 
 Objects are strict: an unknown or mistyped key is an error, not silently ignored.
 
-## Calling an endpoint
+## Calling a procedure
 
-`runEndpoint(program, name, input)` checks each input against its declared type, with no conversion: `"5"` sent to a number input is an error. It then runs the body and returns the value, the log lines and the step count, or an error that points at the node involved. It never throws. See [visual programming](visual-programming.md) for the language rules and safety limits.
+`runProcedure(program, name, input)` checks each input against its declared type, with no conversion: `"5"` sent to a number input is an error. It then runs the body and returns the value, the log lines and the step count, or an error that points at the node involved. It never throws. See [visual programming](visual-programming.md) for the language rules and safety limits.
 
 ## Examples and tests
 
@@ -50,12 +50,12 @@ Objects are strict: an unknown or mistyped key is an error, not silently ignored
 ```json
 {
   "description": "Joining text with an input.",
-  "program": { "endpoints": [ … ] },
+  "program": { "procedures": [ … ] },
   "calls": [
-    { "endpoint": "greet", "input": { "name": "Ada" }, "returns": "Hello, Ada!" },
-    { "endpoint": "greet", "input": { "name": 5 }, "error": "must be text" }
+    { "procedure": "greet", "input": { "name": "Ada" }, "returns": "Hello, Ada!" },
+    { "procedure": "greet", "input": { "name": 5 }, "error": "must be text" }
   ]
 }
 ```
 
-`examples.test.ts` validates and runs every file, and checks every endpoint is called at least once. `starter.json` is the default program, and `starterWorkspace.test.ts` checks the default blocks compile to exactly that JSON. To test new behaviour, add a call or a new file. The test picks it up automatically.
+`examples.test.ts` validates and runs every file, and checks every procedure is called at least once. `starter.json` is the default program, and `starterWorkspace.test.ts` checks the default blocks compile to exactly that JSON. To test new behaviour, add a call or a new file. The test picks it up automatically.

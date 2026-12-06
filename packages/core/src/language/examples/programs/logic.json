@@ -1,7 +1,7 @@
 {
   "description": "and, or and not.",
   "program": {
-    "endpoints": [
+    "procedures": [
       {
         "name": "both",
         "inputs": [
@@ -103,7 +103,7 @@
   },
   "calls": [
     {
-      "endpoint": "both",
+      "procedure": "both",
       "input": {
         "a": true,
         "b": true
@@ -111,7 +111,7 @@
       "returns": true
     },
     {
-      "endpoint": "both",
+      "procedure": "both",
       "input": {
         "a": true,
         "b": false
@@ -119,7 +119,7 @@
       "returns": false
     },
     {
-      "endpoint": "both",
+      "procedure": "both",
       "input": {
         "a": false,
         "b": true
@@ -127,7 +127,7 @@
       "returns": false
     },
     {
-      "endpoint": "both",
+      "procedure": "both",
       "input": {
         "a": false,
         "b": false
@@ -135,7 +135,7 @@
       "returns": false
     },
     {
-      "endpoint": "either",
+      "procedure": "either",
       "input": {
         "a": true,
         "b": true
@@ -143,7 +143,7 @@
       "returns": true
     },
     {
-      "endpoint": "either",
+      "procedure": "either",
       "input": {
         "a": true,
         "b": false
@@ -151,7 +151,7 @@
       "returns": true
     },
     {
-      "endpoint": "either",
+      "procedure": "either",
       "input": {
         "a": false,
         "b": true
@@ -159,7 +159,7 @@
       "returns": true
     },
     {
-      "endpoint": "either",
+      "procedure": "either",
       "input": {
         "a": false,
         "b": false
@@ -167,21 +167,21 @@
       "returns": false
     },
     {
-      "endpoint": "opposite",
+      "procedure": "opposite",
       "input": {
         "a": true
       },
       "returns": false
     },
     {
-      "endpoint": "opposite",
+      "procedure": "opposite",
       "input": {
         "a": false
       },
       "returns": true
     },
     {
-      "endpoint": "notANumber",
+      "procedure": "notANumber",
       "input": {},
       "error": "\"not\" needs true or false, but got a number."
     }

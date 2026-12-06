@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import type { Endpoint } from "../dsl/Endpoint";
+import type { Procedure } from "../dsl/Procedure";
 import type { Expression } from "../dsl/Expression";
 import type { Program } from "../dsl/Program";
 import type { Statement } from "../dsl/Statement";
 import type { Value } from "../values/Value";
-import { runEndpoint } from "./runEndpoint";
+import { runProcedure } from "./runProcedure";
 
 /*
  * The calling contract: input checking, limits and failure reporting. What
@@ -17,9 +17,9 @@ const literal = (value: Value): Expression => ({
 });
 
 const programOf = (
-  endpoint: Partial<Endpoint> & { body: Statement[] },
+  procedure: Partial<Procedure> & { body: Statement[] },
 ): Program => ({
-  endpoints: [{ name: "test", inputs: [], ...endpoint }],
+  procedures: [{ name: "test", inputs: [], ...procedure }],
 });
 
 const forever = (body: Statement[] = []): Statement => ({
@@ -41,10 +41,10 @@ const echo = programOf({
 
 const validArgs = { n: 1, t: "x", b: true, l: [1, ["a"]] };
 
-describe("runEndpoint", () => {
+describe("runProcedure", () => {
   describe("inputs", () => {
     it("passes values that match their declared types", () => {
-      expect(runEndpoint(echo, "test", validArgs)).toMatchObject({
+      expect(runProcedure(echo, "test", validArgs)).toMatchObject({
         ok: true,
         value: [1, ["a"]],
       });
@@ -64,24 +64,24 @@ describe("runEndpoint", () => {
       ["a missing input", { n: undefined }, 'Input "n" must be a number.'],
     ])("rejects %s without converting it", (_label, override, message) => {
       expect(
-        runEndpoint(echo, "test", { ...validArgs, ...override }),
+        runProcedure(echo, "test", { ...validArgs, ...override }),
       ).toMatchObject({
         ok: false,
         error: { message },
       });
     });
 
-    it("reports unknown endpoints", () => {
-      expect(runEndpoint(echo, "nope", {})).toMatchObject({
+    it("reports unknown procedures", () => {
+      expect(runProcedure(echo, "nope", {})).toMatchObject({
         ok: false,
-        error: { message: 'There\'s no endpoint called "nope".' },
+        error: { message: 'There\'s no procedure called "nope".' },
       });
     });
   });
 
   describe("results", () => {
     it("returns nothing when no return runs", () => {
-      expect(runEndpoint(programOf({ body: [] }), "test", {})).toEqual({
+      expect(runProcedure(programOf({ body: [] }), "test", {})).toEqual({
         ok: true,
         value: null,
         logs: [],
@@ -96,7 +96,7 @@ describe("runEndpoint", () => {
         ],
       });
 
-      expect(runEndpoint(program, "test", {})).toMatchObject({
+      expect(runProcedure(program, "test", {})).toMatchObject({
         ok: false,
         error: { nodeId: "bad" },
       });
@@ -113,18 +113,18 @@ describe("runEndpoint", () => {
       });
 
       expect(
-        runEndpoint(program, "test", {}, { random: () => 0 }),
+        runProcedure(program, "test", {}, { random: () => 0 }),
       ).toMatchObject({ value: 1 });
 
       expect(
-        runEndpoint(program, "test", {}, { random: () => 0.999 }),
+        runProcedure(program, "test", {}, { random: () => 0.999 }),
       ).toMatchObject({ value: 6 });
     });
   });
 
   describe("limits", () => {
     it("stops after the step limit", () => {
-      const result = runEndpoint(
+      const result = runProcedure(
         programOf({ body: [forever()] }),
         "test",
         {},
@@ -145,7 +145,7 @@ describe("runEndpoint", () => {
     it("stops after the time limit", () => {
       let time = 0;
 
-      const result = runEndpoint(
+      const result = runProcedure(
         programOf({ body: [forever()] }),
         "test",
         {},
@@ -174,7 +174,7 @@ describe("runEndpoint", () => {
         ],
       });
 
-      const result = runEndpoint(
+      const result = runProcedure(
         program,
         "test",
         {},
@@ -192,7 +192,7 @@ describe("runEndpoint", () => {
     it("reports unexpected engine errors instead of throwing", () => {
       const program = programOf({ body: [{ kind: "log", value: literal(1) }] });
 
-      const result = runEndpoint(
+      const result = runProcedure(
         program,
         "test",
         {},

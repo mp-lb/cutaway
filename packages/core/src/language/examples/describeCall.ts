@@ -7,5 +7,5 @@ export const describeCall = (call: ExpectedCall): string => {
       ? JSON.stringify(call.returns)
       : `error "${call.error}"`;
 
-  return `${call.endpoint}(${JSON.stringify(call.input)}) → ${outcome}`;
+  return `${call.procedure}(${JSON.stringify(call.input)}) → ${outcome}`;
 };

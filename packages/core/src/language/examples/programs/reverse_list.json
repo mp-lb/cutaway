@@ -1,7 +1,7 @@
 {
   "description": "Walking a list backwards by position.",
   "program": {
-    "endpoints": [
+    "procedures": [
       {
         "name": "reverse",
         "inputs": [
@@ -83,28 +83,28 @@
   },
   "calls": [
     {
-      "endpoint": "reverse",
+      "procedure": "reverse",
       "input": {
         "items": [1, 2, 3]
       },
       "returns": [3, 2, 1]
     },
     {
-      "endpoint": "reverse",
+      "procedure": "reverse",
       "input": {
         "items": ["a"]
       },
       "returns": ["a"]
     },
     {
-      "endpoint": "reverse",
+      "procedure": "reverse",
       "input": {
         "items": []
       },
       "returns": []
     },
     {
-      "endpoint": "reverse",
+      "procedure": "reverse",
       "input": {
         "items": [[1, 2], "x"]
       },

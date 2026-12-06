@@ -28,27 +28,27 @@ const messages = (json: unknown) => {
 
 describe("parseProgram", () => {
   it("accepts a valid program without ids", () => {
-    expect(parseProgram({ endpoints: [add] })).toEqual({
+    expect(parseProgram({ procedures: [add] })).toEqual({
       ok: true,
-      program: { endpoints: [add] },
+      program: { procedures: [add] },
     });
   });
 
   it("accepts an empty program", () => {
-    expect(parseProgram({ endpoints: [] }).ok).toBe(true);
+    expect(parseProgram({ procedures: [] }).ok).toBe(true);
   });
 
   it.each([
     ["not an object", "hello"],
-    ["missing endpoints", {}],
+    ["missing procedures", {}],
     [
       "an unknown statement kind",
-      { endpoints: [{ ...add, body: [{ kind: "jump" }] }] },
+      { procedures: [{ ...add, body: [{ kind: "jump" }] }] },
     ],
     [
       "an unknown operator",
       {
-        endpoints: [
+        procedures: [
           {
             ...add,
             body: [
@@ -68,13 +68,13 @@ describe("parseProgram", () => {
     ],
     [
       "an unknown input type",
-      { endpoints: [{ ...add, inputs: [{ name: "a", type: "date" }] }] },
+      { procedures: [{ ...add, inputs: [{ name: "a", type: "date" }] }] },
     ],
-    ["a mistyped key", { endpoints: [{ ...add, bdoy: [] }] }],
+    ["a mistyped key", { procedures: [{ ...add, bdoy: [] }] }],
     [
       "a literal that isn't a value",
       {
-        endpoints: [
+        procedures: [
           {
             ...add,
             body: [
@@ -87,7 +87,7 @@ describe("parseProgram", () => {
     [
       "an if with no branches",
       {
-        endpoints: [
+        procedures: [
           { ...add, body: [{ kind: "if", branches: [], otherwise: [] }] },
         ],
       },
@@ -98,8 +98,8 @@ describe("parseProgram", () => {
 
   it("points schema problems at the path involved", () => {
     expect(
-      messages({ endpoints: [{ ...add, body: [{ kind: "log" }] }] }),
-    ).toEqual([expect.stringMatching(/^endpoints\.0\.body\.0\.value: /)]);
+      messages({ procedures: [{ ...add, body: [{ kind: "log" }] }] }),
+    ).toEqual([expect.stringMatching(/^procedures\.0\.body\.0\.value: /)]);
   });
 
   it("rejects reading an input that isn't declared", () => {
@@ -107,10 +107,10 @@ describe("parseProgram", () => {
       { kind: "return", value: { kind: "input", name: "c", id: "x" } },
     ];
 
-    expect(parseProgram({ endpoints: [{ ...add, body }] })).toEqual({
+    expect(parseProgram({ procedures: [{ ...add, body }] })).toEqual({
       ok: false,
       problems: [
-        { nodeId: "x", message: 'This endpoint has no input called "c".' },
+        { nodeId: "x", message: 'This procedure has no input called "c".' },
       ],
     });
   });
@@ -143,21 +143,21 @@ describe("parseProgram", () => {
       },
     ];
 
-    expect(messages({ endpoints: [{ ...add, body }] })).toEqual([
-      'This endpoint has no input called "deep".',
+    expect(messages({ procedures: [{ ...add, body }] })).toEqual([
+      'This procedure has no input called "deep".',
     ]);
   });
 
   it("rejects invalid and duplicate names", () => {
     expect(
       messages({
-        endpoints: [add, add, { ...add, name: "bad name", inputs: [] }],
+        procedures: [add, add, { ...add, name: "bad name", inputs: [] }],
       }),
     ).toEqual([
-      'Another endpoint is already called "add".',
-      expect.stringContaining('"bad name" isn\'t a valid endpoint name'),
-      'This endpoint has no input called "a".',
-      'This endpoint has no input called "b".',
+      'Another procedure is already called "add".',
+      expect.stringContaining('"bad name" isn\'t a valid procedure name'),
+      'This procedure has no input called "a".',
+      'This procedure has no input called "b".',
     ]);
   });
 });

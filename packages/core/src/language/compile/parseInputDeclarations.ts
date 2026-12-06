@@ -1,8 +1,8 @@
-import type { EndpointInput } from "../dsl/Endpoint";
+import type { ProcedureInput } from "../dsl/Procedure";
 import { inputTypes, type InputType } from "../dsl/InputType";
 
 type InputDeclarations = {
-  inputs: EndpointInput[];
+  inputs: ProcedureInput[];
   problems: string[];
 };
 
@@ -12,7 +12,7 @@ const isInputType = (type: string): type is InputType =>
   (inputTypes as readonly string[]).includes(type);
 
 /**
- * Reads an endpoint's inputs field, such as "price: number, note: text".
+ * Reads a procedure's inputs field, such as "price: number, note: text".
  * Every input needs a type so callers know what to send.
  */
 export const parseInputDeclarations = (text: string): InputDeclarations => {

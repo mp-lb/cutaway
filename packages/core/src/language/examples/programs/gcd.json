@@ -1,7 +1,7 @@
 {
   "description": "Euclid's algorithm with a while loop.",
   "program": {
-    "endpoints": [
+    "procedures": [
       {
         "name": "gcd",
         "inputs": [
@@ -94,7 +94,7 @@
   },
   "calls": [
     {
-      "endpoint": "gcd",
+      "procedure": "gcd",
       "input": {
         "a": 48,
         "b": 18
@@ -102,7 +102,7 @@
       "returns": 6
     },
     {
-      "endpoint": "gcd",
+      "procedure": "gcd",
       "input": {
         "a": 17,
         "b": 5
@@ -110,7 +110,7 @@
       "returns": 1
     },
     {
-      "endpoint": "gcd",
+      "procedure": "gcd",
       "input": {
         "a": 0,
         "b": 9

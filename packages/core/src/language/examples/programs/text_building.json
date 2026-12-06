@@ -1,7 +1,7 @@
 {
   "description": "Building text in a loop, and measuring length.",
   "program": {
-    "endpoints": [
+    "procedures": [
       {
         "name": "repeatText",
         "inputs": [
@@ -163,7 +163,7 @@
   },
   "calls": [
     {
-      "endpoint": "repeatText",
+      "procedure": "repeatText",
       "input": {
         "word": "ab",
         "times": 3
@@ -171,7 +171,7 @@
       "returns": "ababab"
     },
     {
-      "endpoint": "repeatText",
+      "procedure": "repeatText",
       "input": {
         "word": "x",
         "times": 0
@@ -179,38 +179,38 @@
       "returns": ""
     },
     {
-      "endpoint": "textLength",
+      "procedure": "textLength",
       "input": {
         "value": "hello"
       },
       "returns": 5
     },
     {
-      "endpoint": "textLength",
+      "procedure": "textLength",
       "input": {
         "value": ""
       },
       "returns": 0
     },
     {
-      "endpoint": "listLength",
+      "procedure": "listLength",
       "input": {
         "value": [1, [2, 3]]
       },
       "returns": 2
     },
     {
-      "endpoint": "numberLength",
+      "procedure": "numberLength",
       "input": {},
       "error": "\"length of\" needs text or a list, but got a number."
     },
     {
-      "endpoint": "joinEverything",
+      "procedure": "joinEverything",
       "input": {},
       "returns": "1true[1,\"a\"]null"
     },
     {
-      "endpoint": "joinNothing",
+      "procedure": "joinNothing",
       "input": {},
       "returns": ""
     }

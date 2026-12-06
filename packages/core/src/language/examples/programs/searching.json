@@ -1,7 +1,7 @@
 {
   "description": "Returning early from inside a loop.",
   "program": {
-    "endpoints": [
+    "procedures": [
       {
         "name": "contains",
         "inputs": [
@@ -144,7 +144,7 @@
   },
   "calls": [
     {
-      "endpoint": "contains",
+      "procedure": "contains",
       "input": {
         "items": [1, 2, 3],
         "target": 2
@@ -152,7 +152,7 @@
       "returns": true
     },
     {
-      "endpoint": "contains",
+      "procedure": "contains",
       "input": {
         "items": [1, 2, 3],
         "target": 5
@@ -160,7 +160,7 @@
       "returns": false
     },
     {
-      "endpoint": "contains",
+      "procedure": "contains",
       "input": {
         "items": ["2"],
         "target": 2
@@ -168,7 +168,7 @@
       "returns": false
     },
     {
-      "endpoint": "indexOf",
+      "procedure": "indexOf",
       "input": {
         "items": [5, 6, 7],
         "target": 7
@@ -176,7 +176,7 @@
       "returns": 3
     },
     {
-      "endpoint": "indexOf",
+      "procedure": "indexOf",
       "input": {
         "items": [5, 6, 7],
         "target": 8

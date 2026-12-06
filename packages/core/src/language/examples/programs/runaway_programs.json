@@ -1,7 +1,7 @@
 {
   "description": "Programs that would freeze the browser are stopped with an explanation.",
   "program": {
-    "endpoints": [
+    "procedures": [
       {
         "name": "forever",
         "inputs": [],
@@ -167,32 +167,32 @@
   },
   "calls": [
     {
-      "endpoint": "forever",
+      "procedure": "forever",
       "input": {},
       "error": "Stopped after 200,000 steps. Is there a loop that never ends?"
     },
     {
-      "endpoint": "foreverUntil",
+      "procedure": "foreverUntil",
       "input": {},
       "error": "Is there a loop that never ends?"
     },
     {
-      "endpoint": "hugeRepeat",
+      "procedure": "hugeRepeat",
       "input": {},
       "error": "Is there a loop that never ends?"
     },
     {
-      "endpoint": "doublingText",
+      "procedure": "doublingText",
       "input": {},
       "error": "This text is longer than 100,000 characters."
     },
     {
-      "endpoint": "endlessList",
+      "procedure": "endlessList",
       "input": {},
       "error": "The list \"items\" can't hold more than 10,000 items."
     },
     {
-      "endpoint": "doublingNestedList",
+      "procedure": "doublingNestedList",
       "input": {},
       "error": "Is there a loop that never ends?"
     }

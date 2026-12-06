@@ -9,12 +9,12 @@ import { describeFailure } from "./describeFailure";
 import { executeStatements } from "./executeStatements";
 
 /**
- * Calls one endpoint of a DSL program. Inputs are checked against their
+ * Calls one procedure of a DSL program. Inputs are checked against their
  * declared types first. Never throws: problems come back as a failed result.
  */
-export const runEndpoint = (
+export const runProcedure = (
   program: Program,
-  endpointName: string,
+  procedureName: string,
   args: Readonly<Record<string, unknown>>,
   options: RunOptions = {},
 ): RunResult => {
@@ -23,20 +23,20 @@ export const runEndpoint = (
   try {
     context = createExecutionContext(options);
 
-    const endpoint = program.endpoints.find(
-      ({ name }) => name === endpointName,
+    const procedure = program.procedures.find(
+      ({ name }) => name === procedureName,
     );
 
-    if (!endpoint) {
+    if (!procedure) {
       throw new RuntimeError(
-        `There's no endpoint called "${endpointName}".`,
+        `There's no procedure called "${procedureName}".`,
         undefined,
       );
     }
 
-    bindInputs(endpoint, args, context);
+    bindInputs(procedure, args, context);
 
-    const signal = executeStatements(endpoint.body, context);
+    const signal = executeStatements(procedure.body, context);
 
     return {
       ok: true,

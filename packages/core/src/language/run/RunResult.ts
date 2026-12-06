@@ -7,7 +7,7 @@ export type RunFailure = {
   nodeId?: string;
 };
 
-/** What happened when an endpoint was called. */
+/** What happened when a procedure was called. */
 export type RunResult = { logs: LogEntry[]; steps: number } & (
   | { ok: true; value: Value }
   | { ok: false; error: RunFailure }

@@ -1,7 +1,7 @@
 {
   "description": "Formulas with several operators.",
   "program": {
-    "endpoints": [
+    "procedures": [
       {
         "name": "toFahrenheit",
         "inputs": [
@@ -90,28 +90,28 @@
   },
   "calls": [
     {
-      "endpoint": "toFahrenheit",
+      "procedure": "toFahrenheit",
       "input": {
         "celsius": 100
       },
       "returns": 212
     },
     {
-      "endpoint": "toFahrenheit",
+      "procedure": "toFahrenheit",
       "input": {
         "celsius": 0
       },
       "returns": 32
     },
     {
-      "endpoint": "toFahrenheit",
+      "procedure": "toFahrenheit",
       "input": {
         "celsius": -40
       },
       "returns": -40
     },
     {
-      "endpoint": "toCelsius",
+      "procedure": "toCelsius",
       "input": {
         "fahrenheit": 212
       },

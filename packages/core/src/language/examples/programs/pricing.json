@@ -1,7 +1,7 @@
 {
   "description": "Business rules: discount tiers, tax brackets and compound interest.",
   "program": {
-    "endpoints": [
+    "procedures": [
       {
         "name": "discountedPrice",
         "inputs": [
@@ -321,49 +321,49 @@
   },
   "calls": [
     {
-      "endpoint": "discountedPrice",
+      "procedure": "discountedPrice",
       "input": {
         "total": 600
       },
       "returns": 480
     },
     {
-      "endpoint": "discountedPrice",
+      "procedure": "discountedPrice",
       "input": {
         "total": 100
       },
       "returns": 90
     },
     {
-      "endpoint": "discountedPrice",
+      "procedure": "discountedPrice",
       "input": {
         "total": 50
       },
       "returns": 50
     },
     {
-      "endpoint": "incomeTax",
+      "procedure": "incomeTax",
       "input": {
         "income": 5000
       },
       "returns": 0
     },
     {
-      "endpoint": "incomeTax",
+      "procedure": "incomeTax",
       "input": {
         "income": 20000
       },
       "returns": 2000
     },
     {
-      "endpoint": "incomeTax",
+      "procedure": "incomeTax",
       "input": {
         "income": 50000
       },
       "returns": 10000
     },
     {
-      "endpoint": "compoundInterest",
+      "procedure": "compoundInterest",
       "input": {
         "principal": 1000,
         "rate": 10,
@@ -372,7 +372,7 @@
       "returns": 1210
     },
     {
-      "endpoint": "compoundInterest",
+      "procedure": "compoundInterest",
       "input": {
         "principal": 1000,
         "rate": 5,
@@ -381,7 +381,7 @@
       "returns": 1000
     },
     {
-      "endpoint": "compoundInterest",
+      "procedure": "compoundInterest",
       "input": {
         "principal": 100,
         "rate": 50,

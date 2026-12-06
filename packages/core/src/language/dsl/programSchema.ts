@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { valueSchema } from "../values/valueSchema";
-import type { Endpoint } from "./Endpoint";
+import type { Procedure } from "./Procedure";
 import type { Expression } from "./Expression";
 import { inputTypes } from "./InputType";
 import type { Program } from "./Program";
@@ -100,7 +100,7 @@ export const statementSchema: z.ZodType<Statement> = z.lazy(() =>
   ]),
 );
 
-export const endpointSchema: z.ZodType<Endpoint> = node({
+export const procedureSchema: z.ZodType<Procedure> = node({
   name: z.string(),
   inputs: z.array(
     z.strictObject({ name: z.string(), type: z.enum(inputTypes) }),
@@ -109,5 +109,5 @@ export const endpointSchema: z.ZodType<Endpoint> = node({
 });
 
 export const programSchema: z.ZodType<Program> = z.strictObject({
-  endpoints: z.array(endpointSchema),
+  procedures: z.array(procedureSchema),
 });

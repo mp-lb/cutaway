@@ -1,7 +1,7 @@
 {
   "description": "Variables start empty on every call and must be set before use.",
   "program": {
-    "endpoints": [
+    "procedures": [
       {
         "name": "counter",
         "inputs": [
@@ -96,26 +96,26 @@
   },
   "calls": [
     {
-      "endpoint": "counter",
+      "procedure": "counter",
       "input": {
         "reset": true
       },
       "returns": 1
     },
     {
-      "endpoint": "counter",
+      "procedure": "counter",
       "input": {
         "reset": false
       },
       "error": "The variable \"count\" doesn't have a value yet. Set it first."
     },
     {
-      "endpoint": "readBeforeSet",
+      "procedure": "readBeforeSet",
       "input": {},
       "error": "The variable \"total\" doesn't have a value yet. Set it first."
     },
     {
-      "endpoint": "overwrite",
+      "procedure": "overwrite",
       "input": {},
       "returns": "now text"
     }

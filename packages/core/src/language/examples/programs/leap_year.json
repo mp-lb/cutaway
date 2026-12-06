@@ -1,7 +1,7 @@
 {
   "description": "Combining conditions with and/or.",
   "program": {
-    "endpoints": [
+    "procedures": [
       {
         "name": "isLeapYear",
         "inputs": [
@@ -88,28 +88,28 @@
   },
   "calls": [
     {
-      "endpoint": "isLeapYear",
+      "procedure": "isLeapYear",
       "input": {
         "year": 2024
       },
       "returns": true
     },
     {
-      "endpoint": "isLeapYear",
+      "procedure": "isLeapYear",
       "input": {
         "year": 2023
       },
       "returns": false
     },
     {
-      "endpoint": "isLeapYear",
+      "procedure": "isLeapYear",
       "input": {
         "year": 1900
       },
       "returns": false
     },
     {
-      "endpoint": "isLeapYear",
+      "procedure": "isLeapYear",
       "input": {
         "year": 2000
       },

@@ -1,7 +1,7 @@
 {
   "description": "Walking two lists side by side by position.",
   "program": {
-    "endpoints": [
+    "procedures": [
       {
         "name": "cartTotal",
         "inputs": [
@@ -94,7 +94,7 @@
   },
   "calls": [
     {
-      "endpoint": "cartTotal",
+      "procedure": "cartTotal",
       "input": {
         "prices": [2, 3],
         "quantities": [4, 5]
@@ -102,7 +102,7 @@
       "returns": 23
     },
     {
-      "endpoint": "cartTotal",
+      "procedure": "cartTotal",
       "input": {
         "prices": [],
         "quantities": []
@@ -110,7 +110,7 @@
       "returns": 0
     },
     {
-      "endpoint": "cartTotal",
+      "procedure": "cartTotal",
       "input": {
         "prices": [1, 2],
         "quantities": [1]

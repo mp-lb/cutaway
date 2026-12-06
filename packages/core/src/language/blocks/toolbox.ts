@@ -14,10 +14,10 @@ export const toolbox = {
   contents: [
     {
       kind: "category",
-      name: "Endpoints",
-      colour: blockColours.endpoints,
+      name: "Procedures",
+      colour: blockColours.procedures,
       contents: [
-        { kind: "block", type: "cutaway_endpoint" },
+        { kind: "block", type: "cutaway_procedure" },
         { kind: "block", type: "cutaway_input" },
         { kind: "block", type: "cutaway_return" },
       ],

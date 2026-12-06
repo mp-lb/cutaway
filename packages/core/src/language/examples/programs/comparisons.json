@@ -1,7 +1,7 @@
 {
   "description": "Every comparison operator on numbers, collected into a list.",
   "program": {
-    "endpoints": [
+    "procedures": [
       {
         "name": "compare",
         "inputs": [
@@ -131,7 +131,7 @@
   },
   "calls": [
     {
-      "endpoint": "compare",
+      "procedure": "compare",
       "input": {
         "a": 1,
         "b": 2
@@ -139,7 +139,7 @@
       "returns": [false, true, true, true, false, false]
     },
     {
-      "endpoint": "compare",
+      "procedure": "compare",
       "input": {
         "a": 2,
         "b": 2
@@ -147,7 +147,7 @@
       "returns": [true, false, false, true, false, true]
     },
     {
-      "endpoint": "compare",
+      "procedure": "compare",
       "input": {
         "a": 3,
         "b": 2

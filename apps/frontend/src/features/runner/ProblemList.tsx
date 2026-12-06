@@ -6,7 +6,7 @@ type ProblemListProps = {
   onShowBlock: (nodeId: string) => void;
 };
 
-/** Lists problems that stop endpoints from running, with a way to find them. */
+/** Lists problems that stop procedures from running, with a way to find them. */
 export function ProblemList({ problems, onShowBlock }: ProblemListProps) {
   if (problems.length === 0) return null;
 

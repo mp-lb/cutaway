@@ -1,7 +1,7 @@
 {
   "description": "Applying a list of transactions, refusing overdrafts.",
   "program": {
-    "endpoints": [
+    "procedures": [
       {
         "name": "applyTransactions",
         "inputs": [
@@ -101,7 +101,7 @@
   },
   "calls": [
     {
-      "endpoint": "applyTransactions",
+      "procedure": "applyTransactions",
       "input": {
         "balance": 100,
         "amounts": [50, -30, -200, 10]
@@ -110,7 +110,7 @@
       "logs": ["Refused -200"]
     },
     {
-      "endpoint": "applyTransactions",
+      "procedure": "applyTransactions",
       "input": {
         "balance": 0,
         "amounts": []

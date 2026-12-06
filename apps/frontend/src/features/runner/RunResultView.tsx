@@ -6,7 +6,7 @@ type RunResultViewProps = {
   onShowBlock: (blockId: string) => void;
 };
 
-/** Shows what an endpoint returned (or why it failed) and what it logged. */
+/** Shows what a procedure returned (or why it failed) and what it logged. */
 export function RunResultView({ result, onShowBlock }: RunResultViewProps) {
   return (
     <div className="grid gap-4">

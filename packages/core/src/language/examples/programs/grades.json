@@ -1,7 +1,7 @@
 {
   "description": "The first matching branch wins.",
   "program": {
-    "endpoints": [
+    "procedures": [
       {
         "name": "grade",
         "inputs": [
@@ -123,42 +123,42 @@
   },
   "calls": [
     {
-      "endpoint": "grade",
+      "procedure": "grade",
       "input": {
         "score": 95
       },
       "returns": "A"
     },
     {
-      "endpoint": "grade",
+      "procedure": "grade",
       "input": {
         "score": 90
       },
       "returns": "A"
     },
     {
-      "endpoint": "grade",
+      "procedure": "grade",
       "input": {
         "score": 85
       },
       "returns": "B"
     },
     {
-      "endpoint": "grade",
+      "procedure": "grade",
       "input": {
         "score": 72
       },
       "returns": "C"
     },
     {
-      "endpoint": "grade",
+      "procedure": "grade",
       "input": {
         "score": 55
       },
       "returns": "D"
     },
     {
-      "endpoint": "grade",
+      "procedure": "grade",
       "input": {
         "score": 10
       },

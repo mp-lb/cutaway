@@ -1,7 +1,7 @@
 {
   "description": "Text is ordered alphabetically, but can't be ordered against numbers.",
   "program": {
-    "endpoints": [
+    "procedures": [
       {
         "name": "comesFirst",
         "inputs": [
@@ -62,7 +62,7 @@
   },
   "calls": [
     {
-      "endpoint": "comesFirst",
+      "procedure": "comesFirst",
       "input": {
         "a": "apple",
         "b": "banana"
@@ -70,7 +70,7 @@
       "returns": true
     },
     {
-      "endpoint": "comesFirst",
+      "procedure": "comesFirst",
       "input": {
         "a": "b",
         "b": "a"
@@ -78,7 +78,7 @@
       "returns": false
     },
     {
-      "endpoint": "comesFirst",
+      "procedure": "comesFirst",
       "input": {
         "a": "same",
         "b": "same"
@@ -86,7 +86,7 @@
       "returns": false
     },
     {
-      "endpoint": "textBeforeNumber",
+      "procedure": "textBeforeNumber",
       "input": {
         "a": "x"
       },

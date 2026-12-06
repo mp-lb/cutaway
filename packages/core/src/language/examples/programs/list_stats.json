@@ -1,7 +1,7 @@
 {
   "description": "Sum, maximum, minimum and average of a list of numbers.",
   "program": {
-    "endpoints": [
+    "procedures": [
       {
         "name": "sum",
         "inputs": [
@@ -315,63 +315,63 @@
   },
   "calls": [
     {
-      "endpoint": "sum",
+      "procedure": "sum",
       "input": {
         "numbers": [1, 2, 3]
       },
       "returns": 6
     },
     {
-      "endpoint": "sum",
+      "procedure": "sum",
       "input": {
         "numbers": []
       },
       "returns": 0
     },
     {
-      "endpoint": "sum",
+      "procedure": "sum",
       "input": {
         "numbers": [1, "a"]
       },
       "error": "\"change by\" needs a number, but got text."
     },
     {
-      "endpoint": "maximum",
+      "procedure": "maximum",
       "input": {
         "numbers": [3, 9, 2]
       },
       "returns": 9
     },
     {
-      "endpoint": "maximum",
+      "procedure": "maximum",
       "input": {
         "numbers": [-5, -2]
       },
       "returns": -2
     },
     {
-      "endpoint": "maximum",
+      "procedure": "maximum",
       "input": {
         "numbers": []
       },
       "returns": null
     },
     {
-      "endpoint": "minimum",
+      "procedure": "minimum",
       "input": {
         "numbers": [3, 9, 2]
       },
       "returns": 2
     },
     {
-      "endpoint": "average",
+      "procedure": "average",
       "input": {
         "numbers": [1, 2, 3, 4]
       },
       "returns": 2.5
     },
     {
-      "endpoint": "average",
+      "procedure": "average",
       "input": {
         "numbers": []
       },

@@ -10,7 +10,7 @@ const style = (colourPrimary: string) => ({ colourPrimary });
  * so built-in blocks match the toolbox category they sit in.
  */
 const blockStyles = {
-  endpoint_blocks: style(blockColours.endpoints),
+  procedure_blocks: style(blockColours.procedures),
   output_blocks: style(blockColours.output),
   loop_blocks: style(blockColours.control),
   logic_blocks: style(blockColours.operators),

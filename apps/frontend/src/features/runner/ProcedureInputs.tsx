@@ -1,26 +1,26 @@
-import type { EndpointInput } from "@mp-lb/cutaway-core";
+import type { ProcedureInput } from "@mp-lb/cutaway-core";
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
 import { InputField } from "./InputField";
 
-type EndpointInputsProps = {
-  inputs: EndpointInput[];
+type ProcedureInputsProps = {
+  inputs: ProcedureInput[];
   values: Record<string, string>;
   errors: Record<string, string>;
   onChange: (input: string, value: string) => void;
 };
 
-/** One field per endpoint input, each suited to the input's type. */
-export function EndpointInputs({
+/** One field per procedure input, each suited to the input's type. */
+export function ProcedureInputs({
   inputs,
   values,
   errors,
   onChange,
-}: EndpointInputsProps) {
+}: ProcedureInputsProps) {
   if (inputs.length === 0) {
     return (
       <p className="text-sm text-muted-foreground">
-        This endpoint has no inputs.
+        This procedure has no inputs.
       </p>
     );
   }
