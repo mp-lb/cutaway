@@ -96,3 +96,23 @@
     @apply font-sans;
   }
 }
+
+/* Block palette (Blockly): a plain panel beside the canvas, with big accordion headers. */
+.blocklyFlyout:not(.blocklyTrashcanFlyout) {
+  border-right: 1px solid var(--border);
+}
+
+.blocklyFlyoutScrollbar,
+.blocklyMainWorkspaceScrollbar {
+  display: none;
+}
+
+.blocklyFlyout .cutawayPaletteHeader .blocklyText {
+  fill: #fff;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.cutawayPaletteHeader .blocklyFlyoutButtonShadow {
+  display: none;
+}
