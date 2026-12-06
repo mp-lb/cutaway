@@ -63,9 +63,9 @@ export function BlockEditor({
       databaseFlyout(currentCatalog.get()),
     );
 
+    loadWorkspace(workspace, initialRef.current);
     workspace.addChangeListener(Blockly.Events.disableOrphans);
 
-    let disposed = false;
     let lastSaved = "";
 
     const emitChange = () => {
@@ -77,18 +77,11 @@ export function BlockEditor({
       onChangeRef.current(saved as SerializedWorkspace);
     };
 
-    // Saving starts once everything has loaded, so a half-loaded workspace
-    // is never stored.
-    void loadWorkspace(workspace, initialRef.current, () => disposed).then(
-      (loaded) => {
-        if (!loaded) return;
-        workspace.addChangeListener((event: Blockly.Events.Abstract) => {
-          if (!event.isUiEvent) emitChange();
-        });
+    workspace.addChangeListener((event: Blockly.Events.Abstract) => {
+      if (!event.isUiEvent) emitChange();
+    });
 
-        emitChange();
-      },
-    );
+    emitChange();
 
     const resizeObserver = new ResizeObserver(() => {
       Blockly.svgResize(workspace);
@@ -97,7 +90,6 @@ export function BlockEditor({
     resizeObserver.observe(container);
 
     return () => {
-      disposed = true;
       resizeObserver.disconnect();
       workspace.dispose();
       workspaceRef.current = null;
