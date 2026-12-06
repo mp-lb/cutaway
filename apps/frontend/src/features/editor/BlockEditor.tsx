@@ -90,8 +90,10 @@ export function BlockEditor({
 
     emitChange();
 
-    const resizeObserver = new ResizeObserver(() => {
-      Blockly.svgResize(workspace);
+    // While the page is hidden its size is zero. Resizing to that would
+    // squash the view and lose where it was, so wait until it's shown.
+    const resizeObserver = new ResizeObserver(([entry]) => {
+      if (entry && entry.contentRect.width > 0) Blockly.svgResize(workspace);
     });
 
     resizeObserver.observe(container);
