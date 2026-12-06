@@ -59,15 +59,4 @@ describe("DataPanel", () => {
 
     expect(screen.getByLabelText("Delete row 2")).toBeInTheDocument();
   });
-
-  it("empties links when the linked row is deleted", async () => {
-    const user = userEvent.setup();
-
-    render(<Harness tableName="flavours" />);
-    await user.click(screen.getByLabelText("Delete row 8"));
-
-    expect(screen.getByRole("status")).toHaveTextContent(
-      'Emptied "flavour" on treats row 3, because it linked to flavours row 8.',
-    );
-  });
 });

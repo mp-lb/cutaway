@@ -21,7 +21,6 @@ const flavours = [
   "carrot",
   "strawberry",
   "coffee",
-  "caramel",
 ];
 
 const cakes: CakeRow[] = [
@@ -66,8 +65,8 @@ const cakes: CakeRow[] = [
 
 /**
  * Crumbs with its counter stocked and a little history: two placed orders
- * (whose cakes and treats have already come out of stock) and one basket
- * that hasn't been checked out yet.
+ * (whose slices have already come out of stock) and one basket that hasn't
+ * been checked out yet.
  */
 export const cakeShopDatabase = () =>
   buildDatabase(cakeShopSchema, [
@@ -99,21 +98,6 @@ export const cakeShopDatabase = () =>
         },
       ],
     ),
-    ["treats", { name: "Blueberry muffin", price: 3.5, in_stock: 12 }],
-    [
-      "treats",
-      { name: "Double chocolate cookie", flavour: 1, price: 2.5, in_stock: 20 },
-    ],
-    [
-      "treats",
-      { name: "Salted caramel brownie", flavour: 8, price: 3.75, in_stock: 6 },
-    ],
-    ["treats", { name: "Lemon macaron", flavour: 3, price: 2, in_stock: 2 }],
-    [
-      "treats",
-      { name: "Strawberry macaron", flavour: 6, price: 2, in_stock: 0 },
-    ],
-    ["treats", { name: "Coffee eclair", flavour: 7, price: 3, in_stock: 4 }],
     ["customers", { name: "Maya Patel", email: "maya@example.com" }],
     ["customers", { name: "Tom Okafor", email: "tom@example.com" }],
     ["customers", { name: "Lena Fischer", email: "lena@example.com" }],
@@ -125,7 +109,4 @@ export const cakeShopDatabase = () =>
     ["cake_items", { order: 2, cake: 4, whole: false, slices: 7, price: 38.5 }],
     ["cake_items", { order: 2, cake: 8, whole: false, slices: 3, price: 15 }],
     ["cake_items", { order: 3, cake: 1, whole: false, slices: 2, price: 12 }],
-    ["treat_items", { order: 1, treat: 1, quantity: 2, price: 7 }],
-    ["treat_items", { order: 2, treat: 5, quantity: 6, price: 12 }],
-    ["treat_items", { order: 3, treat: 2, quantity: 3, price: 7.5 }],
   ]);

@@ -37,12 +37,17 @@ export const cakeShopQueries: SavedQuery[] = [
     },
   },
   {
-    name: "treats_running_low",
+    name: "running_low",
     query: {
-      from: "treats",
+      from: "cakes",
       joins: [],
       filters: [
-        { table: "treats", column: "in_stock", operator: "at_most", value: 3 },
+        {
+          table: "cakes",
+          column: "slices_left",
+          operator: "at_most",
+          value: 3,
+        },
       ],
     },
   },

@@ -69,7 +69,7 @@ describe("the cake shop example", () => {
 
     expect(rowCount("available_cakes")).toBe(9);
     expect(rowCount("chocolate_cakes")).toBe(2);
-    expect(rowCount("treats_running_low")).toBe(2);
+    expect(rowCount("running_low")).toBe(2);
     expect(rowCount("cake_sales")).toBe(4);
   });
 
@@ -78,7 +78,7 @@ describe("the cake shop example", () => {
 
     const result = deleteRow(cakeShopDatabase(), "customers", 1);
 
-    // Maya, her order, its two cake items and its treat item.
-    expect(result.ok && result.effects).toHaveLength(5);
+    // Maya, her order and its two cake items.
+    expect(result.ok && result.effects).toHaveLength(4);
   });
 });

@@ -15,14 +15,13 @@ const link = (
 
 /**
  * Crumbs, the example cake shop. Cakes are one of a kind: each row is a real
- * cake in the counter, sold whole or by the slice. Treats are stocked items
- * with a quantity. A customer's order starts as a basket and is placed at
- * checkout.
+ * cake in the counter, sold whole or by the slice. A customer's order starts
+ * as a basket and is placed at checkout.
  *
  * Delete rules:
  * - Deleting a customer deletes their orders and those orders' items.
- * - A cake or treat can't be deleted once it's in an order.
- * - Deleting a flavour is refused while cakes use it, but treats just lose it.
+ * - A cake can't be deleted once it's in an order.
+ * - A flavour can't be deleted while a cake uses it.
  */
 export const cakeShopSchema: Schema = {
   tables: [
@@ -38,15 +37,6 @@ export const cakeShopSchema: Schema = {
         value("slices_left", "number"),
         value("whole_price", "number"),
         value("slice_price", "number"),
-      ],
-    },
-    {
-      name: "treats",
-      columns: [
-        value("name", "text", { unique: true }),
-        link("flavour", "flavours", "clear", false),
-        value("price", "number"),
-        value("in_stock", "number"),
       ],
     },
     {
@@ -70,15 +60,6 @@ export const cakeShopSchema: Schema = {
         link("cake", "cakes", "block"),
         value("whole", "boolean"),
         value("slices", "number"),
-        value("price", "number"),
-      ],
-    },
-    {
-      name: "treat_items",
-      columns: [
-        link("order", "orders", "cascade"),
-        link("treat", "treats", "block"),
-        value("quantity", "number"),
         value("price", "number"),
       ],
     },
