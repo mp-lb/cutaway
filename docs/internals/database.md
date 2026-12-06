@@ -79,7 +79,13 @@ A query is JSON, like a block program. It starts from one table, joins others, a
 
 - **Inputs.** A filter can compare with a named input instead of a fixed value, written `{ "input": "flavour" }`. Its type comes from the column; ids and links take a number. The SQL shows it as `:flavour`, and the query view has a "Try with" box to fill inputs in.
 
-Queries are saved by name, like prepared statements, and logic blocks run them by name. Renaming a table or column updates saved queries. Removing one leaves the query showing what's wrong. The query view also shows each query as SQL, to teach what a database would run.
+Queries are saved by name, like prepared statements, and logic blocks run them by name. Renaming a table or column updates saved queries. Removing one leaves the query showing what's wrong. A small code button beside "Delete query" shows the query as SQL in a dialog. It's kept out of the way so beginners aren't put off by it.
+
+The page keeps the basics simple, and leaves the deeper ideas to the table editor:
+
+- The design diagram draws links as plain arrows. The delete rule is set in the table editor, not shown on the diagram.
+- A link cell shows only the id it holds and the table it points into, never the other row's values. Seeing those takes a join, which is the point.
+- Query results put each table's columns under one coloured band with the table's name, tinted all the way down, so a join reads as tables side by side.
 
 ## Not built yet
 

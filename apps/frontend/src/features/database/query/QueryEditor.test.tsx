@@ -22,10 +22,13 @@ function Harness({ name }: { name: string }) {
 }
 
 describe("QueryEditor", () => {
-  it("runs a saved query and shows it as SQL", () => {
+  it("runs a saved query and shows it as SQL", async () => {
+    const user = userEvent.setup();
+
     render(<Harness name="available_cakes" />);
 
     expect(screen.getByText("9 rows")).toBeInTheDocument();
+    await user.click(screen.getByLabelText("Show as SQL"));
     expect(screen.getByText(/LEFT JOIN flavours/)).toHaveTextContent(
       "WHERE cakes.slices_left > 0;",
     );
@@ -41,6 +44,7 @@ describe("QueryEditor", () => {
     expect(screen.getAllByLabelText("Remove filter")).toHaveLength(1);
     expect(screen.queryByText("Try with")).not.toBeInTheDocument();
     expect(screen.getByText("9 rows")).toBeInTheDocument();
+    await user.click(screen.getByLabelText("Show as SQL"));
     expect(screen.getByText(/SELECT \*/)).toHaveTextContent(
       "SELECT * FROM cakes WHERE cakes.slices_left > 0;",
     );

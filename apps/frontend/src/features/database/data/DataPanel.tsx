@@ -115,7 +115,6 @@ export function DataPanel({ table, editor }: DataPanelProps) {
                   <TableCell key={column.name}>
                     <CellView
                       column={column}
-                      database={editor.database}
                       value={row[column.name] ?? null}
                     />
                   </TableCell>

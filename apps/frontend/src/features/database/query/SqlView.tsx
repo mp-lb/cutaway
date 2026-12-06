@@ -1,9 +1,45 @@
-/** The query written as SQL, to show what a database would run. */
+import { CodeIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+
+/**
+ * The query written as SQL, behind a small button. It's out of the way on
+ * purpose: it's for the curious, not something a beginner needs.
+ */
 export function SqlView({ sql }: { sql: string }) {
   return (
-    <details className="rounded-xl border bg-muted/40 text-sm">
-      <summary className="cursor-pointer px-3 py-2 font-medium">As SQL</summary>
-      <pre className="overflow-x-auto px-3 pb-3 font-mono text-xs">{sql}</pre>
-    </details>
+    <Dialog>
+      <DialogTrigger
+        render={
+          <Button
+            aria-label="Show as SQL"
+            size="icon-sm"
+            title="Show as SQL"
+            type="button"
+            variant="ghost"
+          />
+        }
+      >
+        <CodeIcon />
+      </DialogTrigger>
+      <DialogContent className="sm:max-w-xl">
+        <DialogHeader>
+          <DialogTitle>As SQL</DialogTitle>
+          <DialogDescription>
+            This is how the query would be written for a real database.
+          </DialogDescription>
+        </DialogHeader>
+        <pre className="overflow-x-auto rounded-lg bg-muted p-3 font-mono text-xs">
+          {sql}
+        </pre>
+      </DialogContent>
+    </Dialog>
   );
 }

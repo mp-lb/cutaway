@@ -30,7 +30,7 @@ type QueryEditorProps = {
   editor: DatabaseEditor;
 };
 
-/** Builds a saved query from dropdowns, with its results and SQL below. */
+/** Builds a saved query from dropdowns, with its results below. */
 export function QueryEditor({ saved, editor }: QueryEditorProps) {
   const { schema } = editor.database;
   const { query } = saved;
@@ -64,8 +64,12 @@ export function QueryEditor({ saved, editor }: QueryEditorProps) {
           onCommit={(name) => editor.renameQuery(saved.name, name)}
           value={saved.name}
         />
+        <div className="ml-auto" />
+        {problems.length === 0 ? (
+          <SqlView sql={queryToSql(schema, query)} />
+        ) : null}
         <Button
-          className="ml-auto text-destructive"
+          className="text-destructive"
           onClick={() => editor.removeQuery(saved.name)}
           size="sm"
           type="button"
@@ -199,7 +203,6 @@ export function QueryEditor({ saved, editor }: QueryEditorProps) {
               {outcome.result.rows.length === 1 ? "row" : "rows"}
               {outcome.result.truncated ? " (only the first are shown)" : ""}
             </h3>
-            <SqlView sql={queryToSql(schema, query)} />
             {outcome.result.rows.length > 0 ? (
               <ResultTable result={outcome.result} schema={schema} />
             ) : (
