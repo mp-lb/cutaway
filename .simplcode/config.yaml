@@ -3,3 +3,7 @@ type: github
 remote: mp-lb/cutaway
 emoji: 🍰
 description: Educational visual full-stack playground for database design, indexing, querying, block-based business logic, auto-generated form UIs, and agent tool calls.
+tags:
+- mp-lb
+- fssstack
+- arcnet
