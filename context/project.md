@@ -4,7 +4,7 @@ Cutaway (`cutaway`, 🍰) is an educational visual full-stack playground for dat
 
 ### Workspace
 
-- `apps/frontend` (`@mp-lb/cutaway-frontend`) — React + Vite + Tailwind + shadcn/ui web app (preset `b38BG1LyK`, MAP Lab `ui-states` augmentation).
+- `apps/frontend` (`@mp-lb/cutaway-frontend`) — React + Vite + Tailwind + shadcn/ui web app (preset `b38BG1LyK`, Shad loading states from `ui-states`).
 - `apps/backend` (`@mp-lb/cutaway-backend`) — Fastify + tRPC backend service.
 - `packages/core` (`@mp-lb/cutaway-core`) — Shared domain logic and schemas.
 - `packages/server` (`@mp-lb/cutaway-server`) — Shared server context, tRPC instance, logger, and errors.

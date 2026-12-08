@@ -38,7 +38,7 @@ Cutaway (`cutaway`, 🍰) is an educational visual full-stack playground for dat
 
 ### Workspace
 
-- `apps/frontend` (`@mp-lb/cutaway-frontend`) — React + Vite + Tailwind + shadcn/ui web app (preset `b38BG1LyK`, MAP Lab `ui-states` augmentation).
+- `apps/frontend` (`@mp-lb/cutaway-frontend`) — React + Vite + Tailwind + shadcn/ui web app (preset `b38BG1LyK`, Shad loading states from `ui-states`).
 - `apps/backend` (`@mp-lb/cutaway-backend`) — Fastify + tRPC backend service.
 - `packages/core` (`@mp-lb/cutaway-core`) — Shared domain logic and schemas.
 - `packages/server` (`@mp-lb/cutaway-server`) — Shared server context, tRPC instance, logger, and errors.
@@ -67,9 +67,9 @@ Use `FullScreenLoading` from `@/components/ui-states/full-screen-loading` for fu
 
 ## Standards and extensions
 
-When asked to “read the xyz standard”, list the available standards with `fm ls standards --store mp-lb/fssstack`, then read the matching file with `fm read standards/<file>.md --store mp-lb/fssstack`. Read the relevant guidance before changing the corresponding code; do not guess a filename when the match is unclear.
+When asked to “read the xyz standard”, list the available standards with `fm ls shared/fssstack/standards --store mp-lb/stackforge`, then read the matching file with `fm read shared/fssstack/standards/<file>.md --store mp-lb/stackforge`. Read the relevant guidance before changing the corresponding code; do not guess a filename when the match is unclear.
 
-Discover extensions with `fm ls extensions --store mp-lb/fssstack`, then read `fm read extensions/<extension>/README.md --store mp-lb/fssstack` for setup or updates. Follow the installed project's configuration and preserve its specific behavior.
+Discover extensions with `fm ls shared/fssstack/extensions --store mp-lb/stackforge`, then read `fm read shared/fssstack/extensions/<extension>/README.md --store mp-lb/stackforge` for setup or updates. Follow the installed project's configuration and preserve its specific behavior.
 
 Read guidance remotely as needed. Do not create a project Forum store or `.forum/` documentation sync configuration, or install local mirrors of standards, extensions, skills or examples. Keep project-specific documentation in `docs/`.
 
@@ -115,9 +115,9 @@ This project's docs live under `docs/` with a fixed layout — keep to it:
   lives here. When you write a doc about how something works, it goes in
   `docs/internals/`, never loose at the root.
 - **Shared standards and extensions** live in Forum. Read them directly from
-  `mp-lb/fssstack` (under `standards/` and `extensions/`).
+  `mp-lb/stackforge` (under `shared/fssstack/standards/` and `shared/fssstack/extensions/`).
 - **`docs/public/`** *(libraries only)* — the opt-in published surface the docs
-  site renders (see `fm read standards/libs.md --store mp-lb/fssstack`). Everything else in `docs/` is
+  site renders (see `fm read shared/fssstack/standards/libs.md --store mp-lb/stackforge`). Everything else in `docs/` is
   unpublished by default.
 
 The project documentation block states whether `docs/` syncs to a dedicated
@@ -144,9 +144,9 @@ CLI reference: https://ui.shadcn.com/docs/cli.
 
 ### Loading UI
 
-When the Shad augmentation is installed, use its `FullScreenLoading` and dot-matrix loader for full-screen application/session readiness and root Suspense gates. Keep inline loaders inline and preserve the project theme. Electron offline recovery must use packaged assets, independently of the hosted frontend.
+Use Shad's `FullScreenLoading` and dot-matrix loader for full-screen application/session readiness and root Suspense gates. Keep inline loaders inline and preserve the project theme. Electron offline recovery must use packaged assets, independently of the hosted frontend.
 
-Read `fm read shad.md --store mp-lb/augmentations` for registry installation and verification.
+Read `fm read shared/fssstack/extensions/shad/README.md --store mp-lb/stackforge` for registry installation and verification.
 
 
 <!-- arcnet -->
@@ -157,7 +157,7 @@ This project uses ArcNet. `.arcnet/arcnet.yaml` records its configured sources, 
 
 Keep deployment build paths, runtime entrypoints, health settings and domains aligned with the actual applications. Local databases are not automatically deployment services. Verify the relevant workflow and runtime result after delivery.
 
-Setup and updates: `fm read extensions/arcnet/README.md --store mp-lb/fssstack` and `fm read SETUP.md --store mp-lb/arcnet`.
+Setup and updates: `fm read shared/fssstack/extensions/arcnet/README.md --store mp-lb/stackforge` and `fm read arcnet-setup/setup.md --store mp-lb/stackforge`.
 
 ## ArcNet secrets and variables
 
@@ -169,9 +169,9 @@ These delivery sources are distinct from local `.env` secrets and `.env.local` n
 
 ## Desktop releases
 
-Desktop release support is available even when this project has no Electron app. The managed desktop workflow is installed during setup and skips when no app exists; do not add signing consumers to ordinary validation merely for readiness. When adding Electron, follow `fm read desktop-releases.md --store mp-lb/arcnet` for app metadata and release credentials; the existing workflow discovers the app at runtime and, on each push to `main`, releases it when its installer inputs changed, versioned from the run number. Every desktop app uses this managed workflow; when adopting ArcNet with an existing desktop app, replace its custom release workflow. Desktop releases do not require hosted services. Electron Kit and the FSS Stack extension own runtime integration.
+Desktop release support is available even when this project has no Electron app. The managed desktop workflow is installed during setup and skips when no app exists; do not add signing consumers to ordinary validation merely for readiness. When adding Electron, follow `fm read shared/arcnet/desktop-releases.md --store mp-lb/stackforge` for app metadata and release credentials; the existing workflow discovers the app at runtime and, on each push to `main`, releases it when its installer inputs changed, versioned from the run number. Every desktop app uses this managed workflow; when adopting ArcNet with an existing desktop app, replace its custom release workflow. Desktop releases do not require hosted services. Electron Kit and the FSS Stack extension own runtime integration.
 
 
 ## Delivery
 
-Push `main` to run the configured delivery workflows for applications and packages. Check GitHub Actions and follow any project-specific release exceptions.
+Push `main` to run the configured delivery workflows for applications and packages. Check GitHub Actions and follow any project-specific release exceptions. A new Cloud Run custom domain gets its HTTPS certificate 15–60 minutes after the first deploy; until then connections to it fail, which is expected.
