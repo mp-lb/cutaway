@@ -9,7 +9,6 @@ read them from their stores rather than copying them into this project.
 - [Cake shop example](internals/cake-shop.md): Crumbs, the example app, its data model and its API.
 - [Visual database design](internals/database.md): the table and link model, the data engine, and how deletes are explained.
 - [Delivery policy](delivery-policy.md) — Eager commit and push policy for this repository.
-- [FSS Stack audit process](../audit.md) — Process for comparing this workspace against a freshly generated FSS Stack reference.
 
 The frontend examples in `docs/internals/examples/frontend/` are starting
 points to adapt, not code to import directly.

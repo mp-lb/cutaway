@@ -26,7 +26,6 @@ Use `FullScreenLoading` from `@/components/ui-states/full-screen-loading` for fu
 - **Keys and syncing:** GitHub Actions secrets on `mp-lb/cutaway` hold the decryption keys for CI. Refresh committed snapshots with `pnpm exec arcnet secrets sync` and `pnpm exec arcnet variables sync`.
 - **Local use:** Verify local decryption with `pnpm exec arcnet env check --password` and run commands with mapped secrets using `pnpm exec arcnet env run --consumer <name> -- <command>`. Keep local-only secrets in untracked `.env` and non-secret local defaults in tracked `.env.local`; never commit plaintext secrets.
 
-### Policies and audits
+### Policies
 
 - Follow [docs/delivery-policy.md](docs/delivery-policy.md) (Eager delivery policy).
-- Follow [audit.md](audit.md) when running an FSS Stack structure audit.
