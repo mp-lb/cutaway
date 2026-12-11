@@ -1,0 +1,9 @@
+slug: cutaway
+type: github
+remote: mp-lb/cutaway
+emoji: 🍰
+description: A visual playground for seeing how full-stack apps work.
+tags:
+  - mp-lb
+  - fssstack
+  - arcnet
