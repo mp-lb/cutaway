@@ -1,7 +1,7 @@
 type: fssstack
 name: Cutaway
 emoji: 🍰
-description: "Educational visual full-stack playground for database design, indexing, querying, block-based business logic, auto-generated form UIs, and agent tool calls."
+description: "A visual playground for seeing how full-stack apps work."
 githubRepository: mp-lb/cutaway
 projectSlug: cutaway
 packagePrefix: "@mp-lb"
