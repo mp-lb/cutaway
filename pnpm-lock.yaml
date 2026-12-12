@@ -9,8 +9,8 @@ importers:
   .:
     devDependencies:
       '@mp-lb/arcnet':
-        specifier: 0.7.52
-        version: 0.7.52
+        specifier: 0.7.57
+        version: 0.7.57
       '@mp-lb/forum-cli':
         specifier: 0.1.73
         version: 0.1.73(@trpc/server@11.36.3(fastify@5.12.8)(typescript@5.9.3))(typescript@5.9.3)
@@ -894,8 +894,8 @@ packages:
     resolution: {integrity: sha512-rgR9yxSaAJ+bcsi/XroT/S2AfPiIWloXAnrdfYSCms9ivVju0ishu/wW0J21Ho6+ZOR1r7RyeRbjiRuF87ix5Q==}
     engines: {node: '>=20'}
 
-  '@mp-lb/arcnet@0.7.52':
-    resolution: {integrity: sha512-Kuda8x7c9IlLfNmMWF1P4oQqcxBkGZ+l7ShDDcuJMwFKlkkCwfcNLGTI1/SGx/zgJlfy9shvxqPIKSNHmeBgKg==}
+  '@mp-lb/arcnet@0.7.57':
+    resolution: {integrity: sha512-EvRXbwsSfFVTN3rrHa6QISqoOvwmCCAiviGjxUvfBt3J0S8uveoCQqA+aw3Rpfqch6MMfeNxYtaSrZYka27L6w==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -4412,7 +4412,7 @@ snapshots:
       '@modelcontextprotocol/core': 2.4.0
       zod: 4.4.3
 
-  '@mp-lb/arcnet@0.7.52':
+  '@mp-lb/arcnet@0.7.57':
     dependencies:
       '@mp-lb/code-signing': 0.1.1
       '@mp-lb/forum-secrets': 0.2.7
