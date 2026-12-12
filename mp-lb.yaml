@@ -1,0 +1,12 @@
+# MAP Lab repo manifest. Edit this file; .simplkode/config.yaml is derived from it.
+slug: cutaway
+name: Cutaway
+type: github
+remote: mp-lb/cutaway
+emoji: 🍰
+description: A visual playground for seeing how full-stack apps work.
+tags:
+  - mp-lb
+  - fssstack
+  - arcnet
+  - featured
