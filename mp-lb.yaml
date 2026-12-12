@@ -11,3 +11,12 @@ tags:
   - fssstack
   - arcnet
   - featured
+icon:
+  background: periwinkle
+  foreground: ink
+  pixels:
+    - "#####"
+    - "....."
+    - "####."
+    - "....."
+    - "###.."
