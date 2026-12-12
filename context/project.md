@@ -20,8 +20,8 @@ Use `FullScreenLoading` from `@/components/ui-states/full-screen-loading` for fu
 
 - **Selected capabilities:** shared secrets and variables (minimal setup) plus the preinstalled managed desktop release workflow (which skips cleanly when no Electron app is present). Package releases and hosted application deployments are not selected.
 - **Forum sources (`mp-lb/mp-lb`):**
-  - Secrets: `/admin/standard-secrets.json.enc` (`ARCNET_STANDARD_SECRETS_KEY`) and `/projects/cutaway/secrets.json.enc` (`ARCNET_PROJECT_SECRETS_KEY`).
-  - Variables: `/admin/standard-variables.json` and `/projects/cutaway/variables.json`.
+  - Secrets: `/admin/standard-secrets.json.enc` (`ARCNET_STANDARD_SECRETS_KEY`) and `/repos/cutaway/secrets.json.enc` (`ARCNET_PROJECT_SECRETS_KEY`).
+  - Variables: `/admin/standard-variables.json` and `/repos/cutaway/variables.json`.
 - **Consumers and snapshots:** `.arcnet/arcnet.yaml` defines the sources and currently has `consumers: {}`. Encrypted secret snapshots live in `.arcnet/secrets/*.json.enc` and variable snapshots live in `.arcnet/variables/*.json`.
 - **Keys and syncing:** GitHub Actions secrets on `mp-lb/cutaway` hold the decryption keys for CI. Refresh committed snapshots with `pnpm exec arcnet secrets sync` and `pnpm exec arcnet variables sync`.
 - **Local use:** Verify local decryption with `pnpm exec arcnet env check --password` and run commands with mapped secrets using `pnpm exec arcnet env run --consumer <name> -- <command>`. Keep local-only secrets in untracked `.env` and non-secret local defaults in tracked `.env.local`; never commit plaintext secrets.

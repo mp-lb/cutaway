@@ -6,7 +6,7 @@ variables:
   store: mp-lb/mp-lb
   paths:
     - /admin/standard-variables.json
-    - /projects/cutaway/variables.json
+    - /repos/cutaway/variables.json
 vercel:
   dnsZone: mp-lb.dev
   sites:
@@ -22,7 +22,7 @@ secrets:
       path: /admin/standard-secrets.json.enc
     - key: ARCNET_PROJECT_SECRETS_KEY
       store: mp-lb/mp-lb
-      path: /projects/cutaway/secrets.json.enc
+      path: /repos/cutaway/secrets.json.enc
   consumers:
     deploy:
       CLOUDFLARE_API_TOKEN: CLOUDFLARE_API_TOKEN
