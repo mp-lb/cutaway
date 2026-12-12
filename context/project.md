@@ -28,4 +28,3 @@ Use `FullScreenLoading` from `@/components/ui-states/full-screen-loading` for fu
 
 ### Policies
 
-- Follow [docs/delivery-policy.md](docs/delivery-policy.md) (Eager delivery policy).
