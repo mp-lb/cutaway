@@ -9,11 +9,11 @@ importers:
   .:
     devDependencies:
       '@mp-lb/arcnet':
-        specifier: 0.7.59
-        version: 0.7.59
+        specifier: 0.7.64
+        version: 0.7.64
       '@mp-lb/forum-cli':
-        specifier: 0.1.73
-        version: 0.1.73(@trpc/server@11.36.3(fastify@5.12.8)(typescript@5.9.3))(typescript@5.9.3)
+        specifier: 0.1.146
+        version: 0.1.146(@trpc/server@11.7.1(typescript@5.9.3))(typescript@5.9.3)
       '@mp-lb/fssstack-config':
         specifier: 0.3.1
         version: 0.3.1(@typescript-eslint/parser@8.59.3(eslint@9.39.4(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.4(jiti@2.7.0))(prettier@3.8.3)(typescript@5.9.3)
@@ -894,8 +894,8 @@ packages:
     resolution: {integrity: sha512-rgR9yxSaAJ+bcsi/XroT/S2AfPiIWloXAnrdfYSCms9ivVju0ishu/wW0J21Ho6+ZOR1r7RyeRbjiRuF87ix5Q==}
     engines: {node: '>=20'}
 
-  '@mp-lb/arcnet@0.7.59':
-    resolution: {integrity: sha512-3Ta028HtxjWEVY/VV9p3vTFWph+Z82C0sFLs2ApLfAAahDMXUQm87kOilMhDRRZAoa8RBAtBKdPRf1R/KqInLw==}
+  '@mp-lb/arcnet@0.7.64':
+    resolution: {integrity: sha512-Zr39OFNhIrq0UF13LTC9lDNYCynMXqztob0QiVy/4MPodVcSEU5h+VbzbvQnZmjo9a+JWWHA7T4I0yVvUHZzIw==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -904,8 +904,10 @@ packages:
     engines: {node: '>=22'}
     hasBin: true
 
-  '@mp-lb/forum-cli@0.1.73':
-    resolution: {integrity: sha512-+H9Ri56u3IGpb3TmBoBimCdM3NTJqVnBe73D5Dhk8b16AlAAfxy7/GELva9eyJy3XBT47ZW07zFHg/Cv6f3hWw==}
+  '@mp-lb/forum-cli@0.1.146':
+    resolution: {integrity: sha512-cN3frcdcgJcqA1cYLdcxkuRN4UQDWCF7eRqjTeHN+B4a/xjPXG97uPD/F2Fg5FaQUjIP4PsHGH1uvfmHHBVWgQ==}
+    engines: {node: '>=20'}
+    os: [darwin, linux]
     hasBin: true
 
   '@mp-lb/forum-secrets@0.2.7':
@@ -1259,38 +1261,11 @@ packages:
     peerDependencies:
       '@testing-library/dom': '>=7.21.4'
 
-  '@trpc/client@11.36.3':
-    resolution: {integrity: sha512-kddSGp67goYu/4LYA2QK7a+laekX8t9a30OOoLyc17Ds9AOKvUt4+c86OvQ02JheSxSLmqv/YLXNM3V4LaBLtA==}
-    peerDependencies:
-      '@trpc/server': 11.36.3
-      typescript: '>=5.7.2'
-
   '@trpc/client@11.7.1':
     resolution: {integrity: sha512-uOnAjElKI892/U6aQMcBHYs3x7mme3Cvv1F87ytBL56rBvs7+DyK7r43zgaXKf13+GtPEI6ex5xjVUfyDW8XcQ==}
     peerDependencies:
       '@trpc/server': 11.7.1
       typescript: '>=5.7.2'
-
-  '@trpc/server@11.36.3':
-    resolution: {integrity: sha512-o9BzA+SIImH1q8XGrRyqYBPq+LP46JChsEPqttx21v+fdFsCHhqZuEuQ/yf/GWG9GCCA88CY53ZUyQhVKcsQNQ==}
-    peerDependencies:
-      '@types/aws-lambda': '*'
-      '@types/express': '*'
-      '@types/ws': '*'
-      fastify: '*'
-      next: '*'
-      typescript: '>=5.7.2'
-    peerDependenciesMeta:
-      '@types/aws-lambda':
-        optional: true
-      '@types/express':
-        optional: true
-      '@types/ws':
-        optional: true
-      fastify:
-        optional: true
-      next:
-        optional: true
 
   '@trpc/server@11.7.1':
     resolution: {integrity: sha512-N3U8LNLIP4g9C7LJ/sLkjuPHwqlvE3bnspzC4DEFVdvx2+usbn70P80E3wj5cjOTLhmhRiwJCSXhlB+MHfGeCw==}
@@ -2308,9 +2283,6 @@ packages:
   graceful-fs@4.2.12:
     resolution: {integrity: sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw==}
 
-  growly@1.3.0:
-    resolution: {integrity: sha512-+xGQY0YyAWCnqy7Cd++hc2JqMYzlm0dG30Jd0beaA64sROr8C4nt8Yc9V5Ro3avlSUDTN0ulqP/VBKi1/lLygw==}
-
   has-bigints@1.1.0:
     resolution: {integrity: sha512-R3pbpkcIqv2Pm3dUwgjclDRVmWpTJW2DcMzcIhEXEx1oh/CEMObMm3KLmRJOdvhM7o4uQBnwr8pzRK2sJWIqfg==}
     engines: {node: '>= 0.4'}
@@ -2834,9 +2806,6 @@ packages:
     resolution: {integrity: sha512-pyFS63ptit/P5WqUkt+UUfe+4oevH+bFeIiPPdfb0pFeYEu/1ELnJu5l+5EcTKYL5M7zaAa7S8ddywgXypqKCw==}
     engines: {node: '>= 0.4'}
 
-  node-notifier@10.0.1:
-    resolution: {integrity: sha512-YX7TSyDukOZ0g+gmzjB6abKu+hTGvO8+8+gIFDsRCU2t8fLV/P2unmt+LGFaIa4y64aX98Qksa97rgz4vMNeLQ==}
-
   node-releases@2.0.46:
     resolution: {integrity: sha512-GYVXHE2KnrzAfsAjl4uP++evGFCrAU1jta4ubEjIG7YWt/64Gqv66a30yKwWczVjA6j3bM4nBwH7Pk1JmDHaxQ==}
     engines: {node: '>=18'}
@@ -3291,9 +3260,6 @@ packages:
     resolution: {integrity: sha512-7++dFhtcx3353uBaq8DDR4NuxBetBzC7ZQOhmTQInHEd6bSrXdiEyzCvG07Z44UYdLShWUyXt5M/yhz8ekcb1A==}
     engines: {node: '>=8'}
 
-  shellwords@0.1.1:
-    resolution: {integrity: sha512-vFwSUfQvqybiICwZY5+DAWIPLKsWO31Q91JSKl3UYv+K5c2QRPzn0qzec6QPu1Qc9eHYItiP3NdJqNVqetYAww==}
-
   side-channel-list@1.0.1:
     resolution: {integrity: sha512-mjn/0bi/oUURjc5Xl7IaWi/OJJJumuoJFQJfDDyO46+hBWsfaVM65TBHq2eoZBhzl9EchxOijpkbRC8SVBQU0w==}
     engines: {node: '>= 0.4'}
@@ -3601,11 +3567,6 @@ packages:
 
   util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
-
-  uuid@8.3.2:
-    resolution: {integrity: sha512-+NYs2QeMWy+GWFOEm9xnn6HCDp0l7QBD7ml8zLUmJ+93Q5NF0NocErnwkTkXVFNiX3/fpC6afS8Dhb/gz7R7eg==}
-    deprecated: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
-    hasBin: true
 
   validate-npm-package-name@7.0.2:
     resolution: {integrity: sha512-hVDIBwsRruT73PbK7uP5ebUt+ezEtCmzZz3F59BSr2F6OVFnJ/6h8liuvdLrQ88Xmnk6/+xGGuq+pG9WwTuy3A==}
@@ -4412,7 +4373,7 @@ snapshots:
       '@modelcontextprotocol/core': 2.4.0
       zod: 4.4.3
 
-  '@mp-lb/arcnet@0.7.59':
+  '@mp-lb/arcnet@0.7.64':
     dependencies:
       '@mp-lb/code-signing': 0.1.1
       '@mp-lb/forum-secrets': 0.2.7
@@ -4426,13 +4387,12 @@ snapshots:
       commander: 14.0.3
       zod: 4.4.1
 
-  '@mp-lb/forum-cli@0.1.73(@trpc/server@11.36.3(fastify@5.12.8)(typescript@5.9.3))(typescript@5.9.3)':
+  '@mp-lb/forum-cli@0.1.146(@trpc/server@11.7.1(typescript@5.9.3))(typescript@5.9.3)':
     dependencies:
-      '@trpc/client': 11.36.3(@trpc/server@11.36.3(fastify@5.12.8)(typescript@5.9.3))(typescript@5.9.3)
+      '@trpc/client': 11.7.1(@trpc/server@11.7.1(typescript@5.9.3))(typescript@5.9.3)
       commander: 15.1.0
       enquirer: 2.4.1
       ignore: 7.0.5
-      node-notifier: 10.0.1
       superjson: 2.2.6
       yaml: 2.9.1
     transitivePeerDependencies:
@@ -4717,21 +4677,10 @@ snapshots:
     dependencies:
       '@testing-library/dom': 10.4.2
 
-  '@trpc/client@11.36.3(@trpc/server@11.36.3(fastify@5.12.8)(typescript@5.9.3))(typescript@5.9.3)':
-    dependencies:
-      '@trpc/server': 11.36.3(fastify@5.12.8)(typescript@5.9.3)
-      typescript: 5.9.3
-
   '@trpc/client@11.7.1(@trpc/server@11.7.1(typescript@5.9.3))(typescript@5.9.3)':
     dependencies:
       '@trpc/server': 11.7.1(typescript@5.9.3)
       typescript: 5.9.3
-
-  '@trpc/server@11.36.3(fastify@5.12.8)(typescript@5.9.3)':
-    dependencies:
-      typescript: 5.9.3
-    optionalDependencies:
-      fastify: 5.12.8
 
   '@trpc/server@11.7.1(typescript@5.9.3)':
     dependencies:
@@ -5981,8 +5930,6 @@ snapshots:
 
   graceful-fs@4.2.12: {}
 
-  growly@1.3.0: {}
-
   has-bigints@1.1.0: {}
 
   has-flag@4.0.0: {}
@@ -6435,15 +6382,6 @@ snapshots:
       es-errors: 1.3.0
       object.entries: 1.1.9
       semver: 6.3.1
-
-  node-notifier@10.0.1:
-    dependencies:
-      growly: 1.3.0
-      is-wsl: 2.2.0
-      semver: 7.8.0
-      shellwords: 0.1.1
-      uuid: 8.3.2
-      which: 2.0.2
 
   node-releases@2.0.46: {}
 
@@ -6919,8 +6857,6 @@ snapshots:
 
   shebang-regex@3.0.0: {}
 
-  shellwords@0.1.1: {}
-
   side-channel-list@1.0.1:
     dependencies:
       es-errors: 1.3.0
@@ -7243,8 +7179,6 @@ snapshots:
       react: 19.3.1
 
   util-deprecate@1.0.2: {}
-
-  uuid@8.3.2: {}
 
   validate-npm-package-name@7.0.2: {}
 
