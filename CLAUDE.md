@@ -149,9 +149,12 @@ Use the shared theme tokens and existing component variants for colors, typograp
 
 CLI reference: https://ui.shadcn.com/docs/cli.
 
-### Loading UI
+### Loading and not-found UI
 
 Use Shad's `FullScreenLoading` and dot-matrix loader for full-screen application/session readiness and root Suspense gates. Keep inline loaders inline and preserve the repo theme. Electron offline recovery must use packaged assets, independently of the hosted frontend.
+
+Render Shad's `PageNotFound` from the router's catch-all route instead of redirecting unknown URLs home.
+
 
 
 
@@ -174,7 +177,8 @@ These delivery sources are distinct from local `.env` secrets and `.env.local` n
 
 ## Desktop releases
 
-Desktop release support is available even when this repo has no Electron app. The managed desktop workflow is installed during setup and skips when no app exists; do not add signing consumers to ordinary validation merely for readiness. When an Electron app is added, the existing workflow discovers the app at runtime and, on each push to `main`, releases it when its installer inputs changed, versioned from the run number. Desktop releases do not require hosted services.
+Desktop release support is available even when this repo has no desktop app. The managed desktop workflow is installed during setup and skips when no app exists; do not add signing consumers to ordinary validation merely for readiness. When an Electron or Tauri app is added, the existing workflow discovers the app at runtime and, on each push to `main`, releases it when its installer inputs changed, versioned from the run number. Desktop releases do not require hosted services.
+
 
 
 
