@@ -1,4 +1,6 @@
-import { Navigate, Route, Routes } from "react-router";
+import { Link, Navigate, Route, Routes } from "react-router";
+import { buttonVariants } from "@/components/ui/button";
+import { PageNotFound } from "@/components/ui-states/page-not-found";
 import { DesignView } from "@/features/database/DesignView";
 import { QueryView } from "@/features/database/QueryView";
 import { AppLayout } from "./AppLayout";
@@ -15,7 +17,18 @@ export function App() {
           <Route element={<QueryView />} path="query" />
         </Route>
       </Route>
-      <Route element={<Navigate replace to="/" />} path="*" />
+      <Route
+        element={
+          <PageNotFound
+            action={
+              <Link className={buttonVariants()} to="/">
+                Go home
+              </Link>
+            }
+          />
+        }
+        path="*"
+      />
     </Routes>
   );
 }
