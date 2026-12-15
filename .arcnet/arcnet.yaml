@@ -3,7 +3,7 @@ project: cutaway
 repository: mp-lb/cutaway
 environment: mp-lb
 variables:
-  store: mp-lb/mp-lb
+  store: mplb/mplb
   paths:
     - /admin/standard-variables.json
     - /repos/cutaway/variables.json
@@ -18,10 +18,10 @@ vercel:
 secrets:
   sources:
     - key: ARCNET_STANDARD_SECRETS_KEY
-      store: mp-lb/mp-lb
+      store: mplb/mplb
       path: /admin/standard-secrets.json.enc
     - key: ARCNET_PROJECT_SECRETS_KEY
-      store: mp-lb/mp-lb
+      store: mplb/mplb
       path: /repos/cutaway/secrets.json.enc
   consumers:
     deploy:

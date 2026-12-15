@@ -56,7 +56,7 @@ Use `FullScreenLoading` from `@/components/ui-states/full-screen-loading` for fu
 ### ArcNet capabilities and secrets
 
 - **Selected capabilities:** shared secrets and variables (minimal setup) plus the preinstalled managed desktop release workflow (which skips cleanly when no Electron app is present). Package releases and hosted application deployments are not selected.
-- **Forum sources (`mp-lb/mp-lb`):**
+- **Forum sources (`mplb/mplb`):**
   - Secrets: `/admin/standard-secrets.json.enc` (`ARCNET_STANDARD_SECRETS_KEY`) and `/repos/cutaway/secrets.json.enc` (`ARCNET_PROJECT_SECRETS_KEY`).
   - Variables: `/admin/standard-variables.json` and `/repos/cutaway/variables.json`.
 - **Consumers and snapshots:** `.arcnet/arcnet.yaml` defines the sources and currently has `consumers: {}`. Encrypted secret snapshots live in `.arcnet/secrets/*.json.enc` and variable snapshots live in `.arcnet/variables/*.json`.
