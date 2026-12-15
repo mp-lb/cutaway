@@ -15,6 +15,9 @@ vercel:
       projectName: arcnet.cutaway.frontend
       root: apps/frontend
       domain: cutaway.mp-lb.dev
+      aliases:
+        - domain: cutaway.mplb.dev
+          dnsZone: mplb.dev
 secrets:
   sources:
     - key: ARCNET_STANDARD_SECRETS_KEY
