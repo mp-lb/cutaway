@@ -8,16 +8,16 @@ variables:
     - /admin/standard-variables.json
     - /repos/cutaway/variables.json
 vercel:
-  dnsZone: mp-lb.dev
+  dnsZone: mplb.dev
   sites:
     frontend:
       mode: new
       projectName: arcnet.cutaway.frontend
       root: apps/frontend
-      domain: cutaway.mp-lb.dev
+      domain: cutaway.mplb.dev
       aliases:
-        - domain: cutaway.mplb.dev
-          dnsZone: mplb.dev
+        - domain: cutaway.mp-lb.dev
+          dnsZone: mp-lb.dev
 secrets:
   sources:
     - key: ARCNET_STANDARD_SECRETS_KEY
