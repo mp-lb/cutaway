@@ -27,5 +27,3 @@ Use `FullScreenLoading` from `@/components/ui-states/full-screen-loading` for fu
 - **Local use:** Verify local decryption with `pnpm exec arcnet env check --password` and run commands with mapped secrets using `pnpm exec arcnet env run --consumer <name> -- <command>`. Keep local-only secrets in untracked `.env` and non-secret local defaults in tracked `.env.local`; never commit plaintext secrets.
 
 ### Policies
-
-Edit `AGENTS.md` and run `cp AGENTS.md CLAUDE.md`. Commit both files together.
